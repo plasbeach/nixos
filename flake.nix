@@ -1,12 +1,10 @@
 {
-  description = "plastic's NixOS configuration";
+  description = "plastic beach NixOS configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # Hyprland – use the official flake for the latest stable release
-    hyprland.url = "github:hyprwm/Hyprland";
 
     # Spicetify for Spotify theming
     spicetify-nix = {
@@ -14,7 +12,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Home Manager (optional but recommended for user-level config)
     home-manager = {
       url = "github:nix-community/home-manager/release-25.05";
       inputs.nixpkgs.follows = "nixpkgs";

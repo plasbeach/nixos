@@ -38,17 +38,12 @@ in
       nf       = "fastfetch";
       ff       = "fastfetch";
       ls       = "eza -a --icons";
-      ll       = "eza -al --icons";
-      lt       = "eza -a --tree --level=1 --icons";
       shutdown = "systemctl poweroff";
       v        = "nvim";
       vim      = "nvim";
       n        = "nvim";
-      wifi     = "nmtui";
-      h        = "htop";
       b        = "btop";
-      e        = "yazi";
-      # NixOS-specific replacements for Arch helpers
+      # NixOS-specific
       update   = "sudo nixos-rebuild switch --flake ~/nixos#nixos";
       updatepkgs = "sudo nixos-rebuild switch --flake ~/nixos#nixos";
       cleanup  = "sudo nix-collect-garbage -d";
@@ -139,15 +134,6 @@ in
     imv
   ];
 
-  # ============================================================
-  # SESSION VARIABLES (mirrors Hyprland envvars.conf)
-  # ============================================================
-  home.sessionVariables = {
-    EDITOR                     = "nvim";
-    XCURSOR_SIZE               = "24";
-    QT_QPA_PLATFORMTHEME       = "qt6ct";
-    ELECTRON_OZONE_PLATFORM_HINT = "wayland";
-  };
 
   # ============================================================
   # XDG
