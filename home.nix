@@ -4,6 +4,7 @@ let
   spicePkgs = spicetify-nix.legacyPackages.${pkgs.system};
 in
 {
+  imports = [ spicetify-nix.homeManagerModules.default ];
   home.username = "plastic";
   home.homeDirectory = "/home/plastic";
 

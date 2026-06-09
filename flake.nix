@@ -18,7 +18,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, hyprland, spicetify-nix, home-manager, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, spicetify-nix, home-manager, ... }@inputs:
   let
     system = "x86_64-linux";
     pkgs-unstable = import nixpkgs-unstable { inherit system; config.allowUnfree = true; };
