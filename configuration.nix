@@ -1,63 +1,74 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
+# NixOS Configuration
+# Edit this configuration file to define what should be installed on your system.
+# Help is available in the configuration.nix(5) man page and in the NixOS manual.
 
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    ./hardware-configuration.nix
+  ];
 
-  # Niri compositor
-  programs.niri = {
-    enable = true;
-  };
+  # =============================================================================
+  # BOOT CONFIGURATION
+  # =============================================================================
   
-  hardware.graphics.enable = true;
-  # Bootloader.
-    boot.loader.grub.enable = false;
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.efi.canTouchEfiVariables = true;
-  networking.hostName = "nixos"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  boot.loader = {
+    grub.enable = false;
+    systemd-boot.enable = true;
+    efi.canTouchEfiVariables = true;
+  };
 
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+  # =============================================================================
+  # NETWORK CONFIGURATION
+  # =============================================================================
+  
+  networking = {
+    hostName = "nixos";
+    networkmanager.enable = true;
+  };
 
-  # Enable networking
-  networking.networkmanager.enable = true;
-
-  # Set your time zone.
+  # =============================================================================
+  # LOCALIZATION
+  # =============================================================================
+  
   time.timeZone = "Europe/Zurich";
-
-  # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
-  # Enable the X11 windowing system.
-  # You can disable this if you're only using the Wayland session.
-  services.xserver.enable = true;
+  # =============================================================================
+  # HARDWARE & GRAPHICS
+  # =============================================================================
+  
+  hardware.graphics.enable = true;
 
-  # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
-
-  # Enable KDE Wallet for keychain functionality
-  security.pam.services.sddm.enableKwallet = true;
-  security.pam.services.login.enableKwallet = true;
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
+  # =============================================================================
+  # DISPLAY & DESKTOP ENVIRONMENT
+  # =============================================================================
+  
+  # X11 windowing system
+  services.xserver = {
+    enable = true;
+    xkb = {
+      layout = "us";
+      variant = "";
+    };
   };
 
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
+  # KDE Plasma Desktop Environment
+  services.displayManager.sddm = {
+    enable = true;
+    theme = "where_is_my_sddm_theme";
+  };
+  services.desktopManager.plasma6.enable = true;
+  environment.plasma6.excludePackages = [ pkgs.kdePackages.oxygen ];
 
-  # Enable sound with pipewire.
+  # Niri compositor
+  programs.niri.enable = true;
+
+  # =============================================================================
+  # AUDIO CONFIGURATION
+  # =============================================================================
+  
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -65,115 +76,169 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
-    #media-session.enable = true;
   };
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
+  # =============================================================================
+  # SECURITY & AUTHENTICATION
+  # =============================================================================
+  
+  # KDE Wallet integration
+  security.pam.services = {
+    sddm.enableKwallet = true;
+    login.enableKwallet = true;
+  };
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
+  # =============================================================================
+  # TERMINAL CONFIGURATION
+  # =============================================================================
+  
+  # Set Alacritty as default terminal
+  environment.sessionVariables = {
+    TERMINAL = "alacritty";
+  };
+  
+  # Configure Super+Enter shortcut for terminal
+  environment.etc."xdg/kglobalshortcutsrc".text = ''
+    [kwin]
+    Window Close=Alt+F4,Alt+F4,Close Window
+    
+    [org.kde.kglobalaccel]
+    halt=none,none,Halt
+    
+    [Custom Shortcuts 1]
+    Comment=Launch Alacritty
+    Enabled=true
+    Name=Launch Terminal
+    Type=COMMAND_URL
+    
+    [Custom Shortcuts 1][1]
+    Comment=Launch Alacritty terminal
+    Enabled=true
+    Name=Launch Terminal
+    Type=COMMAND_URL
+    
+    [Custom Shortcuts 1][1][Triggers]
+    Comment=Simple_action
+    Gestures=
+    Keys=Meta+Return
+    
+    [Custom Shortcuts 1][1][Actions]
+    ActionsCount=1
+    
+    [Custom Shortcuts 1][1][Actions][1]
+    CommandURL=alacritty
+    Type=COMMAND_URL
+  '';
+
+  # =============================================================================
+  # USER ACCOUNTS
+  # =============================================================================
+  
   users.users.plastic = {
     isNormalUser = true;
     description = "plasbeach";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
       kdePackages.kate
-    #  thunderbird
     ];
   };
 
-  # Install firefox.
-  programs.firefox.enable = true;
-
+  # =============================================================================
+  # SYSTEM PACKAGES
+  # =============================================================================
+  
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.systemPackages = with pkgs; [
-     vim
-     git
-     wget
-     spotify
-     starship
-     neovim
-     bat
-     tree
-     btop
-     fastfetch
-     fzf
-     zsh
+    # Core system tools
+    vim
+    neovim
+    git
+    wget
+    curl
+    rsync
+    unzip
+    zip
 
-     thunderbird
-     discord
-     nextcloud-client
-     bitwarden-desktop
-     libreoffice-fresh
-     gimp3
-     inkscape
-     xournalpp
-     gnome-calculator
+    # Terminal & Shell
+    alacritty
+    starship
+    bat
+    tree
+    btop
+    fastfetch
+    fzf
+    zsh
 
-     resources
+    # KDE components & themes
+    kdePackages.kwallet
+    kdePackages.kwalletmanager
+    kdePackages.kwallet-pam
+    nordic
+    where-is-my-sddm-theme
 
-     jetbrains.idea-ultimate
-     claude-code
-     github-cli
-     docker-compose
-     docker-buildx
-     qemu_kvm
-     spice-vdagent
-     swtpm
-     freerdp
-     wine
-     winetricks
+    # Media & Entertainment
+    spotify
 
-     # KDE Wallet components
-     kdePackages.kwallet
-     kdePackages.kwalletmanager
-     kdePackages.kwallet-pam
+    # Communication & Productivity
+    thunderbird
+    discord
+    nextcloud-client
+    bitwarden-desktop
+    libreoffice-fresh
 
-     rsync
-     unzip
-     zip
-     curl
-     bind
-     dnsmasq
-     bridge-utils
-     cowsay
-     
+    # Graphics & Design
+    gimp3
+    inkscape
+    xournalpp
+
+    # Utilities
+    gnome-calculator
+    resources
+
+    # Development tools
+    jetbrains.idea-ultimate
+    claude-code
+    github-cli
+
+    # Virtualization & Containers
+    docker-compose
+    docker-buildx
+    qemu_kvm
+    spice-vdagent
+    swtpm
+
+    # Windows compatibility
+    wine
+    winetricks
+    freerdp
+
+    # Network tools
+    bind
+    dnsmasq
+    bridge-utils
+
+    # Fun
+    cowsay
   ];
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
+  # =============================================================================
+  # SERVICES
+  # =============================================================================
+  
+  # Printing support
+  services.printing.enable = true;
+  
+  # Firefox browser
+  programs.firefox.enable = true;
 
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.11"; # Did you read the comment?
-
+  # =============================================================================
+  # SYSTEM VERSION
+  # =============================================================================
+  
+  # This value determines the NixOS release from which the default settings
+  # for stateful data were taken. Leave this value at the release version
+  # of the first install of this system.
+  system.stateVersion = "25.11";
 }
