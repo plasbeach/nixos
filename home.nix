@@ -107,7 +107,7 @@ in
     enable = true;
     # Pick a theme from spicePkgs.themes:
     # Dribbblish, Comfy, Onepunch, Sleek, Bloom, …
-    theme  = spicePkgs.themes.Dribbblish;
+    theme  = spicePkgs.themes.dribbblish;
     colorScheme = "base";
     enabledExtensions = with spicePkgs.extensions; [
       fullAppDisplayMod

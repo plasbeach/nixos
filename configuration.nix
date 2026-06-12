@@ -44,6 +44,10 @@
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
 
+  # Enable KDE Wallet for keychain functionality
+  security.pam.services.sddm.enableKwallet = true;
+  security.pam.services.login.enableKwallet = true;
+
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
@@ -118,6 +122,7 @@
      resources
 
      jetbrains.idea-ultimate
+     claude-code
      github-cli
      docker-compose
      docker-buildx
@@ -127,6 +132,11 @@
      freerdp
      wine
      winetricks
+
+     # KDE Wallet components
+     kdePackages.kwallet
+     kdePackages.kwalletmanager
+     kdePackages.kwallet-pam
 
      rsync
      unzip
