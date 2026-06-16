@@ -24,7 +24,7 @@
   # =============================================================================
   
   networking = {
-    hostName = "nixos";
+    hostName = "beach";
     networkmanager.enable = true;
   };
 
@@ -58,12 +58,41 @@
   services.displayManager.sddm = {
     enable = true;
     theme = "where_is_my_sddm_theme";
+    settings = {
+      General = {
+        # Show session selector
+        DisplayServer = "wayland,x11";
+        # Ensure sessions are available for selection
+  # ============================================================
+  # GIT
+  # ===========================================================
+        SessionsDir = "/run/current-system/sw/share/wayland-sessions:/run/current-system/sw/share/xsessions";
+      };
+      Theme = {
+        # Ensure session selector is visible in theme
+        EnableAvatars = true;
+        DisableAvatarsThreshold = 7;
+      };
+    };
   };
   services.desktopManager.plasma6.enable = true;
+  
+  # Allow session selection at login
+  services.displayManager = {
+    defaultSession = "plasma";
+  };
   environment.plasma6.excludePackages = [ pkgs.kdePackages.oxygen ];
 
-  # Niri compositor
-  programs.niri.enable = true;
+  # Niri compositor with session support
+  programs.niri = {
+    enable = false;
+    package = pkgs.niri;
+  };
+
+  programs.nix-ld.enable = true;
+  
+  # Session packages are automatically handled by NixOS
+  # when desktop environments are enabled
 
   # =============================================================================
   # AUDIO CONFIGURATION
@@ -96,39 +125,6 @@
   environment.sessionVariables = {
     TERMINAL = "alacritty";
   };
-  
-  # Configure Super+Enter shortcut for terminal
-  environment.etc."xdg/kglobalshortcutsrc".text = ''
-    [kwin]
-    Window Close=Alt+F4,Alt+F4,Close Window
-    
-    [org.kde.kglobalaccel]
-    halt=none,none,Halt
-    
-    [Custom Shortcuts 1]
-    Comment=Launch Alacritty
-    Enabled=true
-    Name=Launch Terminal
-    Type=COMMAND_URL
-    
-    [Custom Shortcuts 1][1]
-    Comment=Launch Alacritty terminal
-    Enabled=true
-    Name=Launch Terminal
-    Type=COMMAND_URL
-    
-    [Custom Shortcuts 1][1][Triggers]
-    Comment=Simple_action
-    Gestures=
-    Keys=Meta+Return
-    
-    [Custom Shortcuts 1][1][Actions]
-    ActionsCount=1
-    
-    [Custom Shortcuts 1][1][Actions][1]
-    CommandURL=alacritty
-    Type=COMMAND_URL
-  '';
 
   # =============================================================================
   # USER ACCOUNTS
@@ -160,6 +156,8 @@
     rsync
     unzip
     zip
+    python3
+    nodejs
 
     # Terminal & Shell
     alacritty
@@ -196,6 +194,7 @@
     # Utilities
     gnome-calculator
     resources
+    fuzzel  # App launcher for Wayland (useful for niri)
 
     # Development tools
     jetbrains.idea-ultimate
