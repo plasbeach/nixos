@@ -5,10 +5,12 @@
   programs.kitty = {
     enable = true;
     font = {
-      name = "MesloLGS Nerd Font";
-      size = 10;
+      # pixel font on an 8x16 grid: 12 pt = 16 px, its sharpest size
+      name = "Gothic Terminal";
+      size = 12;
     };
     settings = {
+      symbol_map = "U+E000-U+F8FF,U+2500-U+259F MesloLGS Nerd Font"; # icons + box drawing
       background_opacity = "0.6";
       cursor_trail = 1;
       window_padding_width = 25;

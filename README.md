@@ -8,7 +8,8 @@ noctalia-greeter**, fish, kitty, and the same app list.
 
 ```
 flake.nix                 inputs: nixpkgs-unstable, home-manager, spicetify-nix
-hosts/beach/              host entry + hardware-configuration.nix
+hosts/beach/              host entry, hardware-configuration.nix, disk.nix (disko Btrfs layout)
+installer/                USB installer ISO + install-beach script
 modules/
   system.nix              boot (systemd-boot, plymouth, latest kernel), nix, locale, user
   hardware.nix            Intel GPU, bluetooth, power (ppd, intel-lpmd, ananicy-cpp + CachyOS rules), pipewire, printing/scanning
@@ -27,13 +28,51 @@ home/
   shell.nix terminal.nix apps.nix spicetify.nix git.nix
 ```
 
+## Bootable USB installer
+
+The flake builds its own installer ISO with this repo on it and an
+`install-beach` command:
+
+```sh
+nix build .#iso                      # on any machine with Nix
+sudo dd if=result/iso/nixos-beach-installer.iso of=/dev/sdX bs=4M status=progress oflag=sync
+# (or copy the .iso to a Ventoy stick)
+```
+
+Boot the laptop from the key (UEFI), then:
+
+```sh
+nmtui                 # connect to wifi
+sudo install-beach    # pick the disk -> ERASES it -> installs
+```
+
+The script partitions the disk with disko (`hosts/beach/disk.nix`: 1 GiB EFI +
+Btrfs with `@ @home @nix @log @cache @snapshots`, zstd), clones this repo to
+`~/nixos` (falls back to the copy on the key), generates
+`hardware-configuration.nix`, runs `nixos-install`, and asks for your
+password. Reboot, log in, done. Commit the new `hardware-configuration.nix`
+and `flake.lock` from `~/nixos` afterwards.
+
+## Wallpaper and font
+
+`assets/` holds the personal look: the *Home of the Postiers* wallpaper
+(3840×2400 webp, made from the 6400×4000 original) and the **Gothic Terminal** pixel font from the
+plasbeach repo. They are the defaults for:
+
+- Noctalia: shell font + default wallpaper (also linked into `~/Pictures/Wallpapers`)
+- noctalia-greeter: font + login background
+- kitty and the system monospace font (Meslo Nerd Font fills in icons and box drawing)
+
+If you drop your own `home/noctalia/config.toml` in, add `shell.font_family = "Gothic Terminal"`
+and `[wallpaper.default] path = "~/Pictures/Wallpapers/postiers.webp"` to it.
+
 ## Install / switch
 
 ```sh
 # first time (on the installed NixOS):
 git clone https://github.com/plasbeach/nixos ~/nixos
 cd ~/nixos
-sudo nixos-generate-config --show-hardware-config > hosts/beach/hardware-configuration.nix
+sudo nixos-generate-config --no-filesystems --show-hardware-config > hosts/beach/hardware-configuration.nix
 nix flake lock
 sudo nixos-rebuild switch --flake .#beach
 
@@ -62,6 +101,7 @@ stays editable from its Settings window.
 | CachyOS | Here |
 |---|---|
 | linux-cachyos kernel | `linuxPackages_latest` (no CachyOS kernel in nixpkgs) |
+| manual Btrfs layout | disko-managed Btrfs subvolumes (file systems are declared in `disk.nix`) |
 | GRUB + grub-btrfs | systemd-boot; every rebuild is a boot entry to roll back to |
 | ufw | NixOS firewall (deny incoming by default) |
 | pacman / paru / yay / snap | nix; `nix-ld` for random binaries |

@@ -1,9 +1,11 @@
 # Host: beach — Intel i5-1334U laptop (Raptor Lake-P, Intel UHD, 32 GB, 1 TB NVMe)
-{ ... }:
+{ inputs, ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
+    inputs.disko.nixosModules.disko
+    (import ./disk.nix { })
     ../../modules/system.nix
     ../../modules/hardware.nix
     ../../modules/networking.nix
