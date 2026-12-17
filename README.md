@@ -1,0 +1,72 @@
+# plastic beach — NixOS config
+
+Flake for the `beach` laptop (Intel i5-1334U, Intel UHD, 32 GB), ported from
+the CachyOS setup: **Hyprland (Lua config) via UWSM + Noctalia shell +
+noctalia-greeter**, fish, kitty, and the same app list.
+
+## Layout
+
+```
+flake.nix                 inputs: nixpkgs-unstable, home-manager, spicetify-nix
+hosts/beach/              host entry + hardware-configuration.nix
+modules/
+  system.nix              boot (systemd-boot, plymouth, latest kernel), nix, locale, user
+  hardware.nix            Intel GPU, bluetooth, power (ppd, intel-lpmd, ananicy-cpp + CachyOS rules), pipewire, printing/scanning
+  networking.nix          NetworkManager (iwd backend, OpenVPN), firewall, resolved
+  desktop.nix             Hyprland + UWSM, noctalia-greeter (greetd), portals, keyring, fonts
+  packages.nix            system CLI tools
+  virtualisation.nix      docker, libvirt/virt-manager, quickemu, wine
+  snapshots.nix           snapper (only when / is Btrfs)
+home/
+  default.nix             home-manager entry
+  hyprland.nix            links home/hypr/** to ~/.config/hypr, writes ~/.config/uwsm/env
+  hypr/                   hyprland.lua + config/*.lua (same module split as on CachyOS)
+  noctalia.nix            noctalia as a systemd user service
+  noctalia/               drop config.toml and palettes/*.json here to make them declarative
+  theming.nix             Bibata cursor, adw-gtk3, breeze icons, qt6ct
+  shell.nix terminal.nix apps.nix spicetify.nix git.nix
+```
+
+## Install / switch
+
+```sh
+# first time (on the installed NixOS):
+git clone https://github.com/plasbeach/nixos ~/nixos
+cd ~/nixos
+sudo nixos-generate-config --show-hardware-config > hosts/beach/hardware-configuration.nix
+nix flake lock
+sudo nixos-rebuild switch --flake .#beach
+
+# after that, the fish aliases do it:
+rebuild   # switch to the current config
+update    # update flake inputs + switch
+cleanup   # delete generations older than 14 days
+```
+
+New files must be `git add`-ed before a rebuild, flakes ignore untracked files.
+
+## Bring your CachyOS dotfiles over
+
+The Hyprland Lua files here were rebuilt from the summary and checked with
+`Hyprland --verify-config` (0.57.2). Your real files are better: copy
+`~/.config/hypr/config/*.lua` from CachyOS into `home/hypr/config/`, keeping
+`variables.lua` / `colors.lua` or adjusting the `require`s.
+
+For Noctalia, copy `~/.config/noctalia/config.toml` to `home/noctalia/config.toml`
+and `~/.config/noctalia/palettes/*.json` (e.g. `dainbramage-home-of-the-postiers-sft.json`)
+to `home/noctalia/palettes/`. Without them noctalia starts with defaults and
+stays editable from its Settings window.
+
+## Differences from CachyOS
+
+| CachyOS | Here |
+|---|---|
+| linux-cachyos kernel | `linuxPackages_latest` (no CachyOS kernel in nixpkgs) |
+| GRUB + grub-btrfs | systemd-boot; every rebuild is a boot entry to roll back to |
+| ufw | NixOS firewall (deny incoming by default) |
+| pacman / paru / yay / snap | nix; `nix-ld` for random binaries |
+| multipass (snap) | not available (removed from nixpkgs); use quickemu or virt-manager |
+| intellij-idea-oss | `intellij-idea` (unified build; idea-oss is marked insecure in nixpkgs) |
+| whatsapp-linux-desktop | `whatsapp-electron` |
+| spicetify theme TUI | `sleek` for now; TUI isn't in spicetify-nix, add it as a custom theme |
+| Steam | not installed (wasn't in the package list); add `programs.steam.enable = true;` if you want it |
