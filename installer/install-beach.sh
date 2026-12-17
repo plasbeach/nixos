@@ -42,7 +42,7 @@ disko --mode destroy,format,mount --yes-wipe-all-disks \
 
 bold "4/6 Getting the config"
 mkdir -p "$(dirname "$TARGET_DIR")"
-if git clone --quiet "$REPO_URL" "$TARGET_DIR" 2>/dev/null; then
+if GIT_TERMINAL_PROMPT=0 git clone --quiet "$REPO_URL" "$TARGET_DIR" 2>/dev/null; then
   echo "cloned latest $REPO_URL"
 else
   echo "could not clone $REPO_URL, using the copy on the USB key"

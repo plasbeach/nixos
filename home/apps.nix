@@ -1,5 +1,5 @@
 # GUI apps and dev tools (the CachyOS package list, mapped to nixpkgs)
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -36,7 +36,7 @@
     python3
     gcc
     gnumake
-    kubectl
+    (lib.hiPrio kubectl) # minikube also ships a bin/kubectl
     minikube
     terraform
     azure-cli
