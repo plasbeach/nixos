@@ -53,6 +53,19 @@ Btrfs with `@ @home @nix @log @cache @snapshots`, zstd), clones this repo to
 password. Reboot, log in, done. Commit the new `hardware-configuration.nix`
 and `flake.lock` from `~/nixos` afterwards.
 
+## Wallpaper and font
+
+`assets/` holds the personal look: the *Home of the Postiers* wallpaper
+(3840×2400 webp, made from the 6400×4000 original) and the **Gothic Terminal** pixel font from the
+plasbeach repo. They are the defaults for:
+
+- Noctalia: shell font + default wallpaper (also linked into `~/Pictures/Wallpapers`)
+- noctalia-greeter: font + login background
+- kitty and the system monospace font (Meslo Nerd Font fills in icons and box drawing)
+
+If you drop your own `home/noctalia/config.toml` in, add `shell.font_family = "Gothic Terminal"`
+and `[wallpaper.default] path = "~/Pictures/Wallpapers/postiers.webp"` to it.
+
 ## Install / switch
 
 ```sh

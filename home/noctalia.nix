@@ -9,6 +9,18 @@
 
 let
   configFile = ./noctalia/config.toml;
+  plasbeach = pkgs.callPackage ../assets { };
+  wallpaperDir = "${plasbeach}/share/wallpapers";
+
+  # Used until you drop your own config.toml in home/noctalia/.
+  # If you do, put these two in it too (font + default wallpaper).
+  defaults = {
+    shell.font_family = "Gothic Terminal";
+    wallpaper = {
+      directory = "~/Pictures/Wallpapers";
+      default.path = "${wallpaperDir}/postiers.webp";
+    };
+  };
   palettesDir = ./noctalia/palettes;
   palettes =
     if builtins.pathExists palettesDir then
@@ -25,9 +37,12 @@ in
     enable = true;
     # Starts with graphical-session.target, which UWSM brings up
     systemd.enable = true;
-    settings = lib.mkIf (builtins.pathExists configFile) configFile;
+    settings = if builtins.pathExists configFile then configFile else defaults;
     customPalettes = palettes;
   };
+
+  # so it shows up in noctalia's wallpaper panel next to your own
+  home.file."Pictures/Wallpapers/postiers.webp".source = "${wallpaperDir}/postiers.webp";
 
   # Tools noctalia calls (screenshot annotation, bitwarden plugin)
   home.packages = with pkgs; [

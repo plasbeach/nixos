@@ -1,6 +1,11 @@
 # Hyprland (via UWSM) + noctalia-greeter on greetd, portals, keyring, fonts.
 { pkgs, user, ... }:
 
+let
+  plasbeach = pkgs.callPackage ../assets { };
+  wallpaper = "${plasbeach}/share/wallpapers/postiers.webp";
+in
+
 {
   # ── Compositor ────────────────────────────────────────────────────────────
   programs.hyprland = {
@@ -29,6 +34,13 @@
         size = 24;
       };
       keyboard.layout = "us";
+      appearance = {
+        font_family = "Gothic Terminal";
+        wallpaper = {
+          path = wallpaper;
+          fill_mode = "crop";
+        };
+      };
     };
   };
 
@@ -49,6 +61,7 @@
   fonts = {
     enableDefaultPackages = true;
     packages = with pkgs; [
+      plasbeach # Gothic Terminal
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-color-emoji
@@ -61,7 +74,11 @@
     fontconfig.defaultFonts = {
       sansSerif = [ "Noto Sans" ];
       serif = [ "Noto Serif" ];
-      monospace = [ "MesloLGS Nerd Font" ];
+      # Gothic Terminal only covers ASCII + accents; Meslo fills in the rest
+      monospace = [
+        "Gothic Terminal"
+        "MesloLGS Nerd Font"
+      ];
       emoji = [ "Noto Color Emoji" ];
     };
   };
