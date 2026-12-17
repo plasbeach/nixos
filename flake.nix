@@ -1,41 +1,45 @@
 {
-  description = "plastic beach NixOS configuration";
+  description = "plastic beach NixOS configuration (Hyprland + Noctalia, ported from CachyOS)";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Rolling like CachyOS. Hyprland's Lua config, noctalia and noctalia-greeter
+    # all need nixos-unstable right now.
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    # Spicetify for Spotify theming
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    home-manager = {
-      url = "github:nix-community/home-manager/release-25.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, spicetify-nix, home-manager, ... }@inputs:
-  let
-    system = "x86_64-linux";
-    pkgs-unstable = import nixpkgs-unstable { inherit system; config.allowUnfree = true; };
-  in {
-    nixosConfigurations.beach = nixpkgs.lib.nixosSystem {
-      inherit system;
-      specialArgs = { inherit inputs pkgs-unstable; };
-      modules = [
-        ./configuration.nix
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit inputs spicetify-nix; };
-          home-manager.users.plastic = import ./home.nix;
-        }
-      ];
+  outputs =
+    { nixpkgs, home-manager, ... }@inputs:
+    let
+      user = "plastic";
+    in
+    {
+      nixosConfigurations.beach = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs user; };
+        modules = [
+          ./hosts/beach
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "hm-backup";
+              extraSpecialArgs = { inherit inputs user; };
+              users.${user} = import ./home;
+            };
+          }
+        ];
+      };
+
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-rfc-style;
     };
-  };
 }
