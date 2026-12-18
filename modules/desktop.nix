@@ -74,6 +74,10 @@ in
   services.gvfs.enable = true; # trash, mtp, network shares in Dolphin
   services.udisks2.enable = true;
 
+  # Dolphin outside Plasma: without a menu file its "Open with" list is empty
+  environment.etc."xdg/menus/applications.menu".source =
+    "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1"; # Electron/Chromium apps on Wayland
   };
