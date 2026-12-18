@@ -1,0 +1,7 @@
+{
+  "settings": {
+    "sqlite3": { "label": "sqlite3 command" },
+    "open_command": { "label": "Command that opens a URL" },
+    "max_results": { "label": "Results shown in normal search" }
+  }
+}

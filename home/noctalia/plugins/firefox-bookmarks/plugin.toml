@@ -1,0 +1,37 @@
+id          = "plastic/firefox-bookmarks"
+name        = "Firefox bookmarks"
+version     = "1.0.0"
+plugin_api  = 24
+author      = "plastic"
+license     = "MIT"
+icon        = "bookmark"
+description = "Search your Firefox bookmarks from the launcher."
+tags        = ["launcher", "firefox", "bookmarks"]
+dependencies = ["sqlite3"]
+
+[[setting]]
+key     = "sqlite3"
+type    = "string"
+label_key = "settings.sqlite3.label"
+default = "sqlite3"
+
+[[setting]]
+key     = "open_command"
+type    = "string"
+label_key = "settings.open_command.label"
+default = "xdg-open"
+
+[[setting]]
+key     = "max_results"
+type    = "int"
+label_key = "settings.max_results.label"
+default = 6
+
+# "/bm github" searches only bookmarks; plain "github" also shows them under the apps
+[[launcher_provider]]
+id                       = "bookmarks"
+entry                    = "provider.luau"
+prefix                   = "bm"
+glyph                    = "bookmark"
+include_in_global_search = true
+debounce_ms              = 60
