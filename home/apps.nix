@@ -1,4 +1,4 @@
-# GUI apps and dev tools (the CachyOS package list, mapped to nixpkgs)
+# GUI apps and dev tools
 { lib, pkgs, ... }:
 
 {

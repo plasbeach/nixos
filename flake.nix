@@ -1,8 +1,8 @@
 {
-  description = "plastic beach NixOS configuration (Hyprland + Noctalia, ported from CachyOS)";
+  description = "plastic beach NixOS configuration (Hyprland + Noctalia)";
 
   inputs = {
-    # Rolling like CachyOS. Hyprland's Lua config, noctalia and noctalia-greeter
+    # Rolling release: Hyprland's Lua config, noctalia and noctalia-greeter
     # all need nixos-unstable right now.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 

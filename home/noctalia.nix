@@ -1,7 +1,7 @@
 # Noctalia shell (bar, launcher, lockscreen, notifications, clipboard, OSD...)
 #
 # By default noctalia keeps its config editable from its own Settings window.
-# To make it declarative, copy your CachyOS files into this repo:
+# To pin settings you changed there, copy them into this repo:
 #   ~/.config/noctalia/config.toml   ->  home/noctalia/config.toml
 #   ~/.config/noctalia/palettes/*.json -> home/noctalia/palettes/
 # and they will be picked up automatically on the next rebuild.
@@ -17,8 +17,10 @@ let
   # If you do, carry these over too (font, wallpaper, plasbeach theme).
   defaults = {
     shell.font_family = "Gothic Terminal";
-    # plasbeach palette (assets/plasbeach-palette.json, from plasbea.ch's theme.css),
-    # pushed to GTK, Qt/KDE, kitty, alacritty and btop by noctalia's templates
+    # plasbeach colour profile (assets/palettes/plasbeach.json, from the plasbeach
+    # Firefox theme), pushed to GTK, Qt/KDE, kitty, alacritty, btop and Hyprland's
+    # borders by noctalia's templates. Other profiles: Settings > Appearance >
+    # custom palette (plasbeach-midnight, plasbeach-postiers, plasbeach-mauve).
     theme = {
       mode = "dark";
       source = "custom";
@@ -33,6 +35,7 @@ let
           "kitty"
           "alacritty"
           "btop"
+          "hyprland"
         ];
       };
     };
@@ -119,6 +122,9 @@ let
       default.path = "${wallpaperDir}/postiers.webp";
     };
   };
+  plasbeachProfiles = lib.mapAttrs' (
+    name: _: lib.nameValuePair (lib.removeSuffix ".json" name) (../assets/palettes + "/${name}")
+  ) (builtins.readDir ../assets/palettes);
   palettesDir = ./noctalia/palettes;
   palettes =
     if builtins.pathExists palettesDir then
@@ -136,9 +142,8 @@ in
     # Starts with graphical-session.target, which UWSM brings up
     systemd.enable = true;
     settings = if builtins.pathExists configFile then configFile else defaults;
-    customPalettes = palettes // {
-      plasbeach = ../assets/plasbeach-palette.json;
-    };
+    # every file in assets/palettes/ becomes a selectable colour profile
+    customPalettes = plasbeachProfiles // palettes;
   };
 
   # noctalia picks up plugins dropped in ~/.local/share/noctalia/plugins

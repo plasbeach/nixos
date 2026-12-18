@@ -10,23 +10,23 @@ in
   programs.spicetify = {
     enable = true;
     theme = spicePkgs.themes.sleek;
-    # plasbeach palette (dark, wallpaper-tuned)
+    # plasbeach palette (dark, matches the plasbeach Firefox theme)
     customColorScheme = {
-      text = "ece6ff";
-      subtext = "b3a6dd";
-      main = "1a0e3a";
-      sidebar = "211247";
-      player = "27164f";
-      card = "27164f";
+      text = "ece8f4";
+      subtext = "a99cc9";
+      main = "0b0616";
+      sidebar = "120b22";
+      player = "1a1230";
+      card = "1a1230";
       shadow = "000000";
-      selected-row = "9b87ff";
-      button = "9b87ff";
-      button-active = "e2d6ff";
-      button-disabled = "4a3a78";
-      tab-active = "3a2296";
-      notification = "6445e8";
+      selected-row = "b08cff";
+      button = "b08cff";
+      button-active = "d4c2ff";
+      button-disabled = "3d2f63";
+      tab-active = "2a1d4a";
+      notification = "7c4dff";
       notification-error = "f87171";
-      misc = "4a3390";
+      misc = "3d2f63";
     };
     enabledExtensions = with spicePkgs.extensions; [
       shuffle

@@ -1,4 +1,4 @@
-# fish (login shell, like CachyOS) + zsh as a backup
+# fish (login shell) + zsh as a backup
 { pkgs, ... }:
 
 {
@@ -9,7 +9,7 @@
     interactiveShellInit = ''
       set -g fish_greeting
     '';
-    # The handy bits of cachyos-fish-config
+    # eza listings, safer cp/mv, shortcuts
     shellAliases = {
       ls = "eza -al --color=always --group-directories-first --icons";
       la = "eza -a --color=always --group-directories-first --icons";
@@ -18,7 +18,7 @@
       grep = "grep --color=auto";
       ".." = "cd ..";
       "..." = "cd ../..";
-      # NixOS equivalents of the usual pacman habits
+      # system maintenance
       rebuild = "sudo nixos-rebuild switch --flake ~/nixos#beach";
       update = "nix flake update --flake ~/nixos && sudo nixos-rebuild switch --flake ~/nixos#beach";
       cleanup = "sudo nix-collect-garbage --delete-older-than 14d";

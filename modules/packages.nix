@@ -33,7 +33,7 @@
     glances
     duf
     fastfetch
-    fetch # spinning 3D distro logo + system info (fetch-git on the AUR)
+    fetch # spinning 3D distro logo + system info
     pciutils
     usbutils
     lm_sensors

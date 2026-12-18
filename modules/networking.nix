@@ -9,7 +9,7 @@
       plugins = [ pkgs.networkmanager-openvpn ];
     };
 
-    # Replaces ufw: deny incoming, allow outgoing
+    # Deny incoming, allow outgoing
     firewall = {
       enable = true;
       allowedTCPPorts = [ ];

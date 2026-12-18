@@ -7,7 +7,7 @@
     "hypr/hyprland.lua".source = ./hypr/hyprland.lua;
     "hypr/config".source = ./hypr/config;
 
-    # Same as ~/.config/uwsm/env on CachyOS
+    # Session environment, read by UWSM
     "uwsm/env".text = ''
       export QT_QPA_PLATFORM="wayland;xcb"
       export QT_QPA_PLATFORMTHEME=kde # Dolphin & co. follow kdeglobals (see modules/desktop.nix)
