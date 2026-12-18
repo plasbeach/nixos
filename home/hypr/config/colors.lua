@@ -1,12 +1,9 @@
--- CachyOS Hyprland palette
+-- plasbeach palette (www.plasbea.ch theme.css, dark variant)
 return {
-    light_green = "rgb(82dccc)",
-    green       = "rgb(00aa84)",
-    dark_green  = "rgb(007d6f)",
-    light_blue  = "rgb(01ccff)",
-    blue        = "rgb(182545)",
-    dark_blue   = "rgb(111826)",
-    gray        = "rgb(798bb2)",
-    purple      = "rgb(dc51e1)",
-    violet      = "rgb(a166e5)",
+    accent  = "rgb(7c4dff)", -- glow purple
+    link    = "rgb(b9a0ff)", -- light purple
+    tint    = "rgb(d4c2ff)",
+    teal    = "rgb(2dd4bf)",
+    surface = "rgb(1c1826)",
+    border  = "rgb(3d3552)",
 }

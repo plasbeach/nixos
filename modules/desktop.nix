@@ -36,6 +36,27 @@ in
       keyboard.layout = "us";
       appearance = {
         font_family = "Gothic Terminal";
+        theme_mode = "dark";
+        # plasbeach palette, same as the shell (assets/plasbeach-palette.json)
+        scheme = "Synced";
+        palette = {
+          primary = "#b9a0ff";
+          on_primary = "#121019";
+          secondary = "#7c4dff";
+          on_secondary = "#ffffff";
+          tertiary = "#2dd4bf";
+          on_tertiary = "#121019";
+          error = "#f87171";
+          on_error = "#121019";
+          surface = "#121019";
+          on_surface = "#ece8f4";
+          surface_variant = "#1c1826";
+          on_surface_variant = "#a49db5";
+          outline = "#3d3552";
+          shadow = "#000000";
+          hover = "#2e2150";
+          on_hover = "#d4c2ff";
+        };
         wallpaper = {
           path = wallpaper;
           fill_mode = "crop";
