@@ -13,9 +13,28 @@ let
   wallpaperDir = "${plasbeach}/share/wallpapers";
 
   # Used until you drop your own config.toml in home/noctalia/.
-  # If you do, put these two in it too (font + default wallpaper).
+  # If you do, carry these over too (font, wallpaper, plasbeach theme).
   defaults = {
     shell.font_family = "Gothic Terminal";
+    # plasbeach palette (assets/plasbeach-palette.json, from plasbea.ch's theme.css),
+    # pushed to GTK, Qt/KDE, kitty, alacritty and btop by noctalia's templates
+    theme = {
+      mode = "dark";
+      source = "custom";
+      custom_palette = "plasbeach";
+      templates = {
+        enable_builtin_templates = true;
+        builtin_ids = [
+          "gtk3"
+          "gtk4"
+          "qt"
+          "kcolorscheme"
+          "kitty"
+          "alacritty"
+          "btop"
+        ];
+      };
+    };
     wallpaper = {
       directory = "~/Pictures/Wallpapers";
       default.path = "${wallpaperDir}/postiers.webp";
@@ -38,7 +57,9 @@ in
     # Starts with graphical-session.target, which UWSM brings up
     systemd.enable = true;
     settings = if builtins.pathExists configFile then configFile else defaults;
-    customPalettes = palettes;
+    customPalettes = palettes // {
+      plasbeach = ../assets/plasbeach-palette.json;
+    };
   };
 
   # so it shows up in noctalia's wallpaper panel next to your own

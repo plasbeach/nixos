@@ -66,6 +66,20 @@ plasbeach repo. They are the defaults for:
 If you drop your own `home/noctalia/config.toml` in, add `shell.font_family = "Gothic Terminal"`
 and `[wallpaper.default] path = "~/Pictures/Wallpapers/postiers.webp"` to it.
 
+## Colours
+
+Everything uses the **plasbeach palette** from plasbea.ch's `theme/theme.css`
+(dark: `#121019` background, `#b9a0ff` / `#7c4dff` purples, `#2dd4bf` teal).
+It lives in `assets/plasbeach-palette.json` as a Noctalia palette and is used by:
+
+- Noctalia (`theme.source = "custom"`), which also writes it to GTK 3/4,
+  Qt + KDE colour schemes, kitty, alacritty and btop through its templates
+- noctalia-greeter (same colours, set in `modules/desktop.nix`)
+- Hyprland borders (`home/hypr/config/colors.lua`)
+- Spotify (spicetify `customColorScheme` in `home/spicetify.nix`)
+
+Light mode uses the site's light palette.
+
 ## Install / switch
 
 ```sh
