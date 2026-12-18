@@ -70,7 +70,7 @@ and `[wallpaper.default] path = "~/Pictures/Wallpapers/postiers.webp"` to it.
 
 Everything uses the **plasbeach palette** from plasbea.ch's `theme/theme.css`
 pushed further into purple to match the wallpaper
-(dark: `#120a24` background, `#9b87ff` / `#6445e8` violets, `#d46bf0` magenta).
+(dark: `#1a0e3a` background, `#9b87ff` / `#6445e8` violets, `#d46bf0` magenta).
 It lives in `assets/plasbeach-palette.json` as a Noctalia palette and is used by:
 
 - Noctalia (`theme.source = "custom"`), which also writes it to GTK 3/4,
