@@ -58,6 +58,10 @@ end
 bind(mod .. " + CTRL + left",  hl.dsp.focus({ workspace = "e-1" }))
 bind(mod .. " + CTRL + right", hl.dsp.focus({ workspace = "e+1" }))
 bind(mod .. " + CTRL + down",  hl.dsp.focus({ workspace = "empty" }))
+-- take the active window along to the previous / next workspace
+-- (r+1 goes on to a fresh empty workspace instead of wrapping around)
+bind(mod .. " + CTRL + SHIFT + left",  hl.dsp.window.move({ workspace = "r-1", follow = true }))
+bind(mod .. " + CTRL + SHIFT + right", hl.dsp.window.move({ workspace = "r+1", follow = true }))
 bind(mod .. " + mouse_down",   hl.dsp.focus({ workspace = "e+1" }))
 bind(mod .. " + mouse_up",     hl.dsp.focus({ workspace = "e-1" }))
 
