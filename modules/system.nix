@@ -10,8 +10,15 @@
       systemd-boot.enable = true;
       systemd-boot.configurationLimit = 15;
       efi.canTouchEfiVariables = true;
-      timeout = 3;
+      # Boot the newest generation straight away; hold Space while the laptop
+      # starts to get the menu (older generations / rollback).
+      timeout = 0;
+      systemd-boot.editor = false;
     };
+
+    # Load the Intel GPU driver in the initrd so the screen switches to its
+    # native 1920x1200 once, right at the start, instead of again later.
+    initrd.kernelModules = [ "i915" ];
 
     # Closest thing to linux-cachyos in plain nixpkgs.
     # Switch to pkgs.linuxPackages (LTS) if something breaks, like the

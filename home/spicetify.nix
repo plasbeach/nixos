@@ -13,20 +13,20 @@ in
     # plasbeach palette (dark, wallpaper-tuned)
     customColorScheme = {
       text = "ece6ff";
-      subtext = "a99cc9";
-      main = "120a24";
-      sidebar = "170d2e";
-      player = "1d1238";
-      card = "1d1238";
+      subtext = "b3a6dd";
+      main = "1a0e3a";
+      sidebar = "211247";
+      player = "27164f";
+      card = "27164f";
       shadow = "000000";
       selected-row = "9b87ff";
       button = "9b87ff";
       button-active = "e2d6ff";
       button-disabled = "4a3a78";
-      tab-active = "2f1a7b";
+      tab-active = "3a2296";
       notification = "6445e8";
       notification-error = "f87171";
-      misc = "3a2766";
+      misc = "4a3390";
     };
     enabledExtensions = with spicePkgs.extensions; [
       shuffle

@@ -5,6 +5,6 @@ return {
     link    = "rgb(9b87ff)", -- light violet
     tint    = "rgb(e2d6ff)",
     magenta = "rgb(d46bf0)", -- wallpaper magenta
-    surface = "rgb(1d1238)",
-    border  = "rgb(3a2766)",
+    surface = "rgb(27164f)",
+    border  = "rgb(4a3390)",
 }
