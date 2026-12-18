@@ -5,6 +5,7 @@
 #   ~/.config/noctalia/config.toml   ->  home/noctalia/config.toml
 #   ~/.config/noctalia/palettes/*.json -> home/noctalia/palettes/
 # and they will be picked up automatically on the next rebuild.
+# Keep the [plugins] / [plugin_settings] bits from the defaults below if you do.
 { lib, pkgs, ... }:
 
 let
@@ -106,6 +107,13 @@ let
         show_label = true;
       };
     };
+    # Firefox bookmarks in the launcher (home/noctalia/plugins/firefox-bookmarks):
+    # they show up under the apps when you type, "/bm ..." searches only them
+    plugins.enabled = [ "plastic/firefox-bookmarks" ];
+    plugin_settings."plastic/firefox-bookmarks" = {
+      sqlite3 = lib.getExe pkgs.sqlite;
+      open_command = "xdg-open";
+    };
     wallpaper = {
       directory = "~/Pictures/Wallpapers";
       default.path = "${wallpaperDir}/postiers.webp";
@@ -132,6 +140,9 @@ in
       plasbeach = ../assets/plasbeach-palette.json;
     };
   };
+
+  # noctalia picks up plugins dropped in ~/.local/share/noctalia/plugins
+  xdg.dataFile."noctalia/plugins/firefox-bookmarks".source = ./noctalia/plugins/firefox-bookmarks;
 
   # so it shows up in noctalia's wallpaper panel next to your own
   home.file."Pictures/Wallpapers/postiers.webp".source = "${wallpaperDir}/postiers.webp";

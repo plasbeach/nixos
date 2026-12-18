@@ -74,11 +74,21 @@ It lives in `assets/plasbeach-palette.json` as a Noctalia palette and is used by
 
 - Noctalia (`theme.source = "custom"`), which also writes it to GTK 3/4,
   Qt + KDE colour schemes, kitty, alacritty and btop through its templates
+- Dolphin and other Qt/KDE apps, via qt6ct/qt5ct + kdeglobals
+  (`home/theming.nix`, Fusion style, breeze-dark icons)
 - noctalia-greeter (same colours, set in `modules/desktop.nix`)
 - Hyprland borders (`home/hypr/config/colors.lua`)
 - Spotify (spicetify `customColorScheme` in `home/spicetify.nix`)
 
 Light mode uses the site's light palette.
+
+## Firefox bookmarks in the launcher
+
+`home/noctalia/plugins/firefox-bookmarks` is a small Noctalia plugin. Type in
+the launcher as usual and matching Firefox bookmarks appear under the apps;
+`/bm something` searches only bookmarks. It reads a copy of each profile's
+`places.sqlite`, so it works with Firefox open or closed, and refreshes when
+the bookmarks change.
 
 ## Install / switch
 
