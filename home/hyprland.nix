@@ -10,7 +10,7 @@
     # Same as ~/.config/uwsm/env on CachyOS
     "uwsm/env".text = ''
       export QT_QPA_PLATFORM="wayland;xcb"
-      export QT_QPA_PLATFORMTHEME=qt6ct
+      export QT_QPA_PLATFORMTHEME=kde # Dolphin & co. follow kdeglobals (see modules/desktop.nix)
       export ELECTRON_OZONE_PLATFORM_HINT=auto
       export BROWSER=firefox
       export TERMINAL=kitty

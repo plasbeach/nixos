@@ -4,6 +4,7 @@
 let
   plasbeach = pkgs.callPackage ../assets { };
   wallpaper = "${plasbeach}/share/wallpapers/postiers.webp";
+  palette = builtins.fromJSON (builtins.readFile ../assets/plasbeach-palette.json);
 in
 
 {
@@ -37,26 +38,21 @@ in
       appearance = {
         font_family = "Gothic Terminal";
         theme_mode = "dark";
-        # plasbeach palette, same as the shell (assets/plasbeach-palette.json)
+        # plasbeach palette, same file as the shell (assets/plasbeach-palette.json)
         scheme = "Synced";
-        palette = {
-          primary = "#b9a0ff";
-          on_primary = "#121019";
-          secondary = "#7c4dff";
-          on_secondary = "#ffffff";
-          tertiary = "#2dd4bf";
-          on_tertiary = "#121019";
-          error = "#f87171";
-          on_error = "#121019";
-          surface = "#121019";
-          on_surface = "#ece8f4";
-          surface_variant = "#1c1826";
-          on_surface_variant = "#a49db5";
-          outline = "#3d3552";
-          shadow = "#000000";
-          hover = "#2e2150";
-          on_hover = "#d4c2ff";
-        };
+        palette =
+          let
+            p = palette.dark;
+          in
+          {
+            inherit (p)
+              primary on_primary secondary on_secondary tertiary on_tertiary
+              error on_error surface on_surface on_surface_variant hover on_hover
+              ;
+            surface_variant = p.surface_container;
+            outline = p.outline_variant;
+            shadow = "#000000";
+          };
         wallpaper = {
           path = wallpaper;
           fill_mode = "crop";
@@ -73,6 +69,16 @@ in
   programs.dconf.enable = true;
   services.gvfs.enable = true; # trash, mtp, network shares in Dolphin
   services.udisks2.enable = true;
+
+  # Qt/KDE apps (Dolphin, Ark...) use KDE's own platform theme, which reads the
+  # colour scheme Noctalia writes into ~/.config/kdeglobals. This also puts the
+  # Qt plugin dirs on QT_PLUGIN_PATH; without that, Nix-built Qt apps never
+  # load a user-installed platform theme and stay unthemed.
+  qt = {
+    enable = true;
+    platformTheme = "kde";
+    style = "breeze";
+  };
 
   # Dolphin outside Plasma: without a menu file its "Open with" list is empty
   environment.etc."xdg/menus/applications.menu".source =
