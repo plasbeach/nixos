@@ -34,9 +34,14 @@ in
   boot.kernelPackages = pkgs.linuxPackages_latest;
   hardware.enableRedistributableFirmware = true;
 
-  # NetworkManager (nmtui) instead of bare wpa_supplicant
+  # NetworkManager (nmtui) with iwd, same as the installed system.
+  # wpa_supplicant has to stay off (the ISO turns it on by default), but then
+  # NetworkManager needs iwd or the wifi card shows as "unavailable".
   networking.wireless.enable = lib.mkForce false;
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    wifi.backend = "iwd";
+  };
 
   nix.settings.experimental-features = [
     "nix-command"
