@@ -8,6 +8,9 @@ hl.config({
         follow_mouse  = 1,
         accel_profile = "flat",
         sensitivity   = 0,
+        -- "natural" scrolling everywhere: content follows your fingers / wheel,
+        -- like the touchpad on CachyOS. Set both to false for classic scrolling.
+        natural_scroll = true,
 
         touchpad = {
             natural_scroll = true,
