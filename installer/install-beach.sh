@@ -29,7 +29,7 @@ disk="${disk:-$default}"
 [ -b "$disk" ] || die "$disk is not a block device"
 
 echo
-echo "!!! EVERYTHING on $disk will be ERASED (CachyOS included). !!!"
+echo "!!! EVERYTHING on $disk will be ERASED (any existing OS included). !!!"
 read -rp "Type the disk name again to confirm ($disk): " confirm
 [ "$confirm" = "$disk" ] || die "confirmation did not match, nothing touched"
 

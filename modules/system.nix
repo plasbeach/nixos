@@ -3,8 +3,8 @@
 
 {
   # ── Boot ──────────────────────────────────────────────────────────────────
-  # CachyOS used GRUB + grub-btrfs; on NixOS every rebuild is a boot entry,
-  # so systemd-boot is enough to roll back.
+  # systemd-boot: every rebuild is a boot entry, so rolling back is just
+  # picking an older generation.
   boot = {
     loader = {
       systemd-boot.enable = true;
@@ -20,9 +20,8 @@
     # native 1920x1200 once, right at the start, instead of again later.
     initrd.kernelModules = [ "i915" ];
 
-    # Closest thing to linux-cachyos in plain nixpkgs.
-    # Switch to pkgs.linuxPackages (LTS) if something breaks, like the
-    # linux-cachyos-lts fallback.
+    # Latest stable kernel; switch to pkgs.linuxPackages (LTS) if
+    # something breaks.
     kernelPackages = pkgs.linuxPackages_latest;
 
     # Plymouth splash, quiet boot
@@ -31,7 +30,7 @@
     kernelParams = [ "quiet" "splash" "udev.log_priority=3" ];
   };
 
-  # CachyOS ships zram by default
+  # Compressed swap in RAM
   zramSwap.enable = true;
 
   # ── Nix ───────────────────────────────────────────────────────────────────

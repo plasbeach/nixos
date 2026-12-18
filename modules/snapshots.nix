@@ -1,4 +1,4 @@
-# Snapper snapshots, like on CachyOS. Only turns on when / is Btrfs,
+# Snapper snapshots. Only turns on when / is Btrfs,
 # so the config still builds on the current ext4 test install.
 { config, lib, pkgs, user, ... }:
 

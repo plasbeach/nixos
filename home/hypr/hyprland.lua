@@ -1,4 +1,4 @@
--- Hyprland config (Lua, Hyprland >= 0.55), ported from the CachyOS setup.
+-- Hyprland config (Lua, Hyprland >= 0.55).
 -- Managed by home-manager: edit the files in the nixos repo under home/hypr/.
 -- Each require() runs in its own scope, so an error in one module doesn't
 -- stop the others from loading.

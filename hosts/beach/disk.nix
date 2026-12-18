@@ -1,7 +1,7 @@
 # Disk layout for beach, used by disko both to partition the disk at
 # install time and to generate fileSystems for the running system.
 #
-# GPT: 1 GiB EFI partition + one Btrfs partition with CachyOS-style
+# GPT: 1 GiB EFI partition + one Btrfs partition with the usual
 # subvolumes (@, @home, @nix, @log, @cache, @snapshots).
 #
 # Called as a function so the installer can pass another disk:

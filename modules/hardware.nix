@@ -30,7 +30,7 @@
   services.fwupd.enable = true;
   services.fstrim.enable = true;
 
-  # ananicy-cpp with the CachyOS rule set
+  # ananicy-cpp: automatic process priorities, with the large community rule set
   services.ananicy = {
     enable = true;
     package = pkgs.ananicy-cpp;

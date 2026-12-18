@@ -1,7 +1,7 @@
 # Noctalia shell (bar, launcher, lockscreen, notifications, clipboard, OSD...)
 #
 # By default noctalia keeps its config editable from its own Settings window.
-# To make it declarative, copy your CachyOS files into this repo:
+# To pin settings you changed there, copy them into this repo:
 #   ~/.config/noctalia/config.toml   ->  home/noctalia/config.toml
 #   ~/.config/noctalia/palettes/*.json -> home/noctalia/palettes/
 # and they will be picked up automatically on the next rebuild.

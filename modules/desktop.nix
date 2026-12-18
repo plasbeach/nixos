@@ -11,7 +11,7 @@ in
   # ── Compositor ────────────────────────────────────────────────────────────
   programs.hyprland = {
     enable = true;
-    withUWSM = true; # same as CachyOS: Hyprland is started through UWSM
+    withUWSM = true; # Hyprland is started through UWSM (systemd session)
     xwayland.enable = true;
   };
 
