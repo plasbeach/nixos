@@ -4,7 +4,7 @@
 let
   plasbeach = pkgs.callPackage ../assets { };
   wallpaper = "${plasbeach}/share/wallpapers/postiers.webp";
-  palette = builtins.fromJSON (builtins.readFile ../assets/plasbeach-palette.json);
+  palette = builtins.fromJSON (builtins.readFile ../assets/palettes/plasbeach.json);
 in
 
 {
@@ -46,7 +46,8 @@ in
       appearance = {
         font_family = "Gothic Terminal";
         theme_mode = "dark";
-        # plasbeach palette, same file as the shell (assets/plasbeach-palette.json)
+        # plasbeach palette, default profile (assets/palettes/plasbeach.json);
+        # "Synced" follows whatever profile Noctalia uses after you log in
         scheme = "Synced";
         palette =
           let

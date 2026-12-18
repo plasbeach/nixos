@@ -68,20 +68,22 @@ and `[wallpaper.default] path = "~/Pictures/Wallpapers/postiers.webp"` to it.
 
 ## Colours
 
-Everything uses the **plasbeach palette** from plasbea.ch's `theme/theme.css`
-pushed further into purple to match the wallpaper
-(dark: `#1a0e3a` background, `#9b87ff` / `#6445e8` violets, `#d46bf0` magenta).
-It lives in `assets/plasbeach-palette.json` as a Noctalia palette and is used by:
+Colour profiles live in `assets/palettes/` as Noctalia palettes. Pick one in
+Noctalia's **Settings > Appearance > custom palette**:
 
-- Noctalia (`theme.source = "custom"`), which also writes it to GTK 3/4,
-  Qt + KDE colour schemes, kitty, alacritty and btop through its templates
-- Dolphin and other Qt/KDE apps, via qt6ct/qt5ct + kdeglobals
-  (`home/theming.nix`, Fusion style, breeze-dark icons)
-- noctalia-greeter (same colours, set in `modules/desktop.nix`)
-- Hyprland borders (`home/hypr/config/colors.lua`)
-- Spotify (spicetify `customColorScheme` in `home/spicetify.nix`)
+| profile | look |
+|---|---|
+| `plasbeach` (default) | the plasbeach Firefox theme: near-black violet `#0b0616`, `#b08cff` / `#7c4dff` accents |
+| `plasbeach-midnight` | darkest, almost black `#06030c`, indigo-violet accents |
+| `plasbeach-postiers` | saturated purple `#1a0e3a` sampled from the wallpaper |
+| `plasbeach-mauve` | dark plum `#100815`, mauve / pink accents |
 
-Light mode uses the site's light palette.
+Terminal colours stay in blues, purples, mauve and pink in every profile.
+Noctalia pushes the profile to GTK 3/4, Qt/KDE (Dolphin & co., through kdeglobals),
+kitty, alacritty, btop, Hyprland's borders (`~/.config/hypr/noctalia.lua`, read by
+`home/hypr/config/colors.lua`) and the login screen (Synced). Spotify keeps the
+default profile's colours (`home/spicetify.nix`). Drop another `.json` in
+`assets/palettes/` to add a profile.
 
 ## Firefox bookmarks in the launcher
 

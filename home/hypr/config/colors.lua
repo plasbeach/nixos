@@ -1,10 +1,12 @@
--- plasbeach palette, tuned to the "Home of the Postiers" wallpaper
--- (same colours as assets/plasbeach-palette.json, dark variant)
+-- Border colours follow the Noctalia colour profile you pick.
+-- Noctalia's hyprland template writes ~/.config/hypr/noctalia.lua whenever the
+-- theme changes; until it exists, fall back to the default plasbeach profile
+-- (assets/palettes/plasbeach.json).
+local ok, noctalia = pcall(function() return require("noctalia") end)
+local c = (ok and type(noctalia) == "table" and noctalia.colors) or {}
+
 return {
-    accent  = "rgb(6445e8)", -- wallpaper glow (indigo-violet)
-    link    = "rgb(9b87ff)", -- light violet
-    tint    = "rgb(e2d6ff)",
-    magenta = "rgb(d46bf0)", -- wallpaper magenta
-    surface = "rgb(27164f)",
-    border  = "rgb(4a3390)",
+    accent  = c.secondary or "rgb(7c4dff)",
+    link    = c.primary   or "rgb(b08cff)",
+    border  = "rgb(3d2f63)",
 }
