@@ -35,8 +35,9 @@ read -rp "Type the disk name again to confirm ($disk): " confirm
 
 bold "3/6 Partitioning + Btrfs subvolumes (disko)"
 work="$(mktemp -d)"
-cp -rL "$BUNDLED/." "$work/"
-chmod -R u+w "$work"
+cp -r --no-preserve=mode "$BUNDLED/." "$work/"
+# drop nix-build `result` links and any other dangling symlinks
+find "$work" -type l ! -exec test -e {} \; -delete
 disko --mode destroy,format,mount --yes-wipe-all-disks \
   "$work/hosts/$HOST/disk.nix" --argstr device "$disk"
 
