@@ -74,7 +74,7 @@ Noctalia's **Settings > Appearance > custom palette**:
 
 | profile | look |
 |---|---|
-| `plasbeach` (default) | the plasbeach Firefox theme: near-black violet `#0b0616`, `#b08cff` / `#7c4dff` accents |
+| `plasbeach` (default) | the plasbeach Firefox theme: near-black violet `#0b0616`, `#9d5cff` / `#6a2bff` accents |
 | `plasbeach-midnight` | darkest, almost black `#06030c`, indigo-violet accents |
 | `plasbeach-postiers` | saturated purple `#1a0e3a` sampled from the wallpaper |
 | `plasbeach-mauve` | dark plum `#100815`, mauve / pink accents |

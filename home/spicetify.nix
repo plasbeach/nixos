@@ -19,12 +19,12 @@ in
       player = "1a1230";
       card = "1a1230";
       shadow = "000000";
-      selected-row = "b08cff";
-      button = "b08cff";
+      selected-row = "9d5cff";
+      button = "9d5cff";
       button-active = "d4c2ff";
       button-disabled = "3d2f63";
       tab-active = "2a1d4a";
-      notification = "7c4dff";
+      notification = "6a2bff";
       notification-error = "f87171";
       misc = "3d2f63";
     };
