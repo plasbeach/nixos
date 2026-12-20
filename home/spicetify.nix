@@ -10,6 +10,9 @@ in
   programs.spicetify = {
     enable = true;
     theme = spicePkgs.themes.sleek;
+    # Native Wayland. Without it Spotify falls back to X11 and only starts
+    # from a terminal (which has DISPLAY), not from the launcher.
+    wayland = true;
     # plasbeach palette (dark, matches the plasbeach Firefox theme)
     customColorScheme = {
       text = "ece8f4";
