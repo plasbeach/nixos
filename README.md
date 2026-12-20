@@ -129,6 +129,6 @@ New files must be `git add`-ed before a rebuild, flakes ignore untracked files.
   `hardware-configuration.nix` must be generated with `--no-filesystems`.
 - Firewall denies incoming by default; `nix-ld` is on for prebuilt binaries.
 - `intellij-idea` is the unified build (`idea-oss` is marked insecure in nixpkgs).
-- Spotify uses spicetify's `sleek` theme recoloured with the plasbeach palette.
+- Spotify uses the plasbeach spicetify theme (`assets/spicetify/plasbeach`): Gothic Terminal headings, glow, scanlines.
 - Multipass isn't packaged in nixpkgs; use quickemu or virt-manager.
 - Steam isn't installed; add `programs.steam.enable = true;` if you want it.
