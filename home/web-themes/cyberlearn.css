@@ -1,0 +1,120 @@
+/* Cyberlearn (HES-SO Moodle, Boost theme: Bootstrap 4 and 5 variables) */
+:root, html, body {
+  --primary: var(--pb-secondary) !important;
+  --secondary: var(--pb-surface) !important;
+  --info: var(--pb-primary) !important;
+  --success: var(--pb-primary) !important;
+  --warning: var(--pb-tertiary) !important;
+  --danger: var(--pb-error) !important;
+  --light: var(--pb-surface) !important;
+  --dark: var(--pb-text) !important;
+  --white: var(--pb-bg) !important;
+  --gray: var(--pb-subtext) !important;
+  --gray-dark: var(--pb-text) !important;
+  --bs-body-bg: var(--pb-bg) !important;
+  --bs-body-color: var(--pb-text) !important;
+  --bs-emphasis-color: var(--pb-text) !important;
+  --bs-secondary-color: var(--pb-subtext) !important;
+  --bs-secondary-bg: var(--pb-surface) !important;
+  --bs-tertiary-bg: var(--pb-bg-alt) !important;
+  --bs-tertiary-color: var(--pb-subtext) !important;
+  --bs-border-color: var(--pb-outline) !important;
+  --bs-border-color-translucent: var(--pb-outline) !important;
+  --bs-primary: var(--pb-secondary) !important;
+  --bs-primary-rgb: var(--pb-secondary-rgb) !important;
+  --bs-link-color: var(--pb-primary) !important;
+  --bs-link-hover-color: var(--pb-tertiary) !important;
+  --bs-link-color-rgb: var(--pb-primary-rgb) !important;
+  --bs-link-hover-color-rgb: var(--pb-tertiary-rgb) !important;
+  --bs-white: var(--pb-bg) !important;
+  --bs-light: var(--pb-surface) !important;
+  --bs-dark: var(--pb-text) !important;
+  --bs-card-bg: var(--pb-surface) !important;
+  --bs-heading-color: var(--pb-text) !important;
+  --bs-white-rgb: var(--pb-bg-rgb) !important;
+  --bs-light-rgb: var(--pb-surface-rgb) !important;
+  --bs-body-bg-rgb: var(--pb-bg-rgb) !important;
+  --bs-body-color-rgb: var(--pb-text-rgb) !important;
+  color-scheme: dark !important;
+}
+html, body, #page, #page-wrapper, #page.drawers, #region-main, #region-main-box, .main-inner,
+#page-content, #topofscroll, .pagelayout-standard #page.drawers .main-inner,
+.course-content, .course-section, .section, #page-footer, footer, .activity-item, .bg-white,
+.path-mod #region-main, .navbar.bg-white, .navbar-light, .secondary-navigation, #page-header {
+  background-color: var(--pb-bg) !important;
+  color: var(--pb-text) !important;
+}
+.navbar, .fixed-top.navbar, nav.navbar, .drawer, .drawer-left, .drawer-right, .drawer-header,
+.courseindex, .bg-light, .card, .block, .list-group-item, .dropdown-menu, .modal-content,
+.popover, .popover-body, .toast, .moremenu .dropdown-menu, .message-app, .message-app .panel-header-container,
+.activity-header, .activity-information, .activity-dates, .alert-info, .alert-secondary,
+.course-summaryitem, .dashboard-card, .block_myoverview .card, .table thead th, .generaltable thead th,
+.tertiary-navigation, .filemanager, .fp-content, .editor_atto_content_wrap, .tox .tox-edit-area__iframe,
+.badge-light, .bg-gray, .page-header-headings, .forumpost, .discussion-list thead th {
+  background-color: var(--pb-surface) !important;
+  color: var(--pb-text) !important;
+  border-color: var(--pb-outline) !important;
+}
+.courseindex .courseindex-item:hover, .list-group-item-action:hover, .dropdown-item:hover,
+.dropdown-item:focus, .activity-item:hover, .table-hover tbody tr:hover, .courseindex .courseindex-item.pageitem {
+  background-color: var(--pb-hover) !important;
+  color: var(--pb-text) !important;
+}
+.dropdown-item.active, .dropdown-item:active, .courseindex .courseindex-item.pageitem a { background-color: var(--pb-secondary) !important; color: var(--pb-on-secondary) !important; }
+.table, .generaltable, .table td, .table th, .generaltable td, .generaltable th, hr,
+.border, .border-top, .border-bottom, .card-header, .card-footer {
+  color: var(--pb-text) !important;
+  border-color: var(--pb-outline) !important;
+  background-color: transparent;
+}
+.table-striped tbody tr:nth-of-type(odd), .generaltable tbody tr:nth-of-type(odd) { background-color: var(--pb-bg-alt) !important; }
+
+body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .text-dark, .dropdown-item, .nav-link, .navbar-light .navbar-nav .nav-link,
+.activityname, .instancename, .sectionname, .courseindex-link, label, legend, .card-title, .page-header-headings h1 {
+  color: var(--pb-text) !important;
+}
+.text-muted, .dimmed_text, .dimmed, .small.text-muted, .activity-altcontent, .text-secondary, .form-text {
+  color: var(--pb-subtext) !important;
+}
+a, .btn-link, .aalink { color: var(--pb-primary) !important; }
+a:hover, .btn-link:hover { color: var(--pb-tertiary) !important; }
+
+/* active tab underline + primary buttons */
+.moremenu .nav-link.active, .moremenu .nav-link[aria-current="true"], .nav-tabs .nav-link.active {
+  border-bottom-color: var(--pb-primary) !important;
+  color: var(--pb-text) !important;
+  background-color: transparent !important;
+}
+.btn-primary, .btn-primary:not(:disabled):not(.disabled):active, .badge-primary, .bg-primary,
+.progress-bar, .custom-control-input:checked ~ .custom-control-label::before, .form-check-input:checked,
+.page-item.active .page-link {
+  background-color: var(--pb-secondary) !important;
+  border-color: var(--pb-secondary) !important;
+  color: var(--pb-on-secondary) !important;
+}
+.btn-primary:hover { background-color: var(--pb-primary) !important; border-color: var(--pb-primary) !important; }
+.btn-secondary, .btn-outline-secondary, .btn-light, .page-link, .btn-footer-popover, .btn-icon:hover {
+  background-color: var(--pb-surface) !important;
+  border-color: var(--pb-outline) !important;
+  color: var(--pb-text) !important;
+}
+.btn-secondary:hover, .btn-outline-secondary:hover, .btn-light:hover { background-color: var(--pb-hover) !important; }
+.completion-info .btn-success, .badge-success, .bg-success, .alert-success {
+  background-color: color-mix(in srgb, var(--pb-primary) 25%, var(--pb-bg)) !important;
+  border-color: var(--pb-primary) !important;
+  color: var(--pb-text) !important;
+}
+.alert-warning, .badge-warning { background-color: color-mix(in srgb, var(--pb-tertiary) 20%, var(--pb-bg)) !important; color: var(--pb-text) !important; border-color: var(--pb-tertiary) !important; }
+
+input, textarea, select, .form-control, .custom-select, .form-select, .input-group-text, .form-autocomplete-selection {
+  background-color: var(--pb-bg-alt) !important;
+  color: var(--pb-text) !important;
+  border-color: var(--pb-outline) !important;
+}
+
+/* activity icons are dark line-art on light tiles */
+.activityiconcontainer { background-color: var(--pb-hover) !important; }
+.activityiconcontainer .activityicon, .icon[src*="/monologo"], img.icon[src*="monologo"] { filter: invert(1) hue-rotate(180deg) brightness(1.2) !important; }
+.navbar-brand img, .logo img { filter: brightness(0) invert(0.92); }
+
+::selection { background: var(--pb-outline) !important; color: var(--pb-text) !important; }

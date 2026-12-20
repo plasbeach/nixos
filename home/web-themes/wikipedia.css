@@ -1,0 +1,122 @@
+/* Wikipedia (Vector 2022 / Codex design tokens), forced to the dark palette */
+:root, html.skin-theme-clientpref-day, html.skin-theme-clientpref-night, html.skin-theme-clientpref-os {
+  --background-color-base: var(--pb-bg) !important;
+  --background-color-base-fixed: var(--pb-bg) !important;
+  --background-color-neutral: var(--pb-surface) !important;
+  --background-color-neutral-subtle: var(--pb-bg-alt) !important;
+  --background-color-interactive: var(--pb-surface) !important;
+  --background-color-interactive-subtle: var(--pb-bg-alt) !important;
+  --background-color-interactive-subtle--hover: var(--pb-hover) !important;
+  --background-color-interactive--hover: var(--pb-hover) !important;
+  --background-color-disabled: var(--pb-outline) !important;
+  --background-color-disabled-subtle: var(--pb-surface) !important;
+  --background-color-progressive: var(--pb-secondary) !important;
+  --background-color-progressive--hover: var(--pb-primary) !important;
+  --background-color-progressive--active: var(--pb-secondary) !important;
+  --background-color-progressive-subtle: var(--pb-surface) !important;
+  --background-color-progressive-subtle--hover: var(--pb-hover) !important;
+  --background-color-notice-subtle: var(--pb-surface) !important;
+  --background-color-warning-subtle: color-mix(in srgb, var(--pb-tertiary) 15%, var(--pb-bg)) !important;
+  --background-color-error-subtle: color-mix(in srgb, var(--pb-error) 15%, var(--pb-bg)) !important;
+  --background-color-success-subtle: color-mix(in srgb, var(--pb-primary) 15%, var(--pb-bg)) !important;
+  --background-color-backdrop-light: color-mix(in srgb, var(--pb-bg) 65%, transparent) !important;
+  --color-base: var(--pb-text) !important;
+  --color-base--hover: var(--pb-text) !important;
+  --color-emphasized: var(--pb-text) !important;
+  --color-subtle: var(--pb-subtext) !important;
+  --color-placeholder: var(--pb-subtext) !important;
+  --color-disabled: var(--pb-outline) !important;
+  --color-inverted: var(--pb-bg) !important;
+  --color-inverted-fixed: var(--pb-text) !important;
+  --color-progressive: var(--pb-primary) !important;
+  --color-progressive--hover: var(--pb-tertiary) !important;
+  --color-progressive--active: var(--pb-secondary) !important;
+  --color-progressive--focus: var(--pb-primary) !important;
+  --color-visited: color-mix(in srgb, var(--pb-primary) 60%, var(--pb-tertiary)) !important;
+  --color-link-red: var(--pb-error) !important;
+  --color-link-red--visited: var(--pb-error) !important;
+  --color-success: var(--pb-primary) !important;
+  --color-warning: var(--pb-tertiary) !important;
+  --color-icon-success: var(--pb-primary) !important;
+  --color-icon-warning: var(--pb-tertiary) !important;
+  --border-color-base: var(--pb-outline) !important;
+  --border-color-subtle: var(--pb-outline) !important;
+  --border-color-muted: var(--pb-surface) !important;
+  --border-color-interactive: var(--pb-outline) !important;
+  --border-color-progressive: var(--pb-primary) !important;
+  --border-color-progressive--hover: var(--pb-tertiary) !important;
+  --border-color-progressive--focus: var(--pb-primary) !important;
+  --border-color-success: var(--pb-primary) !important;
+  --border-color-warning: var(--pb-tertiary) !important;
+  --outline-color-progressive--focus: var(--pb-primary) !important;
+  --box-shadow-color-progressive--focus: var(--pb-primary) !important;
+  color-scheme: dark !important;
+}
+
+html, body, .mw-page-container, .vector-header-container, .vector-sticky-header,
+.mw-body, #content, .vector-pinnable-element, .vector-dropdown-content, .vector-menu-content,
+.vector-toc, #mw-panel, #mw-head, .mw-footer-container, #footer, .mw-header {
+  background-color: var(--pb-bg) !important;
+  color: var(--pb-text) !important;
+}
+a, a:link, .mw-parser-output a.external, .vector-menu-content-list a { color: var(--pb-primary) !important; }
+a:visited { color: color-mix(in srgb, var(--pb-primary) 60%, var(--pb-tertiary)) !important; }
+a:hover { color: var(--pb-tertiary) !important; }
+a.new, a.new:visited { color: var(--pb-error) !important; }
+
+/* boxes and tables with hard-coded light backgrounds */
+.infobox, .wikitable, .navbox, .navbox-inner, .navbox-subgroup, .ambox, .tmbox, .ombox, .cmbox,
+.thumbinner, .sidebar, .toc, #toc, .quotebox, .mw-collapsible, .mbox-small, .side-box,
+.vertical-navbox, .metadata, .reflist, .catlinks, .hatnote, .portal, .module-shortcutboxplain,
+#mp-upper, #mp-lower, #mp-left, #mp-right, #mp-bottom, #mp-tfa, #mp-dyk, #mp-itn, #mp-otd, #mp-tfp,
+.mp-box, .main-page-block, .MainPageBG, .mw-highlight, pre, code {
+  background-color: var(--pb-bg-alt) !important;
+  color: var(--pb-text) !important;
+  border-color: var(--pb-outline) !important;
+}
+.wikitable > tr > th, .wikitable > * > tr > th, .infobox th, .infobox-above, .infobox-header,
+.infobox-subheader, .navbox-title, .navbox-group, .navbox-abovebelow, .sidebar-title,
+.sidebar-heading, .mp-h2, #mp-upper h2, #mp-lower h2, .vector-menu-heading,
+/* inline light backgrounds (#fxxxxx, #exxxxx, white); real colour swatches are left alone */
+[style*="background:#f8" i], [style*="background:#f9" i], [style*="background:#fa" i], [style*="background:#fb" i], [style*="background:#fc" i], [style*="background:#fd" i], [style*="background:#fe" i], [style*="background:#ff" i], [style*="background:#e8" i], [style*="background:#e9" i], [style*="background:#ea" i], [style*="background:#eb" i], [style*="background:#ec" i], [style*="background:#ed" i], [style*="background:#ee" i], [style*="background:#ef" i], [style*="background:white" i],
+[style*="background: #f8" i], [style*="background: #f9" i], [style*="background: #fa" i], [style*="background: #fb" i], [style*="background: #fc" i], [style*="background: #fd" i], [style*="background: #fe" i], [style*="background: #ff" i], [style*="background: #e8" i], [style*="background: #e9" i], [style*="background: #ea" i], [style*="background: #eb" i], [style*="background: #ec" i], [style*="background: #ed" i], [style*="background: #ee" i], [style*="background: #ef" i], [style*="background: white" i],
+[style*="background-color:#f8" i], [style*="background-color:#f9" i], [style*="background-color:#fa" i], [style*="background-color:#fb" i], [style*="background-color:#fc" i], [style*="background-color:#fd" i], [style*="background-color:#fe" i], [style*="background-color:#ff" i], [style*="background-color:#e8" i], [style*="background-color:#e9" i], [style*="background-color:#ea" i], [style*="background-color:#eb" i], [style*="background-color:#ec" i], [style*="background-color:#ed" i], [style*="background-color:#ee" i], [style*="background-color:#ef" i], [style*="background-color:white" i],
+[style*="background-color: #f8" i], [style*="background-color: #f9" i], [style*="background-color: #fa" i], [style*="background-color: #fb" i], [style*="background-color: #fc" i], [style*="background-color: #fd" i], [style*="background-color: #fe" i], [style*="background-color: #ff" i], [style*="background-color: #e8" i], [style*="background-color: #e9" i], [style*="background-color: #ea" i], [style*="background-color: #eb" i], [style*="background-color: #ec" i], [style*="background-color: #ed" i], [style*="background-color: #ee" i], [style*="background-color: #ef" i], [style*="background-color: white" i] {
+  background: var(--pb-surface) !important;
+  color: var(--pb-text) !important;
+}
+.navbox-even { background-color: var(--pb-bg-alt) !important; }
+.navbox-odd, .navbox-list { background-color: var(--pb-bg) !important; }
+[style*="color:black"], [style*="color: black"], [style*="color:#000"], [style*="color: #000"] { color: var(--pb-text) !important; }
+
+/* transparent diagrams keep a light backing so black lines stay readable */
+.mw-file-element[src$=".svg.png"], img[src*=".svg"], .mwe-math-fallback-image-inline,
+.mwe-math-fallback-image-display, .mwe-math-element img {
+  background-color: #f2eefb !important;
+  border-radius: 3px;
+}
+
+/* inputs and buttons */
+input, textarea, select, .cdx-text-input__input, .cdx-search-input__input-wrapper,
+.cdx-button:not(.cdx-button--weight-quiet), .oo-ui-inputWidget-input {
+  background-color: var(--pb-surface) !important;
+  color: var(--pb-text) !important;
+  border-color: var(--pb-outline) !important;
+}
+.cdx-button--action-progressive.cdx-button--weight-primary, .oo-ui-flaggedElement-primary.oo-ui-flaggedElement-progressive > .oo-ui-buttonElement-button {
+  background-color: var(--pb-secondary) !important;
+  color: var(--pb-on-secondary) !important;
+  border-color: var(--pb-secondary) !important;
+}
+
+/* article title in the pixel font */
+h1.firstHeading, #firstHeading, .mw-page-title-main {
+  font-family: var(--pb-font-title) !important;
+  font-weight: normal !important;
+}
+h1, h2, h3, h4, .mw-heading { color: var(--pb-text) !important; border-color: var(--pb-outline) !important; }
+
+/* the Wikipedia globe logo is black on transparent */
+.mw-logo-icon, .mw-logo-wordmark, .mw-logo-tagline, .mw-wiki-logo { filter: invert(0.9) sepia(1) hue-rotate(215deg) saturate(2.5); }
+
+::selection { background: var(--pb-outline) !important; color: var(--pb-text) !important; }

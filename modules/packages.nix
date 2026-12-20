@@ -2,7 +2,16 @@
 { pkgs, ... }:
 
 {
-  programs.firefox.enable = true;
+  programs.firefox = {
+    enable = true;
+    # plasbeach website themes (home/web-themes.nix) live in userContent.css,
+    # which Firefox only reads with this pref. Sites are asked for their dark theme.
+    preferences = {
+      "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+      "layout.css.prefers-color-scheme.content-override" = 0;
+    };
+    preferencesStatus = "default"; # still changeable in about:config
+  };
   programs.git.enable = true;
 
   services.locate = {

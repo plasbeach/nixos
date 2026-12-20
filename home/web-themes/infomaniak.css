@@ -1,0 +1,43 @@
+/* Infomaniak (Manager, Mail, kDrive, kChat, Calendar...): uses its own dark mode
+   ("automatic" follows the system, which Firefox reports as dark), tints the greys and
+   moves the Infomaniak blue to purple. */
+:root, html, body {
+  color-scheme: dark !important;
+  --primary: var(--pb-secondary) !important;
+  --primary-color: var(--pb-secondary) !important;
+  --color-primary: var(--pb-secondary) !important;
+  --mat-sys-primary: var(--pb-primary) !important;
+  --mdc-theme-primary: var(--pb-primary) !important;
+  --kchat-primary: var(--pb-secondary) !important;
+  --button-bg: var(--pb-secondary) !important;
+  --link-color: var(--pb-primary) !important;
+  --sidebar-bg: var(--pb-bg-alt) !important;
+  --center-channel-bg: var(--pb-bg) !important;
+  --center-channel-color: var(--pb-text) !important;
+  --sidebar-text: var(--pb-text) !important;
+  --sidebar-text-active-border: var(--pb-primary) !important;
+  --mention-bg: var(--pb-tertiary) !important;
+  --mention-color: var(--pb-on-tertiary) !important;
+  --online-indicator: var(--pb-primary) !important;
+}
+html, body, app-root, ik-root, main, mat-sidenav-content, .mat-drawer-content, .app-content {
+  background-color: var(--pb-bg) !important;
+}
+mat-sidenav, .mat-drawer, mat-toolbar, .mat-toolbar, header, nav, aside, .sidebar,
+[class*="sidebar" i], [class*="menu-panel" i], .mat-mdc-menu-panel, .mat-mdc-dialog-surface,
+.mat-mdc-card, .mat-card, .card, .mdc-card {
+  background-color: var(--pb-bg-alt) !important;
+}
+.mat-mdc-card:hover, .mat-mdc-list-item:hover, .mat-mdc-menu-item:hover, [class*="item" i]:hover > a {
+  background-color: var(--pb-hover) !important;
+}
+::selection { background: var(--pb-outline) !important; color: var(--pb-text) !important; }
+
+/* blue accents that are not variables -> purple */
+.mat-mdc-unelevated-button.mat-primary, .mat-mdc-raised-button.mat-primary, .mat-mdc-fab.mat-primary,
+.mat-flat-button.mat-primary, .mat-raised-button.mat-primary, button.mat-primary, [class*="btn-primary"],
+button[class*="primary" i], .mdc-checkbox, .mdc-radio, .mat-mdc-slide-toggle, .mat-mdc-progress-bar,
+.mat-mdc-tab-link.mdc-tab--active, .mat-mdc-tab.mdc-tab--active, .mdc-tab-indicator, .mat-badge-content,
+.mat-mdc-progress-spinner, [class*="logo" i] svg, [class*="badge" i] {
+  filter: hue-rotate(60deg) saturate(1.1);
+}

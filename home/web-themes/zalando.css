@@ -1,0 +1,20 @@
+/* Zalando: no dark mode, so the page is inverted to dark (product photos and videos are
+   turned back) and the orange accents are moved to purple. */
+html {
+  filter: invert(0.94) hue-rotate(180deg) !important;
+  background-color: #fff !important;
+  color-scheme: light !important;
+}
+img, video, canvas, iframe, svg image, [style*="background-image"] {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+body { background-color: color-mix(in srgb, #fff 95%, var(--pb-primary)) !important; }
+
+/* orange (logo, add-to-bag, sale/deal badges, links) -> purple; black and white stay as they are */
+header svg, a[href="/"] svg, [class*="logo" i] svg, button[type="submit"], button[data-testid*="add-to-bag"],
+[data-testid*="price"] [class*="red" i], [class*="flag" i], [class*="badge" i], [class*="tag" i],
+[class*="deal" i], [class*="sale" i], [class*="promo" i], [class*="countdown" i], [class*="rating" i] svg,
+[aria-current="page"], [aria-selected="true"], input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  filter: hue-rotate(240deg) saturate(1.1) !important;
+}
