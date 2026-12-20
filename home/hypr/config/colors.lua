@@ -6,7 +6,7 @@ local ok, noctalia = pcall(function() return require("noctalia") end)
 local c = (ok and type(noctalia) == "table" and noctalia.colors) or {}
 
 return {
-    accent  = c.secondary or "rgb(7c4dff)",
-    link    = c.primary   or "rgb(b08cff)",
+    accent  = c.secondary or "rgb(6a2bff)",
+    link    = c.primary   or "rgb(9d5cff)",
     border  = "rgb(3d2f63)",
 }
