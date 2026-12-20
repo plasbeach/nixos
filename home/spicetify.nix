@@ -1,4 +1,6 @@
-# Spotify + spicetify, Sleek theme recoloured with the plasbeach palette.
+# Spotify + spicetify with the plasbeach theme (assets/spicetify/plasbeach, same as
+# themes/spicetify in the plasbeach repo): Gothic Terminal on headings and the
+# now-playing title (embedded in user.css), glow, CRT scanlines.
 { inputs, pkgs, ... }:
 
 let
@@ -9,24 +11,37 @@ in
 
   programs.spicetify = {
     enable = true;
-    theme = spicePkgs.themes.sleek;
-    # plasbeach palette (dark, matches the plasbeach Firefox theme)
+    theme = {
+      name = "plasbeach";
+      src = ../assets/spicetify/plasbeach;
+      injectCss = true;
+      replaceColors = true;
+      overwriteAssets = false;
+    };
+    # Native Wayland. Without it Spotify falls back to X11 and only starts
+    # from a terminal (which has DISPLAY), not from the launcher.
+    wayland = true;
+    # plasbeach default profile (assets/palettes/plasbeach.json)
     customColorScheme = {
       text = "ece8f4";
       subtext = "a99cc9";
       main = "0b0616";
+      main-elevated = "1a1230";
+      highlight = "2a1d4a";
+      highlight-elevated = "3d2f63";
       sidebar = "120b22";
       player = "1a1230";
       card = "1a1230";
       shadow = "000000";
       selected-row = "9d5cff";
-      button = "9d5cff";
-      button-active = "d4c2ff";
+      button = "6a2bff";
+      button-active = "9d5cff";
       button-disabled = "3d2f63";
       tab-active = "2a1d4a";
       notification = "6a2bff";
-      notification-error = "f87171";
+      notification-error = "ff2e7e";
       misc = "3d2f63";
+      scanline = "06030c";
     };
     enabledExtensions = with spicePkgs.extensions; [
       shuffle
