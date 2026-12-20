@@ -50,6 +50,9 @@ let
       padding = 10;
       widget_spacing = 8;
       background_opacity = 1.0;
+      # purple text and icons instead of white (follows the active colour profile)
+      color = "primary";
+      capsule_foreground = "primary";
       start = [
         "launcher"
         "wallpaper"
@@ -75,11 +78,13 @@ let
             "ram"
           ];
           fill = "surface_container";
+          foreground = "primary";
         }
         {
           id = "ws";
           members = [ "workspaces" ];
           fill = "surface_container";
+          foreground = "primary";
         }
       ];
     };
