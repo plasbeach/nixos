@@ -2,6 +2,17 @@
 # Here we only ship the Lua config files and the UWSM environment.
 { pkgs, ... }:
 
+let
+  # Starts an app through Hyprland (and UWSM) instead of directly, so Hyprland
+  # remembers the workspace it was launched from and opens the window there,
+  # even if you switched workspace while it was loading. Used by Noctalia's
+  # launcher (shell.launch_apps_custom_command in home/noctalia.nix).
+  hypr-launch = pkgs.writeShellScriptBin "hypr-launch" ''
+    [ $# -gt 0 ] || { echo "usage: hypr-launch <command> [args...]" >&2; exit 1; }
+    cmd="uwsm app --$(printf ' %q' "$@")"
+    exec hyprctl dispatch "hl.dsp.exec_cmd([==[$cmd]==])"
+  '';
+in
 {
   xdg.configFile = {
     "hypr/hyprland.lua".source = ./hypr/hyprland.lua;
@@ -20,6 +31,7 @@
   };
 
   home.packages = with pkgs; [
+    hypr-launch
     hyprpicker
     satty
     playerctl

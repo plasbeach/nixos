@@ -16,7 +16,12 @@ let
   # Used until you drop your own config.toml in home/noctalia/.
   # If you do, carry these over too (font, wallpaper, plasbeach theme).
   defaults = {
-    shell.font_family = "Gothic Terminal";
+    shell = {
+      font_family = "Gothic Terminal";
+      # Launch through Hyprland so apps open on the workspace they were started
+      # from (see hypr-launch in home/hyprland.nix).
+      launch_apps_custom_command = "hypr-launch $CMD";
+    };
     # plasbeach colour profile (assets/palettes/plasbeach.json, from the plasbeach
     # Firefox theme), pushed to GTK, Qt/KDE, kitty, alacritty, btop and Hyprland's
     # borders by noctalia's templates. Other profiles: Settings > Appearance >
