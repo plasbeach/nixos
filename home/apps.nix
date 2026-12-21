@@ -83,5 +83,6 @@
     logo_outer=38;2;106;43;255
     logo_inner=38;2;217;54;255
     spin=y
+    shading_mode=ascii
   '';
 }
