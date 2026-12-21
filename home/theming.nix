@@ -34,6 +34,24 @@ in
     run ${kwrite} --file kdeglobals --group General --key TerminalApplication kitty
   '';
 
+  # Firefox profiles may still link chrome/userContent.css to the old website
+  # themes (~/.config/plasbeach/userContent.css): drop that link and put back
+  # a userContent.css.bak that was moved aside for it.
+  home.activation.firefoxRemoveWebThemes = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    for root in "$HOME/.mozilla/firefox" "''${XDG_CONFIG_HOME:-$HOME/.config}/mozilla/firefox"; do
+      [ -d "$root" ] || continue
+      for target in "$root"/*/chrome/userContent.css; do
+        [ -L "$target" ] || continue
+        case "$(readlink "$target")" in
+          */plasbeach/userContent.css)
+            run rm "$target"
+            if [ -e "$target.bak" ]; then run mv "$target.bak" "$target"; fi
+            ;;
+        esac
+      done
+    done
+  '';
+
   dconf.settings."org/gnome/desktop/interface" = {
     gtk-theme = "adw-gtk3-dark";
     color-scheme = "prefer-dark";
