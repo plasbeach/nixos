@@ -146,7 +146,7 @@ let
       };
     };
     # Idle: fade out and lock (the lock screen with the logo) after 5 min,
-    # screen off after 10 min, or 2 min once locked
+    # screen off only after 30 min, so the logo lock screen stays up meanwhile
     idle = {
       pre_action_fade_seconds = 2.0;
       behavior = {
@@ -157,8 +157,7 @@ let
         };
         screen-off = {
           action = "screen_off";
-          timeout = 600;
-          locked_timeout = 120;
+          timeout = 1800;
           enabled = true;
         };
       };
