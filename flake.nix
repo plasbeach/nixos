@@ -2,12 +2,13 @@
   description = "plastic beach NixOS configuration (Hyprland + Noctalia)";
 
   inputs = {
-    # Rolling release: Hyprland's Lua config, noctalia and noctalia-greeter
-    # all need nixos-unstable right now.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Stable release. A few desktop pieces that move fast (Noctalia shell and
+    # its greeter) come from nixos-unstable, see the overlay in outputs.
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -31,11 +32,26 @@
     }@inputs:
     let
       user = "plastic";
+
+      # Packages taken from nixos-unstable on top of the stable base: Noctalia
+      # and noctalia-greeter (the config uses features newer than the
+      # versions in 26.11). Hyprland is the same 0.57 on both.
+      unstableOverlay = final: prev: {
+        inherit
+          (import inputs.nixpkgs-unstable {
+            inherit (prev.stdenv.hostPlatform) system;
+            config.allowUnfree = true;
+          })
+          noctalia
+          noctalia-greeter
+          ;
+      };
     in
     {
       nixosConfigurations.beach = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs user; };
         modules = [
+          { nixpkgs.overlays = [ unstableOverlay ]; }
           ./hosts/beach
           home-manager.nixosModules.home-manager
           {
