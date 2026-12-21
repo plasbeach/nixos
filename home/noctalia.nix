@@ -21,6 +21,9 @@ let
       # Launch through Hyprland so apps open on the workspace they were started
       # from (see hypr-launch in home/hyprland.nix).
       launch_apps_custom_command = "hypr-launch $CMD";
+      # plasbeach logo as your avatar: lock screen, Control Center, and the
+      # greeter's user picture (through AccountsService)
+      avatar_path = "${plasbeach}/share/plasbeach/avatar.png";
     };
     # plasbeach colour profile (assets/palettes/plasbeach.json, from the plasbeach
     # Firefox theme), pushed to GTK, Qt/KDE, kitty, alacritty, btop and Hyprland's
@@ -134,7 +137,6 @@ let
       widget_order = [ "plasbeach-logo" ];
       widget.plasbeach-logo = {
         type = "sticker";
-        output = "eDP-1";
         cx = 960.0;
         cy = 470.0;
         box_width = 420.0;
