@@ -127,6 +127,42 @@ let
       sqlite3 = lib.getExe pkgs.sqlite;
       open_command = "xdg-open";
     };
+    # plasbeach logo above the password box on the lock screen
+    lockscreen_widgets = {
+      enabled = true;
+      schema_version = 2;
+      widget_order = [ "plasbeach-logo" ];
+      widget.plasbeach-logo = {
+        type = "sticker";
+        output = "eDP-1";
+        cx = 960.0;
+        cy = 470.0;
+        box_width = 420.0;
+        box_height = 420.0;
+        settings = {
+          image_path = "${plasbeach}/share/plasbeach/logo.png";
+          background = false;
+        };
+      };
+    };
+    # Idle: fade out and lock (the lock screen with the logo) after 5 min,
+    # screen off after 10 min, or 2 min once locked
+    idle = {
+      pre_action_fade_seconds = 2.0;
+      behavior = {
+        lock = {
+          action = "lock";
+          timeout = 300;
+          enabled = true;
+        };
+        screen-off = {
+          action = "screen_off";
+          timeout = 600;
+          locked_timeout = 120;
+          enabled = true;
+        };
+      };
+    };
     wallpaper = {
       directory = "~/Pictures/Wallpapers";
       default.path = "${wallpaperDir}/postiers.webp";

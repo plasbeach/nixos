@@ -55,4 +55,35 @@
   #   #import "@local/lesson-template:0.1.0": *
   xdg.dataFile."typst/packages/local/lesson-template/0.1.0".source =
     ../assets/typst/lesson-template;
+
+  # `fetch` spins the plasbeach "P_" logo (assets/logo/plasbeach-logo.txt)
+  # in 3D instead of the distro logo, in the plasbeach purples.
+  # This file also picks which info lines show, in order.
+  xdg.configFile."fetch/logo.txt".source = ../assets/logo/plasbeach-logo.txt;
+  xdg.configFile."fetch/config".text = ''
+    os
+    host
+    kernel
+    uptime
+    packages
+    shell
+    wm
+    terminal
+    font
+    ---
+    cpu
+    gpu
+    memory
+    disk
+    battery
+    ip
+    ---
+    colors
+    label_color=38;2;157;92;255
+    logo_outer=38;2;106;43;255
+    logo_inner=38;2;217;54;255
+    solid_edges=1
+    depth=2.0
+    spin=y
+  '';
 }

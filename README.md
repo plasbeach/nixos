@@ -67,6 +67,15 @@ plasbeach repo. They are the defaults for:
 If you drop your own `home/noctalia/config.toml` in, add `shell.font_family = "Gothic Terminal"`
 and `[wallpaper.default] path = "~/Pictures/Wallpapers/postiers.webp"` to it.
 
+### Logo
+
+The plasbeach "P_" pixel logo lives in `assets/logo/`:
+
+- `plasbeach-logo.png` (512 px, neon glow) sits above the password box on the lock screen
+  (Noctalia `[lockscreen_widgets]` sticker). After 5 idle minutes the screen fades into that lock
+  screen; it turns off after 10 minutes, or 2 once locked.
+- `plasbeach-logo.txt` is the ASCII version that `fetch` spins in 3D (`~/.config/fetch/`).
+
 ## Colours
 
 Colour profiles live in `assets/palettes/` as Noctalia palettes. Pick one in
