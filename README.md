@@ -69,9 +69,9 @@ and `[wallpaper.default] path = "~/Pictures/Wallpapers/postiers.webp"` to it.
 
 ### Logo
 
-The plasbeach "P_" pixel logo lives in `assets/logo/`:
+The plasbeach logo (from the site favicon) lives in `assets/logo/`:
 
-- `plasbeach-logo.png` (512 px, neon glow) sits above the password box on the lock screen
+- `plasbeach-logo.png` (1024 px, neon glow, transparent) sits above the password box on the lock screen
   (Noctalia `[lockscreen_widgets]` sticker). After 5 idle minutes the screen fades into that lock
   screen; it turns off after 10 minutes, or 2 once locked.
 - `plasbeach-logo.txt` is the ASCII version that `fetch` spins in 3D (`~/.config/fetch/`).
