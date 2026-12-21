@@ -56,8 +56,9 @@
   xdg.dataFile."typst/packages/local/lesson-template/0.1.0".source =
     ../assets/typst/lesson-template;
 
-  # `fetch` spins the plasbeach logo (assets/logo/plasbeach-logo.txt)
-  # in 3D instead of the distro logo, in the plasbeach purples.
+  # `fetch` spins the plasbeach logo (assets/logo/plasbeach-logo.txt) in 3D
+  # instead of the distro logo: only the logo's strips are solid, coloured by
+  # part (blue frame, magenta diamond band, pink squares, white steps).
   # This file also picks which info lines show, in order.
   xdg.configFile."fetch/logo.txt".source = ../assets/logo/plasbeach-logo.txt;
   xdg.configFile."fetch/config".text = ''
@@ -84,5 +85,6 @@
     logo_inner=38;2;217;54;255
     spin=y
     shading_mode=ascii
+    solid_edges=1
   '';
 }
