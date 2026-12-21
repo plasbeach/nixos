@@ -6,6 +6,12 @@
   inputs,
 }:
 
+let
+  # one "name<TAB>description" line per optional part, asked in this order
+  features = pkgs.lib.concatMapStrings (f: "${f.name}\t${f.description}\n") (
+    import ../features.nix
+  );
+in
 pkgs.writeShellApplication {
   name = "install-beach";
   runtimeInputs = with pkgs; [
@@ -20,5 +26,8 @@ pkgs.writeShellApplication {
     gnugrep
     nixos-install-tools
   ];
-  text = builtins.replaceStrings [ "@bundled@" ] [ "${self}" ] (builtins.readFile ./install-beach.sh);
+  text = builtins.replaceStrings [ "@bundled@" "@features@" "@zoneinfo@" ]
+    [ "${self}" features "${pkgs.tzdata}/share/zoneinfo" ] (
+    builtins.readFile ./install-beach.sh
+  );
 }

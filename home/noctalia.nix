@@ -6,7 +6,13 @@
 #   ~/.config/noctalia/palettes/*.json -> home/noctalia/palettes/
 # and they will be picked up automatically on the next rebuild.
 # Keep the [plugins] / [plugin_settings] bits from the defaults below if you do.
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  osConfig,
+  profile,
+  ...
+}:
 
 let
   configFile = ./noctalia/config.toml;
@@ -21,6 +27,8 @@ let
       # Launch through Hyprland so apps open on the workspace they were started
       # from (see hypr-launch in home/hyprland.nix).
       launch_apps_custom_command = "hypr-launch $CMD";
+    }
+    // lib.optionalAttrs (profile == "plasbeach") {
       # plasbeach logo as your avatar: lock screen, Control Center, and the
       # greeter's user picture (through AccountsService)
       avatar_path = "${plasbeach}/share/plasbeach/avatar.png";
@@ -166,6 +174,8 @@ let
     };
     wallpaper = {
       directory = "~/Pictures/Wallpapers";
+    }
+    // lib.optionalAttrs osConfig.features.wallpaper {
       default.path = "${wallpaperDir}/postiers.webp";
     };
   };
@@ -206,7 +216,9 @@ in
   xdg.dataFile."noctalia/plugins/firefox-bookmarks".source = ./noctalia/plugins/firefox-bookmarks;
 
   # so it shows up in noctalia's wallpaper panel next to your own
-  home.file."Pictures/Wallpapers/postiers.webp".source = "${wallpaperDir}/postiers.webp";
+  home.file."Pictures/Wallpapers/postiers.webp" = lib.mkIf osConfig.features.wallpaper {
+    source = "${wallpaperDir}/postiers.webp";
+  };
 
   # Tools noctalia calls (screenshot annotation, bitwarden plugin)
   home.packages = with pkgs; [

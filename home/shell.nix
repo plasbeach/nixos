@@ -1,5 +1,5 @@
 # fish (login shell) + zsh as a backup
-{ pkgs, ... }:
+{ pkgs, host, ... }:
 
 {
   home.sessionPath = [ "$HOME/.local/bin" ];
@@ -19,8 +19,8 @@
       ".." = "cd ..";
       "..." = "cd ../..";
       # system maintenance
-      rebuild = "sudo nixos-rebuild switch --flake ~/nixos#beach";
-      update = "nix flake update --flake ~/nixos && sudo nixos-rebuild switch --flake ~/nixos#beach";
+      rebuild = "sudo nixos-rebuild switch --flake ~/nixos#${host}";
+      update = "nix flake update --flake ~/nixos && sudo nixos-rebuild switch --flake ~/nixos#${host}";
       cleanup = "sudo nix-collect-garbage --delete-older-than 14d";
     };
     functions = {

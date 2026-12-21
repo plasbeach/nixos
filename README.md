@@ -1,8 +1,25 @@
 # plastic beach — NixOS config
 
-Flake for the `beach` laptop (Intel i5-1334U, Intel UHD, 32 GB):
 **Hyprland (Lua config) via UWSM + Noctalia shell + noctalia-greeter**, fish,
 kitty, a purple plasbeach look, and a USB key that installs all of it.
+
+Two setups:
+
+| | `beach` (plasbeach) | `generic` (anyone) |
+|---|---|---|
+| machine | plasbeach's laptop (Intel i5-1334U, Intel UHD, 32 GB) | any x86_64 PC |
+| user | `plastic`, git identity, plasbeach avatar | your own user name, host name, time zone |
+| optional parts (`features.nix`) | all of them | the ones you pick in the installer |
+| school stuff (Typst template, GeoGebra) | yes | no |
+
+The optional parts: the Postiers wallpaper, the plasbeach Firefox theme +
+purple DuckDuckGo, Spotify (spicetify theme), Nextcloud client, office apps,
+chat apps, extras (Bitwarden, qBittorrent, Meld), developer tools,
+virtualisation (Docker, virt-manager, Wine), gaming. On the generic setup they
+are saved in `hosts/generic/local.nix`; flip one there and rebuild. To add a new
+one: an entry in `features.nix` (the installer then asks for it), and
+`lib.mkIf config.features.<name>` (or `osConfig.features.<name>` in home/)
+where it is set up.
 
 ## Layout
 
@@ -10,9 +27,13 @@ kitty, a purple plasbeach look, and a USB key that installs all of it.
 flake.nix                 inputs: nixpkgs 26.11 (stable), nixpkgs-unstable (Noctalia +
                           greeter only), home-manager 26.11, disko, spicetify-nix
 assets/                   wallpaper, Gothic Terminal font, palettes/ (colour profiles)
-hosts/beach/              host entry, hardware-configuration.nix, disk.nix (disko Btrfs layout)
+features.nix              optional parts, one switch each (config.features.<name>)
+hosts/beach/              plasbeach's laptop: host entry, Intel bits, hardware-configuration.nix
+hosts/generic/            any PC: settings.nix + local.nix (written by the installer)
 installer/                USB installer ISO + install-beach script
 modules/
+  features.nix            turns features.nix into NixOS options
+  disk.nix                disko Btrfs layout (both hosts)
   system.nix              boot (systemd-boot, plymouth, latest kernel), nix, locale, user
   hardware.nix            Intel GPU, bluetooth, power (ppd, intel-lpmd, ananicy-cpp), pipewire, printing/scanning
   networking.nix          NetworkManager (iwd backend, OpenVPN), firewall, resolved
@@ -28,6 +49,7 @@ home/
   noctalia/               drop config.toml and palettes/*.json here to make them declarative
   theming.nix             Bibata cursor, adw-gtk3, breeze icons, KDE theme for Qt apps
   shell.nix terminal.nix apps.nix spicetify.nix git.nix
+  plasbeach.nix           beach only: git identity, Typst template, GeoGebra
 ```
 
 ## Bootable USB installer
@@ -45,7 +67,7 @@ Boot the laptop from the key (UEFI), then:
 
 ```sh
 nmtui                 # connect to wifi
-sudo install-beach    # pick the disk -> ERASES it -> installs
+sudo install-beach    # plasbeach or generic -> pick the disk -> ERASES it -> installs
 ```
 
 No custom ISO at hand? Any NixOS live USB works too:
@@ -57,7 +79,7 @@ sudo nix --extra-experimental-features 'nix-command flakes' run github:plasbeach
 The script first fetches the latest version of this repo from GitHub (public,
 no login; falls back to the copy on the key when offline), so an old USB key
 still installs the current config. It then partitions the disk with disko
-(`hosts/beach/disk.nix`: 1 GiB EFI + Btrfs with
+(`modules/disk.nix`: 1 GiB EFI + Btrfs with
 `@ @home @nix @log @cache @snapshots`, zstd), puts the repo in `~/nixos`, generates
 `hardware-configuration.nix`, runs `nixos-install`, and asks for your
 password. Reboot, log in, done. Commit the new `hardware-configuration.nix`
@@ -131,6 +153,7 @@ cd ~/nixos
 sudo nixos-generate-config --no-filesystems --show-hardware-config > hosts/beach/hardware-configuration.nix
 nix flake lock
 sudo nixos-rebuild switch --flake .#beach
+# (generic: write hosts/generic/local.nix like the installer does, use hosts/generic and .#generic)
 
 # after that, the fish aliases do it:
 rebuild   # switch to the current config
@@ -166,7 +189,7 @@ bump the two `26.11` in `flake.nix`.
 ## Notes
 
 - Kernel: `linuxPackages_latest`; switch to `linuxPackages` (LTS) if something breaks.
-- File systems are declared in `hosts/beach/disk.nix` (disko), so
+- File systems are declared in `modules/disk.nix` (disko), so
   `hardware-configuration.nix` must be generated with `--no-filesystems`.
 - Firewall denies incoming by default; `nix-ld` is on for prebuilt binaries.
 - `intellij-idea` is the unified build (`idea-oss` is marked insecure in nixpkgs).

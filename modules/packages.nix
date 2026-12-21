@@ -1,5 +1,10 @@
 # System-wide CLI tools. GUI apps live in home/apps.nix.
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   # DuckDuckGo's own appearance settings (duckduckgo.com/params), filled from
@@ -23,7 +28,7 @@ in
 {
   programs.firefox = {
     enable = true;
-    policies.SearchEngines = {
+    policies.SearchEngines = lib.mkIf config.features.firefoxTheme {
       Add = [
         {
           Name = "DuckDuckGo plasbeach";

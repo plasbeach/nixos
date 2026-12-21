@@ -1,5 +1,5 @@
 # Boot, nix, locale, users — the base of the system.
-{ config, pkgs, user, ... }:
+{ config, pkgs, user, host, profile, ... }:
 
 {
   # ── Boot ──────────────────────────────────────────────────────────────────
@@ -15,10 +15,6 @@
       timeout = 0;
       systemd-boot.editor = false;
     };
-
-    # Load the Intel GPU driver in the initrd so the screen switches to its
-    # native 1920x1200 once, right at the start, instead of again later.
-    initrd.kernelModules = [ "i915" ];
 
     # Latest stable kernel; switch to pkgs.linuxPackages (LTS) if
     # something breaks.
@@ -55,7 +51,7 @@
   # shows what moved; commit it when you like. Logs: journalctl -u nixos-upgrade
   system.autoUpgrade = {
     enable = true;
-    flake = "/home/${user}/nixos#beach";
+    flake = "/home/${user}/nixos#${host}";
     operation = "boot";
     dates = "daily";
     randomizedDelaySec = "30min";
@@ -82,7 +78,7 @@
 
   users.users.${user} = {
     isNormalUser = true;
-    description = "plasbeach";
+    description = if profile == "plasbeach" then "plasbeach" else user;
     shell = pkgs.fish;
     extraGroups = [
       "wheel"
@@ -90,9 +86,6 @@
       "video"
       "audio"
       "input"
-      "docker"
-      "libvirtd"
-      "kvm"
       "scanner"
       "lp"
     ];
