@@ -5,6 +5,10 @@ hl.config({
         enable_swallow          = true,
         swallow_regex           = "^(kitty|Alacritty)$",
         vrr                     = 3,
+        -- Apps open on the workspace they were launched from, even if you
+        -- switched away while they loaded (first window only, up to 60 s).
+        initial_workspace_tracking      = 1,
+        initial_workspace_token_timeout = 60,
     },
 
     render = {
