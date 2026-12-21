@@ -113,6 +113,16 @@ the launcher as usual and matching Firefox bookmarks appear under the apps;
 `places.sqlite`, so it works with Firefox open or closed, and refreshes when
 the bookmarks change.
 
+## Typst lesson template
+
+`assets/typst/lesson-template` (HEIA-FR / HES-SO lecture notes) is installed as a
+local Typst package, so any document can use it:
+
+```typst
+#import "@local/lesson-template:0.1.0": *
+#show: lesson.with(title: "...", course: "...", date: datetime.today())
+```
+
 ## Install / switch
 
 ```sh

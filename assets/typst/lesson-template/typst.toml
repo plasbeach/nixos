@@ -1,0 +1,7 @@
+[package]
+name = "lesson-template"
+version = "0.1.0"
+entrypoint = "lesson-template.typ"
+authors = ["Arnaud Nager"]
+license = "MIT"
+description = "HEIA-FR / HES-SO purple-themed Typst template for lecture notes"
