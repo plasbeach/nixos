@@ -21,6 +21,9 @@ let
       # Launch through Hyprland so apps open on the workspace they were started
       # from (see hypr-launch in home/hyprland.nix).
       launch_apps_custom_command = "hypr-launch $CMD";
+      # plasbeach logo as your avatar: lock screen, Control Center, and the
+      # greeter's user picture (through AccountsService)
+      avatar_path = "${plasbeach}/share/plasbeach/avatar.png";
     };
     # plasbeach colour profile (assets/palettes/plasbeach.json, from the plasbeach
     # Firefox theme), pushed to GTK, Qt/KDE, kitty, alacritty, btop and Hyprland's
@@ -134,7 +137,6 @@ let
       widget_order = [ "plasbeach-logo" ];
       widget.plasbeach-logo = {
         type = "sticker";
-        output = "eDP-1";
         cx = 960.0;
         cy = 470.0;
         box_width = 420.0;
@@ -146,7 +148,7 @@ let
       };
     };
     # Idle: fade out and lock (the lock screen with the logo) after 5 min,
-    # screen off after 10 min, or 2 min once locked
+    # screen off only after 30 min, so the logo lock screen stays up meanwhile
     idle = {
       pre_action_fade_seconds = 2.0;
       behavior = {
@@ -157,8 +159,7 @@ let
         };
         screen-off = {
           action = "screen_off";
-          timeout = 600;
-          locked_timeout = 120;
+          timeout = 1800;
           enabled = true;
         };
       };
@@ -191,6 +192,15 @@ in
     # every file in assets/palettes/ becomes a selectable colour profile
     customPalettes = plasbeachProfiles // palettes;
   };
+
+  # If noctalia ever quits (crash, or a stray Ctrl+C/SIGINT, which systemd
+  # counts as a clean exit), bring the bar and wallpaper straight back instead
+  # of leaving bare windows on a black screen.
+  systemd.user.services.noctalia.Service = {
+    Restart = lib.mkForce "always";
+    RestartSec = 1;
+  };
+  systemd.user.services.noctalia.Unit.StartLimitIntervalSec = 0;
 
   # noctalia picks up plugins dropped in ~/.local/share/noctalia/plugins
   xdg.dataFile."noctalia/plugins/firefox-bookmarks".source = ./noctalia/plugins/firefox-bookmarks;

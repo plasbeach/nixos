@@ -72,7 +72,9 @@ and `[wallpaper.default] path = "~/Pictures/Wallpapers/postiers.webp"` to it.
 The plasbeach logo (from the site favicon, 1024 px with its neon glow, transparent) is
 `assets/logo/plasbeach-logo.png`. It sits above the password box on the lock screen (Noctalia
 `[lockscreen_widgets]` sticker). After 5 idle minutes the screen fades into that lock screen; it
-turns off after 10 minutes, or 2 once locked.
+turns off after 30 minutes.
+The same logo replaces the Noctalia logo at the bottom of the login screen (noctalia-greeter), and
+`plasbeach-avatar.png` is your avatar (lock screen, Control Center, greeter user picture).
 
 ## Colours
 

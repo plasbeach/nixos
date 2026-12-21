@@ -11,6 +11,12 @@ hl.config({
         initial_workspace_token_timeout = 60,
     },
 
+    -- Software cursor: with the Intel GPU the hardware cursor stays invisible
+    -- after the screen is turned back on (idle screen-off / DPMS).
+    cursor = {
+        no_hardware_cursors = 1,
+    },
+
     render = {
         direct_scanout = true,
     },

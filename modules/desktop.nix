@@ -5,9 +5,28 @@ let
   plasbeach = pkgs.callPackage ../assets { };
   wallpaper = "${plasbeach}/share/wallpapers/postiers.webp";
   palette = builtins.fromJSON (builtins.readFile ../assets/palettes/plasbeach.json);
+
+  # noctalia-greeter with the plasbeach logo in place of the Noctalia logo
+  # (bottom of the login screen). A plain copy of the package with one asset
+  # swapped, so nothing is rebuilt; store paths pointing at the original are
+  # rewritten so the polkit sync action still matches.
+  noctalia-greeter-plasbeach =
+    pkgs.runCommandLocal "noctalia-greeter-plasbeach-${pkgs.noctalia-greeter.version}"
+      { inherit (pkgs.noctalia-greeter) meta; }
+      ''
+        cp -r ${pkgs.noctalia-greeter} $out
+        chmod -R u+w $out
+        grep -rlIF ${pkgs.noctalia-greeter} $out | while read -r f; do
+          substituteInPlace "$f" --replace-quiet ${pkgs.noctalia-greeter} $out
+        done
+        cp ${../assets/logo/plasbeach-logo.svg} $out/share/noctalia-greeter/assets/noctalia.svg
+      '';
 in
 
 {
+  # User avatars for the greeter (Noctalia sets yours: the plasbeach logo)
+  services.accounts-daemon.enable = true;
+
   # ── Compositor ────────────────────────────────────────────────────────────
   programs.hyprland = {
     enable = true;
@@ -23,6 +42,7 @@ in
   # ── Login: greetd + noctalia-greeter ──────────────────────────────────────
   services.displayManager.noctalia-greeter = {
     enable = true;
+    package = noctalia-greeter-plasbeach;
     # lets noctalia push its look to the greeter without a password prompt
     passwordlessSyncUsers = [ user ];
     cursorTheme = {
