@@ -50,4 +50,9 @@
     enable = true;
     startInBackground = true;
   };
+
+  # Typst lecture-notes template (HEIA-FR / HES-SO), usable from any document:
+  #   #import "@local/lesson-template:0.1.0": *
+  xdg.dataFile."typst/packages/local/lesson-template/0.1.0".source =
+    ../assets/typst/lesson-template;
 }
