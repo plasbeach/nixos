@@ -73,6 +73,8 @@ The plasbeach logo (from the site favicon, 1024 px with its neon glow, transpare
 `assets/logo/plasbeach-logo.png`. It sits above the password box on the lock screen (Noctalia
 `[lockscreen_widgets]` sticker). After 5 idle minutes the screen fades into that lock screen; it
 turns off after 30 minutes.
+The same logo replaces the Noctalia logo at the bottom of the login screen (noctalia-greeter), and
+`plasbeach-avatar.png` is your avatar (lock screen, Control Center, greeter user picture).
 
 ## Colours
 
