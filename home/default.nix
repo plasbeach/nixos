@@ -10,7 +10,6 @@
     ./theming.nix
     ./apps.nix
     ./spicetify.nix
-    ./web-themes.nix
     ./git.nix
   ];
 

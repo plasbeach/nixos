@@ -1,16 +1,41 @@
 # System-wide CLI tools. GUI apps live in home/apps.nix.
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
+let
+  # DuckDuckGo's own appearance settings (duckduckgo.com/params), filled from
+  # the default colour profile, so only the search pages get the plasbeach look.
+  palette = (builtins.fromJSON (builtins.readFile ../assets/palettes/plasbeach.json)).dark;
+  hex = c: lib.removePrefix "#" c;
+  ddgParams = {
+    kae = "d"; # dark theme as the base
+    k7 = hex palette.surface; # page background
+    kj = hex palette.surface_container; # header
+    k9 = hex palette.primary; # result titles
+    kaa = hex palette.terminal.bright.green; # visited titles (a purple in every profile)
+    kx = hex palette.tertiary; # result URLs
+    k8 = hex palette.on_surface_variant; # snippets
+    ka = "Gothic Terminal"; # title font
+  };
+  ddgQuery = lib.concatStringsSep "&" (
+    lib.mapAttrsToList (k: v: "${k}=${lib.escapeURL v}") ddgParams
+  );
+in
 {
   programs.firefox = {
     enable = true;
-    # plasbeach website themes (home/web-themes.nix) live in userContent.css,
-    # which Firefox only reads with this pref. Sites are asked for their dark theme.
-    preferences = {
-      "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-      "layout.css.prefers-color-scheme.content-override" = 0;
+    policies.SearchEngines = {
+      Add = [
+        {
+          Name = "DuckDuckGo plasbeach";
+          URLTemplate = "https://duckduckgo.com/?q={searchTerms}&${ddgQuery}";
+          SuggestURLTemplate = "https://duckduckgo.com/ac/?q={searchTerms}&type=list";
+          IconURL = "https://duckduckgo.com/favicon.ico";
+          Alias = "@ddg";
+        }
+      ];
+      Default = "DuckDuckGo plasbeach";
+      Remove = [ "DuckDuckGo" ]; # the stock one, without the colours
     };
-    preferencesStatus = "default"; # still changeable in about:config
   };
   programs.git.enable = true;
 

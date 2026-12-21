@@ -26,8 +26,6 @@ home/
   noctalia.nix            noctalia (systemd user service), bar layout, firefox-bookmarks plugin
   noctalia/               drop config.toml and palettes/*.json here to make them declarative
   theming.nix             Bibata cursor, adw-gtk3, breeze icons, KDE theme for Qt apps
-  web-themes.nix          plasbeach themes for websites (Firefox userContent.css)
-  web-themes/             one CSS file per website
   shell.nix terminal.nix apps.nix spicetify.nix git.nix
 ```
 
@@ -87,23 +85,6 @@ kitty, alacritty, btop, Hyprland's borders (`~/.config/hypr/noctalia.lua`, read 
 `home/hypr/config/colors.lua`) and the login screen (Synced). Spotify keeps the
 default profile's colours (`home/spicetify.nix`). Drop another `.json` in
 `assets/palettes/` to add a profile.
-
-## Website themes
-
-`home/web-themes/` has a plasbeach theme per website: Claude, YouTube, Netflix,
-SoundCloud, Teams, Crunchyroll, Wikipedia, Cyberlearn, SBB, GitLab (gitlab.com
-and the HEIA-FR forge), digitec/Galaxus, Zalando, Infomaniak and WhatsApp Web.
-`home/web-themes.nix` wraps each file in an `@-moz-document` block for its
-domains, fills in the `--pb-*` colours from the default profile and links the
-result as `chrome/userContent.css` into every Firefox profile, so no extension
-is needed. A profile created after the last switch gets it on the next
-`nixos-rebuild switch`; restart Firefox to load changes.
-
-To add a site: write `home/web-themes/<site>.css` using `var(--pb-bg)`,
-`var(--pb-primary)` and friends (also `-rgb` and `-hsl` variants), then add the
-site and its domains to `sites` in `home/web-themes.nix`. SBB and Zalando have
-no dark mode of their own, so they are inverted to dark with the photos turned
-back; digitec and Infomaniak use their own dark mode and get recoloured.
 
 ## Firefox bookmarks in the launcher
 
