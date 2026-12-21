@@ -193,6 +193,15 @@ in
     customPalettes = plasbeachProfiles // palettes;
   };
 
+  # If noctalia ever quits (crash, or a stray Ctrl+C/SIGINT, which systemd
+  # counts as a clean exit), bring the bar and wallpaper straight back instead
+  # of leaving bare windows on a black screen.
+  systemd.user.services.noctalia.Service = {
+    Restart = lib.mkForce "always";
+    RestartSec = 1;
+  };
+  systemd.user.services.noctalia.Unit.StartLimitIntervalSec = 0;
+
   # noctalia picks up plugins dropped in ~/.local/share/noctalia/plugins
   xdg.dataFile."noctalia/plugins/firefox-bookmarks".source = ./noctalia/plugins/firefox-bookmarks;
 
