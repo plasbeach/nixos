@@ -11,6 +11,7 @@
     ../../modules/networking.nix
     ../../modules/desktop.nix
     ../../modules/packages.nix
+    ../../modules/firefox-theme.nix
     ../../modules/virtualisation.nix
     ../../modules/snapshots.nix
   ];
