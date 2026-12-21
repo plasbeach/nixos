@@ -48,9 +48,17 @@ nmtui                 # connect to wifi
 sudo install-beach    # pick the disk -> ERASES it -> installs
 ```
 
-The script partitions the disk with disko (`hosts/beach/disk.nix`: 1 GiB EFI +
-Btrfs with `@ @home @nix @log @cache @snapshots`, zstd), clones this repo to
-`~/nixos` (falls back to the copy on the key), generates
+No custom ISO at hand? Any NixOS live USB works too:
+
+```sh
+sudo nix --extra-experimental-features 'nix-command flakes' run github:plasbeach/nixos#install-beach
+```
+
+The script first fetches the latest version of this repo from GitHub (public,
+no login; falls back to the copy on the key when offline), so an old USB key
+still installs the current config. It then partitions the disk with disko
+(`hosts/beach/disk.nix`: 1 GiB EFI + Btrfs with
+`@ @home @nix @log @cache @snapshots`, zstd), puts the repo in `~/nixos`, generates
 `hardware-configuration.nix`, runs `nixos-install`, and asks for your
 password. Reboot, log in, done. Commit the new `hardware-configuration.nix`
 and `flake.lock` from `~/nixos` afterwards.

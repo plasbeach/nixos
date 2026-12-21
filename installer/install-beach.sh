@@ -33,25 +33,35 @@ echo "!!! EVERYTHING on $disk will be ERASED (any existing OS included). !!!"
 read -rp "Type the disk name again to confirm ($disk): " confirm
 [ "$confirm" = "$disk" ] || die "confirmation did not match, nothing touched"
 
-bold "3/6 Partitioning + Btrfs subvolumes (disko)"
-work="$(mktemp -d)"
-cp -r --no-preserve=mode "$BUNDLED/." "$work/"
+bold "3/6 Getting the latest config"
+# The repo is public: plain https, never ask for a GitHub login.
+export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=true SSH_ASKPASS=true
+work="$(mktemp -d)/nixos"
+if git -c credential.helper= clone --quiet "$REPO_URL" "$work" 2>/dev/null; then
+  echo "cloned latest $REPO_URL ($(git -C "$work" log -1 --format='%h %s'))"
+elif mkdir -p "$work" && curl -sfL --max-time 120 "$REPO_URL/archive/refs/heads/main.tar.gz" \
+    | tar -xz --strip-components=1 -C "$work"; then
+  echo "downloaded latest $REPO_URL (tarball)"
+  fresh_git=1
+else
+  echo "could not reach GitHub, using the copy on the USB key"
+  rm -rf "$work" && mkdir -p "$work"
+  cp -r --no-preserve=mode "$BUNDLED/." "$work/"
+  fresh_git=1
+fi
 # drop nix-build `result` links and any other dangling symlinks
 find "$work" -type l ! -exec test -e {} \; -delete
+if [ -n "${fresh_git:-}" ]; then
+  git -C "$work" init -q -b main
+  git -C "$work" remote add origin "$REPO_URL"
+  git -C "$work" add -A
+fi
+
+bold "4/6 Partitioning + Btrfs subvolumes (disko)"
 disko --mode destroy,format,mount --yes-wipe-all-disks \
   "$work/hosts/$HOST/disk.nix" --argstr device "$disk"
-
-bold "4/6 Getting the config"
 mkdir -p "$(dirname "$TARGET_DIR")"
-if GIT_TERMINAL_PROMPT=0 git clone --quiet "$REPO_URL" "$TARGET_DIR" 2>/dev/null; then
-  echo "cloned latest $REPO_URL"
-else
-  echo "could not clone $REPO_URL, using the copy on the USB key"
-  cp -r "$work" "$TARGET_DIR"
-  git -C "$TARGET_DIR" init -q -b main
-  git -C "$TARGET_DIR" remote add origin "$REPO_URL"
-  git -C "$TARGET_DIR" add -A
-fi
+cp -a "$work" "$TARGET_DIR"
 
 nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
   > "$TARGET_DIR/hosts/$HOST/hardware-configuration.nix"

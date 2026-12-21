@@ -73,6 +73,11 @@
         modules = [ ./installer/iso.nix ];
       };
       packages.x86_64-linux.iso = self.nixosConfigurations.installer.config.system.build.isoImage;
+      # from any NixOS live USB: sudo nix run github:plasbeach/nixos#install-beach
+      packages.x86_64-linux.install-beach = import ./installer/package.nix {
+        inherit self inputs;
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      };
 
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-rfc-style;
     };
