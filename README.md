@@ -7,7 +7,8 @@ kitty, a purple plasbeach look, and a USB key that installs all of it.
 ## Layout
 
 ```
-flake.nix                 inputs: nixpkgs-unstable, home-manager, disko, spicetify-nix
+flake.nix                 inputs: nixpkgs 26.11 (stable), nixpkgs-unstable (Noctalia +
+                          greeter only), home-manager 26.11, disko, spicetify-nix
 assets/                   wallpaper, Gothic Terminal font, palettes/ (colour profiles)
 hosts/beach/              host entry, hardware-configuration.nix, disk.nix (disko Btrfs layout)
 installer/                USB installer ISO + install-beach script
@@ -130,6 +131,19 @@ cleanup   # delete generations older than 14 days
 ```
 
 New files must be `git add`-ed before a rebuild, flakes ignore untracked files.
+
+### Automatic updates
+
+Every day (or at the next boot if the laptop was off), `nixos-upgrade.service` runs
+`nix flake update` in `~/nixos` as you, then builds the new system and sets it as the
+default for the **next boot**: the running session is never touched. `git diff flake.lock`
+shows what was updated; commit it whenever. Logs: `journalctl -u nixos-upgrade`. Run it
+now with `sudo systemctl start nixos-upgrade`.
+
+The base is the stable release (nixos-26.11 + home-manager release-26.11). Noctalia
+and noctalia-greeter come from nixos-unstable (overlay in `flake.nix`), because the config
+uses features newer than the stable versions. When the next stable release is out (27.05),
+bump the two `26.11` in `flake.nix`.
 
 ## Customising
 
