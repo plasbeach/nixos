@@ -17,6 +17,11 @@ hl.config({
     },
 })
 
--- 3 fingers: left/right = workspace, up/down = fullscreen
+-- 3 fingers: left/right = workspace, up = fullscreen on, down = fullscreen off
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-hl.gesture({ fingers = 3, direction = "vertical",   action = "fullscreen" })
+hl.gesture({ fingers = 3, direction = "up", action = function()
+    hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "set" }))
+end })
+hl.gesture({ fingers = 3, direction = "down", action = function()
+    hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "unset" }))
+end })
