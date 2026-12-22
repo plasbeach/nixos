@@ -34,6 +34,7 @@ version; `rebuild` installs your changes (`git add` new files first).
 | add a real widget | `Bar/MyThing.qml` starting from `BarItem { }`, then `"my-thing"` in the bar |
 | add a panel | `Panels/MyPanel.qml` starting from `Panel { }`, opened by `beach toggle my-panel` |
 | use my own colours | *Your own* in the settings, or `"profile": "custom"` and `"colors": { "primary", "secondary", "tertiary", "background", "text" }` in config.json; the rest is worked out from these 5 (`Services/Colours.qml`) |
+| keep the apps' own colours in the tray | *App icons* in the settings, or `widgets.tray.themed` in config.json |
 | take the colours from the wallpaper | *From the wallpaper* in the settings, or `beach profile wallpaper` |
 | change the mouse cursor | *Mouse cursor* in the settings, `beach cursor plasbeach-crystal 32`, or `cursor` in config.json. The four plasbeach ones (neon, crystal, diamond, pixel) follow the colours; any other theme put in `~/.local/share/icons` shows up too |
 | redraw the plasbeach cursors | `assets/cursors/plasbeach_cursors.py`: polygons, styles and the pixel pictures |
@@ -42,7 +43,7 @@ version; `rebuild` installs your changes (`git add` new files first).
 | change a shortcut | `home/hypr/config/binds.lua` (and `Tutorial.qml` if it is in there) |
 
 Bar widgets: launcher, wallpaper, clock, agenda (next event), todo
-(open to-dos), workspaces, window-title, media, cpu, cpu-temp, gpu-temp, ram, tray, notifications, network, bluetooth, volume,
+(open to-dos), workspaces, window-title, media (the music playing), cpu, cpu-temp, gpu-temp, ram, tray, notifications, network, bluetooth, volume,
 brightness, battery, keyboard, control-center, settings, session, spacer.
 Icon names: <https://fonts.google.com/icons> (Sharp style).
 

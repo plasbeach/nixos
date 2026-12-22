@@ -243,6 +243,7 @@ Panel {
                     onClicked: Config.set("widgets.control-center.image", undefined)
                 }
             }
+            Choice { name: "App icons"; key: "widgets.tray.themed"; options: [["Theme colours", true], ["Their own", false]] }
             Number { name: "Logo size"; key: "widgets.control-center.size"; from: 16; to: 56; unit: " px" }
             BarEditor { name: "Left"; key: "left"; all: root.allWidgets; width: parent.width }
             BarEditor { name: "Center"; key: "center"; all: root.allWidgets; width: parent.width }

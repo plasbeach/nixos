@@ -6,7 +6,7 @@ import qs.Widgets
 
 Panel {
     id: root
-    place: "point"
+    place: "right"
     pad: 8
     property var path: [] // submenus we went into
     implicitWidth: 264

@@ -41,7 +41,12 @@ Item {
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
-        onClicked: e => e.button === Qt.RightButton ? root.rightClicked() : root.clicked()
+        onClicked: e => {
+            // a panel opened by this click goes under the widget
+            Ui.clickX = root.mapToItem(null, root.width / 2, 0).x + (root.bar?.gap ?? 0);
+            e.button === Qt.RightButton ? root.rightClicked() : root.clicked();
+            Ui.clickX = -1;
+        }
         onWheel: w => root.scrolled(w.angleDelta.y > 0 ? 1 : -1)
     }
     Row {
