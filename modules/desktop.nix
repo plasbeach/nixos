@@ -12,6 +12,7 @@ let
   plasbeach = pkgs.callPackage ../assets { };
   wallpaper = "${plasbeach}/share/wallpapers/postiers.webp";
   palette = builtins.fromJSON (builtins.readFile ../assets/palettes/plasbeach.json);
+  cursor = (lib.importJSON ../home/beach-shell/config.json).cursor;
 
   # noctalia-greeter with the plasbeach logo in place of the Noctalia logo
   # (bottom of the login screen). A plain copy of the package with one asset
@@ -66,13 +67,12 @@ in
     # lets noctalia push its look to the greeter without a password prompt
     passwordlessSyncUsers = [ user ];
     cursorTheme = {
-      package = pkgs.bibata-cursors;
-      name = "Bibata-Modern-Ice";
+      package = pkgs.callPackage ../assets/cursors { };
+      name = cursor.theme;
     };
     settings = {
       cursor = {
-        theme = "Bibata-Modern-Ice";
-        size = 24;
+        inherit (cursor) theme size;
       };
       keyboard.layout = "us";
       appearance = {

@@ -9,6 +9,7 @@
     "scanlines": true,
     "animations": 180
   },
+  "cursor": { "theme": "plasbeach-neon", "size": 24 },
   "bar": {
     "position": "top",
     "height": 40,

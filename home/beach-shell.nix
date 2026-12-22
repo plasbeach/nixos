@@ -30,15 +30,33 @@ let
     '';
   };
 
+  beach-cursor = pkgs.writeShellApplication {
+    name = "beach-cursor";
+    runtimeInputs = with pkgs; [
+      (python3.withPackages (ps: [ ps.pillow ]))
+      glib # gsettings
+      kdePackages.kconfig # kwriteconfig6
+      resvg
+      systemd
+    ];
+    text = ''
+      export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:''${XDG_DATA_DIRS:-}"
+      export PYTHONPATH="${../assets/cursors}" PYTHONDONTWRITEBYTECODE=1
+      exec python3 ${./beach-shell/scripts/cursor.py} "$@"
+    '';
+  };
+
   beach = pkgs.writeShellApplication {
     name = "beach";
     runtimeInputs = with pkgs; [
+      beach-cursor
       beach-theme
       brightnessctl
       cliphist
       coreutils
       grim
       hyprpicker
+      jq
       quickshell
       satty
       slurp
@@ -77,6 +95,7 @@ let
       beach profile <name>          colour profile (assets/palettes, custom, wallpaper)
       beach wallpaper <file>
       beach logo [file|default]     your own image on the bar, no file: choose it
+      beach cursor [theme] [size]   mouse cursor, no theme: list them
       beach dnd | awake             toggle do not disturb / keep awake
       beach screen <on|off>
       beach restart | log
@@ -127,6 +146,13 @@ let
           esac
           call logo "$file"
           ;;
+        cursor)
+          case "''${2:-}" in
+            "") beach-cursor list | jq -r '.[].name' ;;
+            *[!0-9]*) call cursor "$2" "''${3:-0}" ;;
+            *) call cursor "" "$2" ;; # only a size
+          esac
+          ;;
         close | mute | mic | dnd | awake) call "$1" ;;
         restart) exec systemctl --user restart beach-shell.service ;;
         log) exec journalctl --user -u beach-shell.service -e "''${@:2}" ;;
@@ -156,6 +182,7 @@ in
 {
   home.packages = [
     beach
+    beach-cursor
     beach-theme
     pkgs.material-symbols # the icons
     pkgs.networkmanagerapplet # nm-connection-editor: eduroam, VPN...

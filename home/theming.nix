@@ -1,25 +1,50 @@
 # Cursor, GTK/Qt themes and icons. Colours come from the desktop shell
 # (GTK3/4, KDE colour scheme, kitty, alacritty, btop), so the
 # GTK/Qt config files are left writable on purpose.
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  osConfig,
+  ...
+}:
 
 let
   kwrite = "${pkgs.kdePackages.kconfig}/bin/kwriteconfig6";
+  # The default cursor. With beach-shell the one you pick in its settings goes on
+  # top (home/beach-shell/scripts/cursor.py).
+  cursor = (lib.importJSON ./beach-shell/config.json).cursor;
+  beach = osConfig.desktop.shell == "beach";
+  # More cursors to choose from in the settings, on top of the plasbeach ones.
+  # Bibata has 12, these are the black and white ones.
+  otherCursors = pkgs.runCommandLocal "other-cursors" { } ''
+    mkdir -p $out/share/icons
+    for theme in Modern-Ice Modern-Classic Original-Ice Original-Classic; do
+      ln -s ${pkgs.bibata-cursors}/share/icons/Bibata-$theme $out/share/icons/
+    done
+  '';
 in
 
 {
   home.pointerCursor = {
     enable = true;
-    package = pkgs.bibata-cursors;
-    name = "Bibata-Modern-Ice";
-    size = 24;
+    package = pkgs.callPackage ../assets/cursors { };
+    name = cursor.theme;
+    inherit (cursor) size;
     gtk.enable = true;
     x11.enable = true;
     hyprcursor.enable = true;
   };
+  # shells keep the cursor of the session instead of going back to the default
+  home.sessionVariables = {
+    XCURSOR_THEME = lib.mkForce "\${XCURSOR_THEME:-${cursor.theme}}";
+    XCURSOR_SIZE = lib.mkForce "\${XCURSOR_SIZE:-${toString cursor.size}}";
+    HYPRCURSOR_THEME = lib.mkForce "\${HYPRCURSOR_THEME:-${cursor.theme}}";
+    HYPRCURSOR_SIZE = lib.mkForce "\${HYPRCURSOR_SIZE:-${toString cursor.size}}";
+  };
 
   home.packages = with pkgs; [
     adw-gtk3
+    otherCursors
     kdePackages.breeze-icons
     kdePackages.breeze # Breeze/Fusion style bits for KDE apps
     nwg-look
@@ -59,9 +84,12 @@ in
     gtk-theme = "adw-gtk3-dark";
     color-scheme = "prefer-dark";
     icon-theme = "breeze-dark";
-    cursor-theme = "Bibata-Modern-Ice";
-    cursor-size = 24;
     font-name = "Noto Sans 10";
     monospace-font-name = "MesloLGS Nerd Font 10";
+  }
+  # beach-shell writes these two itself, a rebuild must not reset them
+  // lib.optionalAttrs (!beach) {
+    cursor-theme = cursor.theme;
+    cursor-size = cursor.size;
   };
 }

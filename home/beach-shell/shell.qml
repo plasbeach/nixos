@@ -35,6 +35,7 @@ ShellRoot {
         Recent.order;
         Bookmarks.refresh();
         Colours.active;
+        Cursor.theme;
     }
 
     // Colours of GTK, Qt, kitty, btop and Hyprland follow the profile
@@ -50,6 +51,7 @@ ShellRoot {
                 restart();
             else
                 applyTheme.running = true;
+            Cursor.recolour();
         }
     }
     Process {
@@ -70,6 +72,12 @@ ShellRoot {
         function profile(name: string): void { Config.set("profile", name); }
         function wallpaper(path: string): void { Config.set("wallpaper.path", path); }
         function logo(path: string): void { Config.set("widgets.control-center.image", path === "default" ? undefined : path); }
+        function cursor(theme: string, size: int): void {
+            if (theme)
+                Config.set("cursor.theme", theme);
+            if (size > 0)
+                Config.set("cursor.size", size);
+        }
         function dnd(): void { Ui.dnd = !Ui.dnd; }
         function awake(): void { Ui.awake = !Ui.awake; }
     }

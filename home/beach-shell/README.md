@@ -34,6 +34,8 @@ version; `rebuild` installs your changes (`git add` new files first).
 | add a panel | `Panels/MyPanel.qml` starting from `Panel { }`, opened by `beach toggle my-panel` |
 | use my own colours | *Your own* in the settings, or `"profile": "custom"` and `"colors": { "primary", "secondary", "tertiary", "background", "text" }` in config.json; the rest is worked out from these 5 (`Services/Colours.qml`) |
 | take the colours from the wallpaper | *From the wallpaper* in the settings, or `beach profile wallpaper` |
+| change the mouse cursor | *Mouse cursor* in the settings, `beach cursor plasbeach-crystal 32`, or `cursor` in config.json. The four plasbeach ones (neon, crystal, diamond, pixel) follow the colours; any other theme put in `~/.local/share/icons` shows up too |
+| redraw the plasbeach cursors | `assets/cursors/plasbeach_cursors.py`: polygons, styles and the pixel pictures |
 | add a colour profile | a `.json` in `assets/palettes/` |
 | give another app the colours | a function in `scripts/theme.py` |
 | change a shortcut | `home/hypr/config/binds.lua` |
@@ -53,7 +55,7 @@ Common/           Config (settings), Theme (colours), Ui (which panel is open)
 Services/         data: audio, network, stats, notifications, search...
 Widgets/          building blocks: Label, Icon, Btn, Slide, ListRow, Card...
 Bar/  Panels/     one file per bar widget / panel
-scripts/          app colours, Firefox bookmarks reader
+scripts/          app colours, mouse cursor, Firefox bookmarks reader
 ```
 
 `beach help` lists the commands, `beach log` shows what went wrong.
