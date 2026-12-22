@@ -15,8 +15,9 @@ Two setups:
 The optional parts: the Postiers wallpaper, the plasbeach Firefox theme +
 purple DuckDuckGo, Spotify (spicetify theme), Nextcloud client, office apps,
 chat apps, extras (Bitwarden, qBittorrent, Meld), developer tools,
-virtualisation (Docker, virt-manager, Wine), gaming. On the generic setup they
-are saved in `hosts/generic/local.nix`; flip one there and rebuild. To add a new
+virtualisation (Docker, virt-manager, Wine), gaming, fractals (Mandelbulb3D,
+runs on Wine). On the generic setup they are saved in
+`hosts/generic/local.nix`; flip one there and rebuild. To add a new
 one: an entry in `features.nix` (the installer then asks for it), and
 `lib.mkIf config.features.<name>` (or `osConfig.features.<name>` in home/)
 where it is set up.
@@ -40,7 +41,9 @@ modules/
   desktop.nix             Hyprland + UWSM, noctalia-greeter (greetd), portals, keyring, fonts
   packages.nix            system CLI tools
   virtualisation.nix      docker, libvirt/virt-manager, quickemu, wine
+  fractals.nix            Mandelbulb3D and Wine
   snapshots.nix           snapper (only when / is Btrfs)
+pkgs/mandelbulb3d.nix     Mandelbulb3D wrapped with Wine (files in ~/.local/share/mandelbulb3d)
 home/
   default.nix             home-manager entry
   hyprland.nix            links home/hypr/** to ~/.config/hypr, writes ~/.config/uwsm/env
