@@ -1,0 +1,65 @@
+//@ pragma ShellId beach
+// The desktop shell. Everything on screen starts here; see README.md.
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import qs.Bar
+import qs.Common
+import qs.Services
+
+ShellRoot {
+    Variants {
+        model: Quickshell.screens
+        Background {
+            required property var modelData
+            screen: modelData
+        }
+    }
+    Variants {
+        model: Quickshell.screens
+        Bar {
+            required property var modelData
+            screen: modelData
+        }
+    }
+    PanelHost {}
+    Popups {}
+    Osd {}
+    Polkit {}
+    Idle {}
+
+    // keep these running even when nothing on the bar uses them
+    Component.onCompleted: {
+        Clip.list;
+        Brightness.value;
+        Recent.order;
+        Bookmarks.refresh();
+    }
+
+    // Colours of GTK, Qt, kitty, btop and Hyprland follow the profile
+    Connections {
+        target: Theme
+        function onFileChanged() { applyTheme.running = true; }
+    }
+    Process {
+        id: applyTheme
+        running: true
+        command: ["beach-theme", Theme.file]
+    }
+
+    // `beach <function> [arguments]`, used by the keybinds
+    IpcHandler {
+        target: "shell"
+
+        function toggle(panel: string, arg: string): void { Ui.toggle(panel, arg); }
+        function close(): void { Ui.close(); }
+        function volume(delta: real): void { Audio.step(delta); }
+        function mute(): void { Audio.toggleMute(); }
+        function mic(): void { Audio.toggleMic(); }
+        function brightness(delta: real): void { Brightness.step(delta); }
+        function profile(name: string): void { Config.set("profile", name); }
+        function wallpaper(path: string): void { Config.set("wallpaper.path", path); }
+        function dnd(): void { Ui.dnd = !Ui.dnd; }
+        function awake(): void { Ui.awake = !Ui.awake; }
+    }
+}

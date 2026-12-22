@@ -19,6 +19,9 @@
 
   networking.hostName = "beach";
 
+  # Desktop shell: "beach" (home/beach-shell) or "noctalia"
+  desktop.shell = "beach";
+
   # Intel UHD (Raptor Lake-P): GPU driver in the initrd so the screen switches
   # to its native 1920x1200 once, right at the start, instead of again later.
   boot.initrd.kernelModules = [ "i915" ];

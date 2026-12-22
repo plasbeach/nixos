@@ -10,17 +10,18 @@ hl.animation({ leaf = "fade",              enabled = true, speed = 3,    bezier 
 hl.animation({ leaf = "workspaces",        enabled = true, speed = 5,    bezier = "quick", style = "slide" })
 hl.animation({ leaf = "specialWorkspace",  enabled = true, speed = 5,    bezier = "quick", style = "slidevert" })
 
--- Noctalia animates its own surfaces; Hyprland's layer animations on top
+-- The desktop shell animates its own surfaces; Hyprland's layer animations on top
 -- of them cause glitches.
+local shell_surfaces = "^(beach-(bar|notification|panel|osd)|noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher))$"
 hl.layer_rule({
-    name  = "noctalia-no-anim",
-    match = { namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$" },
+    name  = "shell-no-anim",
+    match = { namespace = shell_surfaces },
     no_anim = true,
 })
 
 hl.layer_rule({
-    name  = "noctalia-blur",
-    match = { namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$" },
+    name  = "shell-blur",
+    match = { namespace = shell_surfaces },
     ignore_alpha = 0.5,
     blur         = true,
     blur_popups  = true,

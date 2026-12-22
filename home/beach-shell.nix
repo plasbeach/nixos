@@ -1,0 +1,201 @@
+# beach-shell: the desktop shell made for this repo, written in QML for
+# Quickshell (bar, launcher, control center, notifications, lock screen,
+# wallpaper, clipboard, colour profiles). Its files are in home/beach-shell/,
+# see the README there to change it.
+#
+# Used when desktop.shell = "beach" (hosts/<name>/default.nix).
+{
+  lib,
+  pkgs,
+  osConfig,
+  profile,
+  ...
+}:
+
+let
+  plasbeach = pkgs.callPackage ../assets { };
+  wallpapers = "${plasbeach}/share/wallpapers";
+
+  beach-theme = pkgs.writeShellApplication {
+    name = "beach-theme";
+    runtimeInputs = with pkgs; [
+      python3
+      glib # gsettings
+      dbus
+      procps
+    ];
+    text = ''
+      export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:''${XDG_DATA_DIRS:-}"
+      exec python3 ${./beach-shell/scripts/theme.py} "$@"
+    '';
+  };
+
+  beach = pkgs.writeShellApplication {
+    name = "beach";
+    runtimeInputs = with pkgs; [
+      beach-theme
+      brightnessctl
+      cliphist
+      coreutils
+      grim
+      hyprpicker
+      quickshell
+      satty
+      slurp
+      sqlite
+      systemd
+      wl-clipboard
+    ];
+    text = ''
+      export BEACH_LOGO="${plasbeach}/share/plasbeach/logo.png"
+      export BEACH_AVATAR="${
+        lib.optionalString (profile == "plasbeach") "${plasbeach}/share/plasbeach/avatar.png"
+      }"
+      export BEACH_WALLPAPER="${lib.optionalString osConfig.features.wallpaper "${wallpapers}/postiers.webp"}"
+      export BEACH_PALETTES="${../assets/palettes}"
+      export BEACH_EMOJI="${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
+      # The shell draws everything itself: no KDE platform theme needed
+      export QT_QPA_PLATFORMTHEME="" QT_STYLE_OVERRIDE=""
+      export QS_ICON_THEME=breeze-dark
+      # webp / avif wallpapers
+      export QT_PLUGIN_PATH="${pkgs.kdePackages.qtimageformats}/lib/qt-6/plugins:${pkgs.kdePackages.kimageformats}/lib/qt-6/plugins''${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+
+      ui="''${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/beach"
+      dev="$XDG_RUNTIME_DIR/beach-dev" # holds the folder `beach dev` runs from
+      if [ -s "$dev" ]; then ui=$(cat "$dev"); fi
+
+      usage() {
+        cat <<'EOF'
+      beach toggle <panel> [page]   launcher, control-center, windows, clipboard,
+                                    wallpaper, settings, session, calendar
+      beach lock                    lock the screen
+      beach volume <+0.05|-0.05>    also: mute, mic, brightness <+0.05|-0.05>
+      beach screenshot [region|full]
+      beach color                   pick a colour, copied as #rrggbb
+      beach profile <name>          colour profile (assets/palettes)
+      beach wallpaper <file>
+      beach dnd | awake             toggle do not disturb / keep awake
+      beach screen <on|off>
+      beach restart | log
+      beach dev [folder]            run from ~/nixos and reload on every save
+      EOF
+      }
+
+      call() { exec qs -p "$ui" ipc call shell "$@"; }
+
+      case "''${1:-help}" in
+        run) exec qs -p "$ui" ;;
+        lock-run) exec qs -p "$ui/lock.qml" ;;
+        lock)
+          systemctl --user is-active -q beach-lock.service && exit 0
+          rm -f "''${XDG_RUNTIME_DIR:?}/beach-locked"
+          systemctl --user start beach-lock.service
+          # come back once the screen is covered (sleep waits for this)
+          for _ in $(seq 60); do
+            [ -e "$XDG_RUNTIME_DIR/beach-locked" ] && exit 0
+            sleep 0.05
+          done
+          echo "beach: the lock screen did not come up" >&2
+          exit 1
+          ;;
+        screen)
+          [ "''${2:-on}" = off ] && action=disable || action=enable
+          exec hyprctl dispatch "hl.dsp.dpms({ action = \"$action\" })"
+          ;;
+        screenshot)
+          if [ "''${2:-region}" = full ]; then
+            grim - | satty --filename -
+          else
+            area=$(slurp) || exit 0
+            grim -g "$area" - | satty --filename -
+          fi
+          ;;
+        color) exec hyprpicker -a ;;
+        toggle) call toggle "''${2:?panel name}" "''${3:-}" ;;
+        volume | brightness | profile) call "$1" "''${2:?value}" ;;
+        wallpaper) call wallpaper "$(realpath "''${2:?file}")" ;;
+        close | mute | mic | dnd | awake) call "$1" ;;
+        restart) exec systemctl --user restart beach-shell.service ;;
+        log) exec journalctl --user -u beach-shell.service -e "''${@:2}" ;;
+        dev)
+          folder=$(realpath "''${2:-$HOME/nixos/home/beach-shell}")
+          [ -f "$folder/shell.qml" ] || { echo "no shell.qml in $folder" >&2; exit 1; }
+          systemctl --user stop beach-shell.service
+          printf %s "$folder" > "$dev"
+          trap ': > "$dev"; systemctl --user start beach-shell.service' EXIT
+          echo "Running from $folder, Ctrl+C goes back to the installed version"
+          qs -p "$folder" || true
+          ;;
+        help | -h | --help) usage ;;
+        *) usage >&2; exit 1 ;;
+      esac
+    '';
+  };
+
+  service = description: {
+    Unit = {
+      Description = description;
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+  };
+in
+{
+  home.packages = [
+    beach
+    beach-theme
+    pkgs.material-symbols # the icons
+    pkgs.networkmanagerapplet # nm-connection-editor: eduroam, VPN...
+  ];
+
+  xdg.configFile."quickshell/beach".source = ./beach-shell;
+
+  systemd.user.services = {
+    beach-shell = lib.recursiveUpdate (service "beach-shell desktop shell") {
+      Unit = {
+        X-Restart-Triggers = [ "${./beach-shell}" ];
+        StartLimitIntervalSec = 0;
+      };
+      Service = {
+        ExecStart = "${lib.getExe beach} run";
+        # whatever happens, the bar and wallpaper come back
+        Restart = "always";
+        RestartSec = 1;
+      };
+      Install.WantedBy = [ "graphical-session.target" ];
+    };
+
+    # Its own process: a crash is restarted, still locked
+    beach-lock = lib.recursiveUpdate (service "beach-shell lock screen") {
+      Unit = {
+        X-SwitchMethod = "keep-old"; # a rebuild must not touch a locked screen
+        StartLimitIntervalSec = 0;
+      };
+      Service = {
+        ExecStart = "${lib.getExe beach} lock-run";
+        Restart = "on-failure";
+        RestartSec = "200ms";
+      };
+    };
+
+    # Lock before the laptop sleeps and on `loginctl lock-session`
+    beach-sleep = lib.recursiveUpdate (service "Lock the screen before sleep") {
+      Service = {
+        ExecStart = lib.concatStringsSep " " [
+          (lib.getExe pkgs.swayidle)
+          "-w"
+          "before-sleep '${lib.getExe beach} lock'"
+          "after-resume '${lib.getExe beach} screen on'"
+          "lock '${lib.getExe beach} lock'"
+        ];
+        Restart = "on-failure";
+      };
+      Install.WantedBy = [ "graphical-session.target" ];
+    };
+  };
+
+  # Shown in the wallpaper panel next to your own
+  home.file."Pictures/Wallpapers/postiers.webp" = lib.mkIf osConfig.features.wallpaper {
+    source = "${wallpapers}/postiers.webp";
+  };
+}

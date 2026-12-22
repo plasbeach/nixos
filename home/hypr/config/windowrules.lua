@@ -23,7 +23,7 @@ hl.window_rule({
 -- Small tools and dialogs float
 hl.window_rule({
     name  = "float-tools",
-    match = { class = "^(org.gnome.Calculator|gnome-calculator|org.pulseaudio.pavucontrol|pavucontrol|qt5ct|qt6ct|nwg-look|xdg-desktop-portal-gtk|org.kde.ark)$" },
+    match = { class = "^(org.gnome.Calculator|gnome-calculator|org.pulseaudio.pavucontrol|pavucontrol|qt5ct|qt6ct|nwg-look|nm-connection-editor|xdg-desktop-portal-gtk|org.kde.ark)$" },
     float = true,
 })
 hl.window_rule({

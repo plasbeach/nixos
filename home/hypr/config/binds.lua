@@ -1,12 +1,11 @@
 local v    = require("config.variables")
 local mod  = v.mod
-local ipc  = v.ipc
+local sh   = v.shell
 
 local function bind(keys, dispatcher, opts)
     hl.bind(keys, dispatcher, opts)
 end
 local function exec(cmd) return hl.dsp.exec_cmd(cmd) end
-local function noct(cmd) return hl.dsp.exec_cmd(ipc .. cmd) end
 
 -- ── Apps ────────────────────────────────────────────────────────────────────
 bind(mod .. " + Return", exec(v.terminal))
@@ -17,20 +16,20 @@ bind(mod .. " + T",      exec(v.editor))
 bind(mod .. " + C",      exec(v.calculator))
 bind("CTRL + SHIFT + Escape", exec(v.sysmon))
 
--- ── Noctalia ────────────────────────────────────────────────────────────────
-bind(mod .. " + Space",       noct("panel-toggle launcher"))
-bind(mod .. " + period",      noct("panel-toggle launcher /emo "))
-bind(mod .. " + Tab",         noct("window-switcher"))
-bind(mod .. " + V",           noct("panel-toggle clipboard"))
-bind(mod .. " + A",           noct("panel-toggle control-center"))   -- notifications
-bind(mod .. " + X",           noct("panel-toggle control-center system"))
-bind(mod .. " + Z",           noct("settings-toggle"))
-bind(mod .. " + L",           noct("session lock"))
-bind(mod .. " + ALT + C",     noct("panel-toggle session"))
-bind(mod .. " + SHIFT + W",   noct("panel-toggle wallpaper"))
-bind("Print",                 noct("screenshot-region"))      -- annotate in satty
-bind(mod .. " + Print",       noct("screenshot-fullscreen"))
-bind(mod .. " + P",           noct("color-pick"))
+-- ── Desktop shell (commands in variables.lua) ───────────────────────────────────
+bind(mod .. " + Space",       exec(sh.launcher))
+bind(mod .. " + period",      exec(sh.emoji))
+bind(mod .. " + Tab",         exec(sh.windows))
+bind(mod .. " + V",           exec(sh.clipboard))
+bind(mod .. " + A",           exec(sh.control_center))   -- notifications
+bind(mod .. " + X",           exec(sh.system))
+bind(mod .. " + Z",           exec(sh.settings))
+bind(mod .. " + L",           exec(sh.lock))
+bind(mod .. " + ALT + C",     exec(sh.session))
+bind(mod .. " + SHIFT + W",   exec(sh.wallpaper))
+bind("Print",                 exec(sh.screenshot))      -- annotate in satty
+bind(mod .. " + Print",       exec(sh.screenshot_full))
+bind(mod .. " + P",           exec(sh.color_pick))
 
 -- ── Windows ─────────────────────────────────────────────────────────────────
 bind(mod .. " + Q",           hl.dsp.window.close())
@@ -81,14 +80,14 @@ bind(mod .. " + KP_Add", function() zoom(0.5) end)
 bind(mod .. " + minus",  function() zoom(-0.5) end)
 bind(mod .. " + KP_Subtract", function() zoom(-0.5) end)
 
--- ── Media / brightness keys (Noctalia shows the OSD) ────────────────────────
+-- ── Media / brightness keys (the shell shows the OSD) ────────────────────────
 local held = { locked = true, repeating = true }
-bind("XF86AudioRaiseVolume",  noct("volume-up"),       held)
-bind("XF86AudioLowerVolume",  noct("volume-down"),     held)
-bind("XF86AudioMute",         noct("volume-mute"),     { locked = true })
-bind("XF86AudioMicMute",      noct("mic-mute"),        { locked = true })
-bind("XF86MonBrightnessUp",   noct("brightness-up"),   held)
-bind("XF86MonBrightnessDown", noct("brightness-down"), held)
+bind("XF86AudioRaiseVolume",  exec(sh.volume_up),       held)
+bind("XF86AudioLowerVolume",  exec(sh.volume_down),     held)
+bind("XF86AudioMute",         exec(sh.volume_mute),     { locked = true })
+bind("XF86AudioMicMute",      exec(sh.mic_mute),        { locked = true })
+bind("XF86MonBrightnessUp",   exec(sh.brightness_up),   held)
+bind("XF86MonBrightnessDown", exec(sh.brightness_down), held)
 bind("XF86AudioNext",  exec("playerctl next"),       { locked = true })
 bind("XF86AudioPrev",  exec("playerctl previous"),   { locked = true })
 bind("XF86AudioPlay",  exec("playerctl play-pause"), { locked = true })

@@ -5,7 +5,7 @@
 
 require("config.environment")
 require("config.monitors")
--- config.colors picks up require("noctalia") (border colours from the Noctalia theme)
+-- config.colors picks up the border colours of the active colour profile
 require("config.colors")
 require("config.decorations")
 require("config.animations")

@@ -4,6 +4,7 @@
   lib,
   pkgs,
   user,
+  profile,
   ...
 }:
 
@@ -30,8 +31,21 @@ let
 in
 
 {
-  # User avatars for the greeter (Noctalia sets yours: the plasbeach logo)
+  # User avatars for the greeter. Yours is the plasbeach logo; Noctalia sets it
+  # by itself when it is the desktop shell.
   services.accounts-daemon.enable = true;
+  systemd.tmpfiles.settings = lib.mkIf (profile == "plasbeach" && config.desktop.shell == "beach") {
+    "10-avatar"."/var/lib/AccountsService/icons/${user}".C.argument =
+      "${plasbeach}/share/plasbeach/avatar.png";
+    "10-avatar"."/var/lib/AccountsService/users/${user}".C.argument =
+      "${pkgs.writeText "accountsservice-${user}" ''
+        [User]
+        Icon=/var/lib/AccountsService/icons/${user}
+      ''}";
+  };
+
+  # Password check of beach-shell's lock screen
+  security.pam.services.beach-lock = { };
 
   # ── Compositor ────────────────────────────────────────────────────────────
   programs.hyprland = {
@@ -65,7 +79,7 @@ in
         font_family = "Gothic Terminal";
         theme_mode = "dark";
         # plasbeach palette, default profile (assets/palettes/plasbeach.json);
-        # "Synced" follows whatever profile Noctalia uses after you log in
+        # "Synced" follows Noctalia's profile when that is the desktop shell
         scheme = "Synced";
         palette =
           let
@@ -89,7 +103,7 @@ in
   };
 
   # ── Session services ──────────────────────────────────────────────────────
-  security.polkit.enable = true; # noctalia has its own polkit agent
+  security.polkit.enable = true; # the desktop shell is the polkit agent
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.greetd.enableGnomeKeyring = true;
   programs.seahorse.enable = true;
@@ -98,7 +112,7 @@ in
   services.udisks2.enable = true;
 
   # Qt/KDE apps (Dolphin, Ark...) use KDE's own platform theme, which reads the
-  # colour scheme Noctalia writes into ~/.config/kdeglobals. This also puts the
+  # colour scheme the desktop shell writes into ~/.config/kdeglobals. This also puts the
   # Qt plugin dirs on QT_PLUGIN_PATH; without that, Nix-built Qt apps never
   # load a user-installed platform theme and stay unthemed.
   qt = {

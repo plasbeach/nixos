@@ -1,0 +1,52 @@
+{
+  "profile": "plasbeach",
+  "font": { "family": "Gothic Terminal", "size": 16 },
+  "look": {
+    "radius": 10,
+    "border": 2,
+    "panelOpacity": 0.92,
+    "scanlines": true,
+    "animations": 180
+  },
+  "bar": {
+    "position": "top",
+    "height": 40,
+    "opacity": 1.0,
+    "floating": false,
+    "margin": 8,
+    "radius": 0,
+    "padding": 10,
+    "spacing": 8,
+    "left": ["launcher", "wallpaper", "clock", ["cpu-temp", "gpu-temp", "ram"]],
+    "center": [["workspaces"]],
+    "right": ["tray", "notifications", "network", "volume", "battery", "control-center", "session"]
+  },
+  "widgets": {
+    "clock": { "format": "HH:mm dddd MM/dd/yy" },
+    "workspaces": { "count": 3 },
+    "window-title": { "maxWidth": 400 },
+    "cpu-temp": { "hot": 85 },
+    "gpu-temp": { "hot": 85 }
+  },
+  "custom": {
+    "example": {
+      "icon": "waves",
+      "text": "",
+      "command": "",
+      "interval": 60,
+      "onClick": "xdg-open https://www.plasbea.ch",
+      "onRightClick": "",
+      "tooltip": "plasbea.ch"
+    }
+  },
+  "launcher": {
+    "width": 640,
+    "rows": 9,
+    "bookmarks": true,
+    "webSearch": "https://duckduckgo.com/?q=%s"
+  },
+  "notifications": { "timeout": 6000, "width": 400, "max": 5, "position": "right" },
+  "wallpaper": { "path": "", "directory": "~/Pictures/Wallpapers" },
+  "lock": { "logo": true, "logoSize": 360, "clockFormat": "HH:mm", "dateFormat": "dddd d MMMM" },
+  "idle": { "lock": 300, "screenOff": 1800 }
+}

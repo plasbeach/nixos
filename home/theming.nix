@@ -1,4 +1,4 @@
-# Cursor, GTK/Qt themes and icons. Colours come from Noctalia's templates
+# Cursor, GTK/Qt themes and icons. Colours come from the desktop shell
 # (GTK3/4, KDE colour scheme, kitty, alacritty, btop), so the
 # GTK/Qt config files are left writable on purpose.
 { lib, pkgs, ... }:
@@ -26,8 +26,8 @@ in
   ];
 
   # Qt / KDE apps (Dolphin, Ark...): KDE platform theme (modules/desktop.nix)
-  # reading kdeglobals, where noctalia merges the plasbeach colour scheme.
-  # kdeglobals stays writable for noctalia, so we only set a few keys.
+  # reading kdeglobals, where the desktop shell merges the plasbeach colours.
+  # kdeglobals stays writable for that, so we only set a few keys.
   home.activation.qtKdeTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run ${kwrite} --file kdeglobals --group Icons --key Theme breeze-dark
     run ${kwrite} --file kdeglobals --group KDE --key widgetStyle Breeze
