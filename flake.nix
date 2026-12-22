@@ -21,6 +21,12 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # The zoomable fractal wallpaper of beach-shell
+    fractal-desktop = {
+      url = "github:plasbeach/fractal-desktop";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

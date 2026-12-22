@@ -48,7 +48,7 @@
     "webSearch": "https://duckduckgo.com/?q=%s"
   },
   "notifications": { "timeout": 6000, "width": 400, "max": 5, "position": "right" },
-  "wallpaper": { "path": "", "directory": "~/Pictures/Wallpapers" },
+  "wallpaper": { "mode": "", "path": "", "directory": "~/Pictures/Wallpapers", "fractalSpeed": 1 },
   "lock": { "logo": true, "logoSize": 360, "clockFormat": "HH:mm", "dateFormat": "dddd d MMMM" },
   "idle": { "lock": 300, "screenOff": 1800 }
 }

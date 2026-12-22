@@ -26,7 +26,8 @@ where it is set up.
 
 ```
 flake.nix                 inputs: nixpkgs 26.11 (stable), nixpkgs-unstable (Noctalia +
-                          greeter only), home-manager 26.11, disko, spicetify-nix
+                          greeter only), home-manager 26.11, disko, spicetify-nix,
+                          fractal-desktop (the zoomable wallpaper)
 assets/                   wallpaper, Gothic Terminal font, palettes/ (colour profiles)
 features.nix              optional parts, one switch each (config.features.<name>)
 hosts/beach/              plasbeach's laptop: host entry, Intel bits, hardware-configuration.nix
@@ -91,6 +92,11 @@ password. Reboot, log in, done. Commit the new `hardware-configuration.nix`
 and `flake.lock` from `~/nixos` afterwards.
 
 ## Wallpaper and font
+
+The `beach` desktop starts with a live fractal instead of a picture: hold click on
+the empty desktop to zoom in where you point, right click to zoom out. Change it
+with `Super+Shift+W`. It comes from
+[fractal-desktop](https://github.com/plasbeach/fractal-desktop).
 
 `assets/` holds the personal look: the *Home of the Postiers* wallpaper
 (3840×2400 webp, made from the 6400×4000 original) and the **Gothic Terminal** pixel font from the

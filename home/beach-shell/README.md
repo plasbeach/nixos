@@ -34,6 +34,7 @@ version; `rebuild` installs your changes (`git add` new files first).
 | add a real widget | `Bar/MyThing.qml` starting from `BarItem { }`, then `"my-thing"` in the bar |
 | add a panel | `Panels/MyPanel.qml` starting from `Panel { }`, opened by `beach toggle my-panel` |
 | use my own colours | *Your own* in the settings, or `"profile": "custom"` and `"colors": { "primary", "secondary", "tertiary", "background", "text" }` in config.json; the rest is worked out from these 5 (`Services/Colours.qml`) |
+| zoom into the wallpaper | *Zoomable fractal* in the wallpaper panel (`Super+Shift+W`) or `beach wallpaper fractal`, then hold click on the empty desktop. Right click zooms out, middle click starts over. Speed: `wallpaper.fractalSpeed` in config.json. It is its own project, [fractal-desktop](https://github.com/plasbeach/fractal-desktop), updated with `nix flake update fractal-desktop` |
 | take the colours from the wallpaper | *From the wallpaper* in the settings, or `beach profile wallpaper` |
 | add a colour profile | a `.json` in `assets/palettes/` |
 | give another app the colours | a function in `scripts/theme.py` |

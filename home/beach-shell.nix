@@ -7,6 +7,7 @@
 {
   lib,
   pkgs,
+  inputs,
   osConfig,
   profile,
   ...
@@ -15,6 +16,7 @@
 let
   plasbeach = pkgs.callPackage ../assets { };
   wallpapers = "${plasbeach}/share/wallpapers";
+  fractal-desktop = inputs.fractal-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   beach-theme = pkgs.writeShellApplication {
     name = "beach-theme";
@@ -73,6 +75,9 @@ let
       # plasbeach's calendar + to-do app, offered in the calendar accounts
       export BEACH_ENDOTITRE="${lib.optionalString (profile == "plasbeach") "https://www.plasbea.ch"}"
       export BEACH_WALLPAPER="${lib.optionalString osConfig.features.wallpaper "${wallpapers}/postiers.webp"}"
+      # The fractal wallpaper, and whether it is the one to start with
+      export QML2_IMPORT_PATH="${fractal-desktop}/lib/qt-6/qml''${QML2_IMPORT_PATH:+:$QML2_IMPORT_PATH}"
+      export BEACH_FRACTAL="${lib.optionalString (profile == "plasbeach") "1"}"
       export BEACH_PALETTES="${../assets/palettes}"
       export BEACH_EMOJI="${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
       # Keybind tutorial on the first login, for people new to this setup
@@ -96,7 +101,7 @@ let
       beach screenshot [region|full]
       beach color                   pick a colour, copied as #rrggbb
       beach profile <name>          colour profile (assets/palettes, custom, wallpaper)
-      beach wallpaper <file>
+      beach wallpaper <file|fractal>
       beach logo [file|default]     your own image on the bar, no file: choose it
       beach dnd | awake             toggle do not disturb / keep awake
       beach screen <on|off>
@@ -138,7 +143,12 @@ let
         color) exec hyprpicker -a ;;
         toggle) call toggle "''${2:?panel name}" "''${3:-}" ;;
         volume | brightness | profile) call "$1" "''${2:?value}" ;;
-        wallpaper) call wallpaper "$(realpath "''${2:?file}")" ;;
+        wallpaper)
+          case "''${2:?file or fractal}" in
+            fractal) call wallpaper fractal ;;
+            *) call wallpaper "$(realpath "$2")" ;;
+          esac
+          ;;
         logo)
           case "''${2:-}" in
             "") file=$(zenity --file-selection --title="Image for the bar" \
