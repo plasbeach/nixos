@@ -24,11 +24,31 @@ Singleton {
         unread = false;
     }
 
-    function icon(n) {
-        if (n.image)
-            return n.image;
+    // What an app sends as a picture is a file or the name of an icon. Files are
+    // loaded as files: the icon loader draws a checkerboard for the missing ones.
+    function source(name) {
+        name = name.replace(/^image:\/\/icon\//, "");
+        if (name.startsWith("/"))
+            return "file://" + encodeURI(name);
+        return name.includes("://") ? name : Quickshell.iconPath(name, true);
+    }
+
+    function appIcon(n) {
         const entry = DesktopEntries.heuristicLookup(n.desktopEntry || n.appName);
-        return Quickshell.iconPath(n.appIcon || entry?.icon || "", true);
+        return source(n.appIcon) || source(entry?.icon ?? "");
+    }
+
+    // Some apps delete the picture right after sending it (Satty when it closes).
+    // It is loaded at once here, and stays in memory as long as the notification
+    // does. NotifCard has to ask for the same size to get it.
+    Instantiator {
+        model: server.trackedNotifications
+        Image {
+            required property var modelData
+            source: root.source(modelData.image)
+            sourceSize: Qt.size(80, 80)
+            fillMode: Image.PreserveAspectFit
+        }
     }
 
     NotificationServer {

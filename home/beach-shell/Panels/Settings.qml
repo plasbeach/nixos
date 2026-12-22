@@ -258,6 +258,23 @@ Panel {
                     onClicked: Config.set("widgets.control-center.image", undefined)
                 }
             }
+            Line {
+                name: "Your picture"
+                Btn {
+                    icon: "image"
+                    text: "Choose image"
+                    active: !!Config.data.user.picture
+                    onClicked: {
+                        Ui.launch(["beach", "picture"]);
+                        Ui.close();
+                    }
+                }
+                Btn {
+                    text: "Same as the logo"
+                    active: !Config.data.user.picture
+                    onClicked: Config.set("user.picture", undefined)
+                }
+            }
             Choice { name: "App icons"; key: "widgets.tray.themed"; options: [["Theme colours", true], ["Their own", false]] }
             Number { name: "Logo size"; key: "widgets.control-center.size"; from: 16; to: 56; unit: " px" }
             BarEditor { name: "Left"; key: "left"; all: root.allWidgets; width: parent.width }

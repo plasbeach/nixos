@@ -116,7 +116,8 @@ of the active profile. To put your own image on the bar: *Logo* in the settings 
 `idle` in `home/beach-shell/config.json`).
 The same logo replaces the Noctalia logo at the bottom of the login screen (noctalia-greeter), and
 your user picture is the simplified one: in the control center with the colours of the profile, and
-`plasbeach-avatar.png` on the login screen.
+`plasbeach-avatar.png` on the login screen. Your own image of the bar replaces it in both places; for a
+different one: *Your picture* in the settings, or `beach picture me.jpg`.
 
 ## Colours
 

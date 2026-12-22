@@ -15,10 +15,8 @@ Column {
     Item {
         width: parent.width
         height: 48
-        Logo {
+        Avatar {
             id: avatar
-            path: Config.avatar
-            visible: path
             width: visible ? 48 : 0
             height: 48
         }

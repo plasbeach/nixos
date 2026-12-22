@@ -75,6 +75,7 @@ let
       coreutils
       grim
       hyprpicker
+      imagemagick
       jq
       quickshell
       satty
@@ -89,6 +90,9 @@ let
       export BEACH_LOGO_SMALL="${plasbeach}/share/plasbeach/logo-small.svg"
       export BEACH_AVATAR="${
         lib.optionalString (profile == "plasbeach") "${plasbeach}/share/plasbeach/logo-small.svg"
+      }"
+      export BEACH_LOGIN_PICTURE="${
+        lib.optionalString (profile == "plasbeach") "${plasbeach}/share/plasbeach/avatar.png"
       }"
       # plasbeach's calendar + to-do app, offered in the calendar accounts
       export BEACH_ENDOTITRE="${lib.optionalString (profile == "plasbeach") "https://www.plasbea.ch"}"
@@ -123,6 +127,7 @@ let
       beach wallpaper <file|fractal>
       beach fractal <name|home|auto>  choose one, start over, automatic zoom on/off
       beach logo [file|default]     your own image on the bar, no file: choose it
+      beach picture [file|default]  your user picture, the same way
       beach cursor [theme] [size]   mouse cursor, no theme: list them
       beach dnd | awake             toggle do not disturb / keep awake
       beach screen <on|off>
@@ -170,15 +175,30 @@ let
             *) call wallpaper "$(realpath "$2")" ;;
           esac
           ;;
-        logo)
+        logo | picture)
+          [ "$1" = logo ] && title="Image for the bar" || title="Your picture"
           case "''${2:-}" in
-            "") file=$(zenity --file-selection --title="Image for the bar" \
+            "") file=$(zenity --file-selection --title="$title" \
               --file-filter="Images | *.svg *.png *.jpg *.jpeg *.webp *.avif *.gif" \
               --file-filter="All files | *") || exit 0 ;;
             default) file=default ;;
             *) file=$(realpath "$2") ;;
           esac
-          call logo "$file"
+          call "$1" "$file"
+          ;;
+        login-picture) # run by the shell: AccountsService keeps it for the greeter
+          file="$BEACH_LOGIN_PICTURE"
+          own=$(mktemp --suffix=.png)
+          trap 'rm -f "$own"' EXIT
+          # small and square, it refuses files over 1 MB
+          if [ -f "''${2:-}" ] && magick "''${2}[0]" -auto-orient -background none \
+            -thumbnail 512x512^ -gravity center -extent 512x512 "$own"; then
+            file="$own"
+          fi
+          accounts() { busctl call --system org.freedesktop.Accounts "$@"; }
+          user=$(accounts /org/freedesktop/Accounts org.freedesktop.Accounts FindUserById x "$(id -u)" \
+            | cut -d'"' -f2)
+          accounts "$user" org.freedesktop.Accounts.User SetIconFile s "$file"
           ;;
         cursor)
           case "''${2:-}" in
