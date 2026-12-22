@@ -1,12 +1,11 @@
 # Hyprland itself comes from modules/desktop.nix (programs.hyprland + UWSM).
 # Here we only ship the Lua config files and the UWSM environment.
-{ pkgs, ... }:
+{ pkgs, osConfig, ... }:
 
 let
   # Starts an app through Hyprland (and UWSM) instead of directly, so Hyprland
   # remembers the workspace it was launched from and opens the window there,
-  # even if you switched workspace while it was loading. Used by Noctalia's
-  # launcher (shell.launch_apps_custom_command in home/noctalia.nix).
+  # even if you switched workspace while it was loading. Used by the launcher.
   hypr-launch = pkgs.writeShellScriptBin "hypr-launch" ''
     [ $# -gt 0 ] || { echo "usage: hypr-launch <command> [args...]" >&2; exit 1; }
     cmd="uwsm app --$(printf ' %q' "$@")"
@@ -17,6 +16,10 @@ in
   xdg.configFile = {
     "hypr/hyprland.lua".source = ./hypr/hyprland.lua;
     "hypr/config".source = ./hypr/config;
+    # which desktop shell the keybinds and border colours belong to
+    "hypr/shell.lua".text = ''
+      return "${osConfig.desktop.shell}"
+    '';
 
     # Session environment, read by UWSM
     "uwsm/env".text = ''

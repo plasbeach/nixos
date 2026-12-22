@@ -1,0 +1,59 @@
+# beach-shell
+
+The desktop shell of this config: bar, launcher, control center, notifications,
+lock screen, wallpaper, clipboard, window switcher. It is a set of small QML
+files run by [Quickshell](https://quickshell.org/docs/), so every pixel of it
+can be changed here.
+
+## Change it
+
+**Without code**, with changes applied live:
+
+- `Super+Z` opens the settings: colours, sizes, bar position and style, which
+  widgets are on the bar and in which order.
+- They are saved in `~/.config/beach-shell/config.json`, which you can edit too
+  (*Edit file*). It only holds what differs from [`config.json`](config.json),
+  the defaults, which lists every option. To make your changes part of the
+  repo, copy them into that one.
+
+**With code:**
+
+```sh
+beach dev      # runs the shell from ~/nixos/home/beach-shell
+```
+
+Every time you save a file the shell reloads. `Ctrl+C` goes back to the installed
+version; `rebuild` installs your changes (`git add` new files first).
+
+| I want to | Do this |
+|---|---|
+| add a button to the bar | an entry under `custom` in config.json (icon, text or command, onClick), then `"custom:name"` in `bar.left`, `center` or `right` |
+| group widgets in a capsule | put them in a list inside the list: `["cpu-temp", "ram"]` |
+| put my own image on the bar | *Logo* in the settings, `beach logo picture.png`, or `widgets.control-center.image` in config.json (svg, png, jpg, webp...); `beach logo default` goes back. The plasbeach logo follows the colours, your image keeps its own |
+| add a real widget | `Bar/MyThing.qml` starting from `BarItem { }`, then `"my-thing"` in the bar |
+| add a panel | `Panels/MyPanel.qml` starting from `Panel { }`, opened by `beach toggle my-panel` |
+| use my own colours | *Your own* in the settings, or `"profile": "custom"` and `"colors": { "primary", "secondary", "tertiary", "background", "text" }` in config.json; the rest is worked out from these 5 (`Services/Colours.qml`) |
+| take the colours from the wallpaper | *From the wallpaper* in the settings, or `beach profile wallpaper` |
+| add a colour profile | a `.json` in `assets/palettes/` |
+| give another app the colours | a function in `scripts/theme.py` |
+| change a shortcut | `home/hypr/config/binds.lua` |
+
+Bar widgets: launcher, wallpaper, clock, workspaces, window-title, media, cpu,
+cpu-temp, gpu-temp, ram, tray, notifications, network, bluetooth, volume,
+brightness, battery, keyboard, control-center, settings, session, spacer.
+Icon names: <https://fonts.google.com/icons> (Sharp style).
+
+## Files
+
+```
+shell.qml         what is on screen, and the functions `beach` can call
+lock.qml          the lock screen, a separate process (LockSurface.qml is its look)
+config.json       default settings
+Common/           Config (settings), Theme (colours), Ui (which panel is open)
+Services/         data: audio, network, stats, notifications, search...
+Widgets/          building blocks: Label, Icon, Btn, Slide, ListRow, Card...
+Bar/  Panels/     one file per bar widget / panel
+scripts/          app colours, Firefox bookmarks reader
+```
+
+`beach help` lists the commands, `beach log` shows what went wrong.

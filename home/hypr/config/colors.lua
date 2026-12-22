@@ -1,12 +1,12 @@
--- Border colours follow the Noctalia colour profile you pick.
--- Noctalia's hyprland template writes ~/.config/hypr/noctalia.lua whenever the
--- theme changes; until it exists, fall back to the default plasbeach profile
--- (assets/palettes/plasbeach.json).
-local ok, noctalia = pcall(function() return require("noctalia") end)
-local c = (ok and type(noctalia) == "table" and noctalia.colors) or {}
+-- Border colours follow the colour profile you pick. The desktop shell writes
+-- them to ~/.config/hypr/<shell>.lua; until that exists, fall back to the
+-- default plasbeach profile (assets/palettes/plasbeach.json).
+local shell  = require("config.variables").shell_name
+local ok, theme = pcall(function() return require(shell) end)
+local c = (ok and type(theme) == "table" and theme.colors) or {}
 
 return {
     accent  = c.secondary or "rgb(6a2bff)",
     link    = c.primary   or "rgb(9d5cff)",
-    border  = "rgb(3d2f63)",
+    border  = c.outline_variant or "rgb(3d2f63)",
 }

@@ -1,5 +1,5 @@
 # kitty (main) + alacritty
-{ lib, ... }:
+{ lib, osConfig, ... }:
 
 {
   programs.kitty = {
@@ -17,12 +17,12 @@
       confirm_os_window_close = 0;
       enable_audio_bell = false;
     };
-    # Noctalia writes the colours here
+    # The desktop shell writes the colours of the active profile here
     extraConfig = ''
-      include themes/noctalia.conf
+      include themes/${osConfig.desktop.shell}.conf
     '';
   };
-  # Noctalia's kitty hook rewrites kitty.conf; let home-manager take it back
+  # A theme hook may rewrite kitty.conf; let home-manager take it back
   # on every switch instead of failing.
   xdg.configFile."kitty/kitty.conf".force = lib.mkForce true;
 

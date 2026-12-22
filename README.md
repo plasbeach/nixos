@@ -1,6 +1,6 @@
 # plastic beach — NixOS config
 
-**Hyprland (Lua config) via UWSM + Noctalia shell + noctalia-greeter**, fish,
+**Hyprland (Lua config) via UWSM + beach-shell (its own desktop shell) + noctalia-greeter**, fish,
 kitty, a purple plasbeach look, and a USB key that installs all of it.
 
 Two setups:
@@ -45,7 +45,9 @@ home/
   default.nix             home-manager entry
   hyprland.nix            links home/hypr/** to ~/.config/hypr, writes ~/.config/uwsm/env
   hypr/                   hyprland.lua + config/*.lua, one file per topic
-  noctalia.nix            noctalia (systemd user service), bar layout, firefox-bookmarks plugin
+  beach-shell.nix         the desktop shell: `beach` command, services
+  beach-shell/            its QML files and settings, see beach-shell/README.md
+  noctalia.nix            the other desktop shell, used when desktop.shell = "noctalia"
   noctalia/               drop config.toml and palettes/*.json here to make them declarative
   theming.nix             Bibata cursor, adw-gtk3, breeze icons, KDE theme for Qt apps
   shell.nix terminal.nix apps.nix spicetify.nix git.nix
@@ -91,26 +93,24 @@ and `flake.lock` from `~/nixos` afterwards.
 (3840×2400 webp, made from the 6400×4000 original) and the **Gothic Terminal** pixel font from the
 plasbeach repo. They are the defaults for:
 
-- Noctalia: shell font + default wallpaper (also linked into `~/Pictures/Wallpapers`)
+- the desktop shell: font + default wallpaper (also linked into `~/Pictures/Wallpapers`)
 - noctalia-greeter: font + login background
 - kitty and the system monospace font (Meslo Nerd Font fills in icons and box drawing)
 
-If you drop your own `home/noctalia/config.toml` in, add `shell.font_family = "Gothic Terminal"`
-and `[wallpaper.default] path = "~/Pictures/Wallpapers/postiers.webp"` to it.
-
 ### Logo
 
-The plasbeach logo (from the site favicon, 1024 px with its neon glow, transparent) is
-`assets/logo/plasbeach-logo.png`. It sits above the password box on the lock screen (Noctalia
-`[lockscreen_widgets]` sticker). After 5 idle minutes the screen fades into that lock screen; it
-turns off after 30 minutes.
+The plasbeach logo (`assets/logo/plasbeach-logo.svg`) is on the lock screen, and its simplified
+version (`plasbeach-logo-small.svg`) is the control center button of the bar. Both take the colours
+of the active profile. To put your own image on the bar: *Logo* in the settings (`Super+Z`), or
+`beach logo picture.png`. After 5 idle minutes the screen locks; it turns off after 30 minutes (Settings, or
+`idle` in `home/beach-shell/config.json`).
 The same logo replaces the Noctalia logo at the bottom of the login screen (noctalia-greeter), and
-`plasbeach-avatar.png` is your avatar (lock screen, Control Center, greeter user picture).
+`plasbeach-avatar.png` is your avatar (control center, greeter user picture).
 
 ## Colours
 
-Colour profiles live in `assets/palettes/` as Noctalia palettes. Pick one in
-Noctalia's **Settings > Appearance > custom palette**:
+Colour profiles live in `assets/palettes/`. Pick one in the settings (`Super+Z`) or with
+`beach profile <name>`:
 
 | profile | look |
 |---|---|
@@ -118,18 +118,19 @@ Noctalia's **Settings > Appearance > custom palette**:
 | `plasbeach-midnight` | darkest, almost black `#06030c`, indigo-violet accents |
 | `plasbeach-postiers` | saturated purple `#1a0e3a` sampled from the wallpaper |
 | `plasbeach-mauve` | dark plum `#100815`, mauve / pink accents |
+| `custom` | your own: 5 colours picked in the settings, the rest is worked out from them |
+| `wallpaper` | taken from the wallpaper, and again each time it changes |
 
-Terminal colours stay in blues, purples, mauve and pink in every profile.
-Noctalia pushes the profile to GTK 3/4, Qt/KDE (Dolphin & co., through kdeglobals),
-kitty, alacritty, btop, Hyprland's borders (`~/.config/hypr/noctalia.lua`, read by
-`home/hypr/config/colors.lua`) and the login screen (Synced). Spotify keeps the
-default profile's colours (`home/spicetify.nix`). Drop another `.json` in
+Terminal colours stay in blues, purples, mauve and pink in the first four.
+The shell pushes the profile to GTK 3/4, Qt/KDE (Dolphin & co., through kdeglobals),
+kitty, alacritty, btop and Hyprland's borders (`~/.config/hypr/beach.lua`, read by
+`home/hypr/config/colors.lua`). Spotify and the login screen keep the default profile's
+colours (`home/spicetify.nix`, `modules/desktop.nix`). Drop another `.json` in
 `assets/palettes/` to add a profile.
 
 ## Firefox bookmarks in the launcher
 
-`home/noctalia/plugins/firefox-bookmarks` is a small Noctalia plugin. Type in
-the launcher as usual and matching Firefox bookmarks appear under the apps;
+Type in the launcher as usual and matching Firefox bookmarks appear under the apps;
 `/bm something` searches only bookmarks. It reads a copy of each profile's
 `places.sqlite`, so it works with Firefox open or closed, and refreshes when
 the bookmarks change.
@@ -180,11 +181,10 @@ bump the two `26.11` in `flake.nix`.
 
 - **Hyprland:** edit `home/hypr/config/*.lua` and rebuild. Check a change
   with `Hyprland --verify-config -c ~/.config/hypr/hyprland.lua`.
-- **Noctalia:** anything changed in its Settings window is saved to
-  `~/.local/state/noctalia/settings.toml`. To make it permanent, copy
-  `~/.config/noctalia/config.toml` to `home/noctalia/config.toml` (and extra
-  palettes to `home/noctalia/palettes/`). Keep the font, wallpaper, theme and
-  `[plugins]` bits from the defaults in `home/noctalia.nix`.
+- **Desktop shell:** `Super+Z` for the settings, `beach dev` to edit its files with live
+  reload. Everything is explained in [home/beach-shell/README.md](home/beach-shell/README.md).
+- **Back to Noctalia:** set `desktop.shell = "noctalia";` in `hosts/beach/default.nix`
+  and rebuild. Its bar, plugin and settings are still in `home/noctalia.nix`.
 
 ## Notes
 

@@ -9,6 +9,9 @@ hl.config({
         -- switched away while they loaded (first window only, up to 60 s).
         initial_workspace_tracking      = 1,
         initial_workspace_token_timeout = 60,
+        -- If the lock screen crashes, a new one may take over (it restarts
+        -- by itself, the screen stays locked meanwhile).
+        allow_session_lock_restore = true,
     },
 
     -- Software cursor: with the Intel GPU the hardware cursor stays invisible

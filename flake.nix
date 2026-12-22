@@ -1,5 +1,5 @@
 {
-  description = "plastic beach NixOS configuration (Hyprland + Noctalia)";
+  description = "plastic beach NixOS configuration (Hyprland + beach-shell)";
 
   inputs = {
     # Stable release. A few desktop pieces that move fast (Noctalia shell and

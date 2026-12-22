@@ -1,4 +1,4 @@
--- 3 persistent workspaces (shown as pills in the Noctalia bar)
+-- 3 persistent workspaces (shown as pills in the bar)
 for i = 1, 3 do
     hl.workspace_rule({ workspace = tostring(i), monitor = "eDP-1", persistent = true })
 end
