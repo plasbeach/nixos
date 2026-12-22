@@ -9,6 +9,17 @@
 
 let
   on = osConfig.features;
+
+  editor-themes = pkgs.callPackage ../assets/editor-themes { };
+
+  # IntelliJ with the plasbeach themes built in: as a normal user plugin it
+  # would ask where to get updates on every start.
+  intellij = pkgs.intellij-idea.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+      cp ${editor-themes}/plasbeach-intellij.jar $out/intellij-idea/plugins/
+      rm -f $out/intellij-idea/plugins/plugin-classpath.txt # cached list of the plugins
+    '';
+  });
 in
 {
   home.packages =
@@ -43,7 +54,7 @@ in
       meld
     ]
     ++ lib.optionals on.dev [
-      intellij-idea # unified IntelliJ, free tier = old Community (idea-oss is marked insecure)
+      intellij # unified IntelliJ, free tier = old Community (idea-oss is marked insecure)
       python3
       gcc
       gnumake
@@ -56,6 +67,23 @@ in
     ++ lib.optionals on.gaming [
       prismlauncher
     ];
+
+  # VS Code, plasbeach theme by default. Settings and other extensions are left
+  # to VS Code itself, so both can be changed from the app.
+  programs.vscode = lib.mkIf on.dev {
+    enable = true;
+    mutableExtensionsDir = true;
+    profiles.default.extensions = [
+      (pkgs.vscode-utils.buildVscodeExtension {
+        pname = "plasbeach-theme";
+        inherit (editor-themes) version;
+        src = "${editor-themes}/plasbeach-vscode.vsix";
+        vscodeExtPublisher = "plasbeach";
+        vscodeExtName = "plasbeach-theme";
+        vscodeExtUniqueId = "plasbeach.plasbeach-theme";
+      })
+    ];
+  };
 
   services.nextcloud-client = lib.mkIf on.nextcloud {
     enable = true;

@@ -216,6 +216,10 @@ Panel {
             Number { name: "Panel opacity"; key: "look.panelOpacity"; from: 0.5; to: 1; step: 0.01 }
             Choice { name: "Scanlines"; key: "look.scanlines"; options: [["On", true], ["Off", false]] }
 
+            Heading { text: "Mouse cursor" }
+            CursorPicker { width: parent.width }
+            Number { name: "Cursor size"; key: "cursor.size"; from: 16; to: 64; step: 4; unit: " px" }
+
             Heading { text: "Bar" }
             Choice { name: "Position"; key: "bar.position"; options: [["Top", "top"], ["Bottom", "bottom"]] }
             Choice { name: "Style"; key: "bar.floating"; options: [["Edge to edge", false], ["Floating", true]] }

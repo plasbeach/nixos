@@ -28,7 +28,7 @@ where it is set up.
 flake.nix                 inputs: nixpkgs 26.11 (stable), nixpkgs-unstable (Noctalia +
                           greeter only), home-manager 26.11, disko, spicetify-nix,
                           fractal-desktop (the zoomable wallpaper)
-assets/                   wallpaper, Gothic Terminal font, palettes/ (colour profiles)
+assets/                   wallpaper, Gothic Terminal font, palettes/ (colour profiles), cursors/
 features.nix              optional parts, one switch each (config.features.<name>)
 hosts/beach/              plasbeach's laptop: host entry, Intel bits, hardware-configuration.nix
 hosts/generic/            any PC: settings.nix + local.nix (written by the installer)
@@ -53,7 +53,7 @@ home/
   beach-shell/            its QML files and settings, see beach-shell/README.md
   noctalia.nix            the other desktop shell, used when desktop.shell = "noctalia"
   noctalia/               drop config.toml and palettes/*.json here to make them declarative
-  theming.nix             Bibata cursor, adw-gtk3, breeze icons, KDE theme for Qt apps
+  theming.nix             mouse cursor, adw-gtk3, breeze icons, KDE theme for Qt apps
   shell.nix terminal.nix apps.nix spicetify.nix git.nix
   plasbeach.nix           beach only: git identity, Typst template, GeoGebra
 ```
@@ -204,6 +204,10 @@ bump the two `26.11` in `flake.nix`.
 - File systems are declared in `modules/disk.nix` (disko), so
   `hardware-configuration.nix` must be generated with `--no-filesystems`.
 - Firewall denies incoming by default; `nix-ld` is on for prebuilt binaries.
+- IntelliJ and VS Code have the plasbeach themes (`assets/editor-themes`, one per colour
+  profile, generated from `assets/palettes`). VS Code uses `plasbeach` by default. In
+  IntelliJ pick it once: `Ctrl+backtick` > Theme, or Settings > Appearance. To install them
+  on another machine, `nix build .#editor-themes` gives a `.vsix` and a `.jar`.
 - `intellij-idea` is the unified build (`idea-oss` is marked insecure in nixpkgs).
 - Spotify uses the plasbeach spicetify theme (`assets/spicetify/plasbeach`): Gothic Terminal headings, glow, scanlines.
 - Multipass isn't packaged in nixpkgs; use quickemu or virt-manager.
