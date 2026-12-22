@@ -114,13 +114,14 @@ let
         cat <<'EOF'
       beach toggle <panel> [page]   launcher, control-center, windows, clipboard,
                                     wallpaper, settings, session, calendar,
-                                    desktops
+                                    desktops, fractal
       beach lock                    lock the screen
       beach volume <+0.05|-0.05>    also: mute, mic, brightness <+0.05|-0.05>
       beach screenshot [region|full]
       beach color                   pick a colour, copied as #rrggbb
       beach profile <name>          colour profile (assets/palettes, custom, wallpaper)
       beach wallpaper <file|fractal>
+      beach fractal <name|home|auto>  choose one, start over, automatic zoom on/off
       beach logo [file|default]     your own image on the bar, no file: choose it
       beach cursor [theme] [size]   mouse cursor, no theme: list them
       beach dnd | awake             toggle do not disturb / keep awake
@@ -162,7 +163,7 @@ let
           ;;
         color) exec hyprpicker -a ;;
         toggle) call toggle "''${2:?panel name}" "''${3:-}" ;;
-        volume | brightness | profile) call "$1" "''${2:?value}" ;;
+        volume | brightness | profile | fractal) call "$1" "''${2:?value}" ;;
         wallpaper)
           case "''${2:?file or fractal}" in
             fractal) call wallpaper fractal ;;

@@ -24,6 +24,9 @@ Singleton {
     readonly property color hover: p.hover ?? "#2a1d4a"
     readonly property color hoverText: p.on_hover ?? "#d4c2ff"
 
+    // for the fractal wallpaper: background, three with the main one in the middle, light
+    readonly property list<color> fractal: [surface, secondary, primary, tertiary, text]
+
     readonly property string font: Config.data.font.family
     readonly property string iconFont: "Material Symbols Sharp"
     readonly property int size: Config.data.font.size

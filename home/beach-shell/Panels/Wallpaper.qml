@@ -19,9 +19,12 @@ Panel {
         spacing: 6
         Btn {
             icon: "all_inclusive"
-            text: Config.fractal ? "Hold click to zoom" : "Zoomable fractal"
+            text: "Zoomable fractal"
             active: Config.fractal
-            onClicked: Config.set("wallpaper.mode", "fractal")
+            onClicked: {
+                Config.useFractal();
+                Ui.toggle("fractal");
+            }
         }
         Btn {
             icon: "folder_open"

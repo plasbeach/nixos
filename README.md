@@ -94,8 +94,9 @@ and `flake.lock` from `~/nixos` afterwards.
 ## Wallpaper and font
 
 The `beach` desktop starts with a live fractal instead of a picture: hold click on
-the empty desktop to zoom in where you point, right click to zoom out. Change it
-with `Super+Shift+W`. It comes from
+the empty desktop to zoom in where you point, right click to zoom out. `Super+F` has
+its options: eight fractals, start over, automatic zoom. It follows the colour
+profile. `Super+Shift+W` puts a picture instead. It comes from
 [fractal-desktop](https://github.com/plasbeach/fractal-desktop).
 
 `assets/` holds the personal look: the *Home of the Postiers* wallpaper
