@@ -36,7 +36,7 @@
   }
   {
     name = "dev";
-    description = "developer tools (IntelliJ, Python, gcc, kubectl, minikube, Terraform, Azure CLI, Claude Code)";
+    description = "developer tools (IntelliJ, VS Code, Python, gcc, kubectl, minikube, Terraform, Azure CLI, Claude Code)";
   }
   {
     name = "virtualisation";
