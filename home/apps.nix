@@ -9,6 +9,16 @@
 
 let
   on = osConfig.features;
+
+  # IntelliJ with the plasbeach themes built in (assets/editor-themes): as a
+  # normal user plugin it would ask where to get updates on every start.
+  editor-themes = pkgs.callPackage ../assets/editor-themes { };
+  intellij = pkgs.intellij-idea.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+      cp ${editor-themes}/plasbeach-intellij.jar $out/intellij-idea/plugins/
+      rm -f $out/intellij-idea/plugins/plugin-classpath.txt # cached list of the plugins
+    '';
+  });
 in
 {
   home.packages =
@@ -43,7 +53,7 @@ in
       meld
     ]
     ++ lib.optionals on.dev [
-      intellij-idea # unified IntelliJ, free tier = old Community (idea-oss is marked insecure)
+      intellij # unified IntelliJ, free tier = old Community (idea-oss is marked insecure)
       python3
       gcc
       gnumake

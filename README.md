@@ -192,6 +192,10 @@ bump the two `26.11` in `flake.nix`.
 - File systems are declared in `modules/disk.nix` (disko), so
   `hardware-configuration.nix` must be generated with `--no-filesystems`.
 - Firewall denies incoming by default; `nix-ld` is on for prebuilt binaries.
+- IntelliJ has the plasbeach themes built in (`assets/editor-themes`, one per colour profile,
+  generated from `assets/palettes`). Pick one once: `Ctrl+backtick` > Theme, or Settings >
+  Appearance. VS Code isn't installed, but its version of the themes is built by
+  `nix build .#editor-themes`: install `result/plasbeach-vscode.vsix` from the Extensions menu.
 - `intellij-idea` is the unified build (`idea-oss` is marked insecure in nixpkgs).
 - Spotify uses the plasbeach spicetify theme (`assets/spicetify/plasbeach`): Gothic Terminal headings, glow, scanlines.
 - Multipass isn't packaged in nixpkgs; use quickemu or virt-manager.

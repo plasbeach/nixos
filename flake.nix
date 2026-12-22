@@ -100,6 +100,10 @@
         inherit self inputs;
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
       };
+      # .vsix and .jar of the editor themes, to install by hand
+      packages.x86_64-linux.editor-themes =
+        nixpkgs.legacyPackages.x86_64-linux.callPackage ./assets/editor-themes
+          { };
 
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-rfc-style;
     };
