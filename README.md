@@ -15,8 +15,9 @@ Two setups:
 The optional parts: the Postiers wallpaper, the plasbeach Firefox theme +
 purple DuckDuckGo, Spotify (spicetify theme), Nextcloud client, office apps,
 chat apps, extras (Bitwarden, qBittorrent, Meld), developer tools,
-virtualisation (Docker, virt-manager, Wine), gaming. On the generic setup they
-are saved in `hosts/generic/local.nix`; flip one there and rebuild. To add a new
+virtualisation (Docker, virt-manager, Wine), gaming, fractals (Mandelbulb3D,
+runs on Wine). On the generic setup they are saved in
+`hosts/generic/local.nix`; flip one there and rebuild. To add a new
 one: an entry in `features.nix` (the installer then asks for it), and
 `lib.mkIf config.features.<name>` (or `osConfig.features.<name>` in home/)
 where it is set up.
@@ -40,7 +41,9 @@ modules/
   desktop.nix             Hyprland + UWSM, noctalia-greeter (greetd), portals, keyring, fonts
   packages.nix            system CLI tools
   virtualisation.nix      docker, libvirt/virt-manager, quickemu, wine
+  fractals.nix            Mandelbulb3D and Wine
   snapshots.nix           snapper (only when / is Btrfs)
+pkgs/mandelbulb3d.nix     Mandelbulb3D wrapped with Wine (files in ~/.local/share/mandelbulb3d)
 home/
   default.nix             home-manager entry
   hyprland.nix            links home/hypr/** to ~/.config/hypr, writes ~/.config/uwsm/env
@@ -121,7 +124,8 @@ Colour profiles live in `assets/palettes/`. Pick one in the settings (`Super+Z`)
 | `custom` | your own: 5 colours picked in the settings, the rest is worked out from them |
 | `wallpaper` | taken from the wallpaper, and again each time it changes |
 
-Terminal colours stay in blues, purples, mauve and pink in the first four.
+Terminal colours stay in purples, mauve and pink in the first four: "blue" is a purplish pink
+and "cyan" a light mauve.
 The shell pushes the profile to GTK 3/4, Qt/KDE (Dolphin & co., through kdeglobals),
 kitty, alacritty, btop and Hyprland's borders (`~/.config/hypr/beach.lua`, read by
 `home/hypr/config/colors.lua`). Spotify and the login screen keep the default profile's
@@ -183,6 +187,8 @@ bump the two `26.11` in `flake.nix`.
   with `Hyprland --verify-config -c ~/.config/hypr/hyprland.lua`.
 - **Desktop shell:** `Super+Z` for the settings, `beach dev` to edit its files with live
   reload. Everything is explained in [home/beach-shell/README.md](home/beach-shell/README.md).
+- **Keybind tutorial:** opens on the first login of the generic setup, and any time from
+  *Tutorial* in the settings (`Super+Z`) or with `beach tutorial`. Its steps are in `home/beach-shell/Tutorial.qml`.
 - **Back to Noctalia:** set `desktop.shell = "noctalia";` in `hosts/beach/default.nix`
   and rebuild. Its bar, plugin and settings are still in `home/noctalia.nix`.
 

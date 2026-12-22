@@ -11,15 +11,13 @@ let
   # the default colour profile, so only the search pages get the plasbeach look.
   palette = (builtins.fromJSON (builtins.readFile ../assets/palettes/plasbeach.json)).dark;
   hex = c: lib.removePrefix "#" c;
+  # Kept simple: DuckDuckGo's own dark theme, the palette's background and
+  # purple result titles. Font, URLs and snippets stay DuckDuckGo's defaults.
   ddgParams = {
-    kae = "d"; # dark theme as the base
+    kae = "d"; # dark theme
     k7 = hex palette.surface; # page background
-    kj = hex palette.surface_container; # header
+    kj = hex palette.surface; # header, same as the page
     k9 = hex palette.primary; # result titles
-    kaa = hex palette.terminal.bright.green; # visited titles (a purple in every profile)
-    kx = hex palette.tertiary; # result URLs
-    k8 = hex palette.on_surface_variant; # snippets
-    ka = "Gothic Terminal"; # title font
   };
   ddgQuery = lib.concatStringsSep "&" (
     lib.mapAttrsToList (k: v: "${k}=${lib.escapeURL v}") ddgParams

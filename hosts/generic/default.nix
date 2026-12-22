@@ -19,6 +19,7 @@ in
     ../../modules/packages.nix
     ../../modules/firefox-theme.nix
     ../../modules/virtualisation.nix
+    ../../modules/fractals.nix
     ../../modules/snapshots.nix
   ];
 
