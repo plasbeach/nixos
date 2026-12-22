@@ -67,6 +67,11 @@ Singleton {
         set("wallpaper", Object.assign({}, overrides.wallpaper, { mode: "picture", path: path }));
     }
 
+    // One of the kinds of Panels/Fractal.qml, or as it was last
+    function useFractal(kind) {
+        set("wallpaper", Object.assign({}, overrides.wallpaper, { mode: "fractal" }, kind ? { fractal: kind } : {}));
+    }
+
     function save(next) {
         overrides = next;
         user.setText(JSON.stringify(next, null, 2) + "\n");

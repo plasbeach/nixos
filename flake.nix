@@ -24,7 +24,7 @@
 
     # The zoomable fractal wallpaper of beach-shell
     fractal-desktop = {
-      url = "github:plasbeach/fractal-desktop";
+      url = "github:plasbeach/fractal-desktop/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

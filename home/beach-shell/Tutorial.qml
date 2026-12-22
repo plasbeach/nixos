@@ -44,7 +44,7 @@ LazyLoader {
         {
             title: "Move between windows",
             text: "Windows share the screen by themselves. Open a second one, then go from one to the other:",
-            keys: [["Super Arrows", "go to a window"], ["Super Shift Arrows", "move the window"], ["Super F", "fullscreen on / off"], ["3-finger Up", "fullscreen, on a touchpad"]],
+            keys: [["Super Arrows", "go to a window"], ["Super Shift Arrows", "move the window"], ["Super D", "maximize on / off"], ["3-finger Up", "fullscreen, on a touchpad"]],
             event: "focus"
         },
         {
@@ -74,6 +74,7 @@ LazyLoader {
                 ["Super V", "clipboard history"],
                 ["Print", "screenshot"],
                 ["Super Z", "settings, colours"],
+                ["Super F", "fractal wallpaper"],
                 ["Super L", "lock"],
                 ["Super Alt C", "power off, log out"],
                 ["Ctrl Space", "keyboard US / Swiss"]

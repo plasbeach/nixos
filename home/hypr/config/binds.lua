@@ -27,6 +27,7 @@ bind(mod .. " + Z",           exec(sh.settings))
 bind(mod .. " + L",           exec(sh.lock))
 bind(mod .. " + ALT + C",     exec(sh.session))
 bind(mod .. " + SHIFT + W",   exec(sh.wallpaper))
+bind(mod .. " + F",           exec(sh.fractal))          -- its options
 bind("Print",                 exec(sh.screenshot))      -- annotate in satty
 bind(mod .. " + Print",       exec(sh.screenshot_full))
 bind(mod .. " + P",           exec(sh.color_pick))
@@ -34,7 +35,6 @@ bind(mod .. " + P",           exec(sh.color_pick))
 -- ── Windows ─────────────────────────────────────────────────────────────────
 bind(mod .. " + Q",           hl.dsp.window.close())
 bind(mod .. " + Escape",      hl.dsp.window.kill())
-bind(mod .. " + F",           hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 bind(mod .. " + D",           hl.dsp.window.fullscreen({ mode = "maximized" }))
 bind(mod .. " + ALT + Space", hl.dsp.window.float({ action = "toggle" }))
 bind(mod .. " + J",           hl.dsp.layout("togglesplit"))
