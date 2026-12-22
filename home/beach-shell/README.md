@@ -40,7 +40,7 @@ version; `rebuild` installs your changes (`git add` new files first).
 | change a shortcut | `home/hypr/config/binds.lua` (and `Tutorial.qml` if it is in there) |
 
 Bar widgets: launcher, wallpaper, clock, agenda (next event), todo
-(open to-dos), workspaces, window-title, media, cpu, cpu-temp, gpu-temp, ram, tray, notifications, network, bluetooth, volume,
+(open to-dos), workspaces, window-title, media (the music playing), cpu, cpu-temp, gpu-temp, ram, tray, notifications, network, bluetooth, volume,
 brightness, battery, keyboard, control-center, settings, session, spacer.
 Icon names: <https://fonts.google.com/icons> (Sharp style).
 

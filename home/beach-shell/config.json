@@ -18,7 +18,7 @@
     "radius": 0,
     "padding": 10,
     "spacing": 8,
-    "left": ["launcher", "wallpaper", "clock", ["cpu-temp", "gpu-temp", "ram"]],
+    "left": ["launcher", "wallpaper", "clock", ["cpu-temp", "gpu-temp", "ram"], "media"],
     "center": [["workspaces"]],
     "right": ["tray", "notifications", "network", "volume", "battery", "control-center", "session"]
   },
@@ -26,6 +26,7 @@
     "clock": { "format": "HH:mm dddd MM/dd/yy" },
     "workspaces": { "count": 3 },
     "window-title": { "maxWidth": 400 },
+    "media": { "maxWidth": 300, "artist": true },
     "control-center": { "image": "", "size": 28 },
     "cpu-temp": { "hot": 85 },
     "gpu-temp": { "hot": 85 }
