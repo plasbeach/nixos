@@ -30,6 +30,7 @@ version; `rebuild` installs your changes (`git add` new files first).
 | add a button to the bar | an entry under `custom` in config.json (icon, text or command, onClick), then `"custom:name"` in `bar.left`, `center` or `right` |
 | group widgets in a capsule | put them in a list inside the list: `["cpu-temp", "ram"]` |
 | put my own image on the bar | *Logo* in the settings, `beach logo picture.png`, or `widgets.control-center.image` in config.json (svg, png, jpg, webp...); `beach logo default` goes back. The plasbeach logo follows the colours, your image keeps its own |
+| add my calendar or to-do list | click the clock, then *Accounts*: a link or .ics file, or a CalDAV account (Nextcloud, iCloud, Infomaniak...) |
 | add a real widget | `Bar/MyThing.qml` starting from `BarItem { }`, then `"my-thing"` in the bar |
 | add a panel | `Panels/MyPanel.qml` starting from `Panel { }`, opened by `beach toggle my-panel` |
 | use my own colours | *Your own* in the settings, or `"profile": "custom"` and `"colors": { "primary", "secondary", "tertiary", "background", "text" }` in config.json; the rest is worked out from these 5 (`Services/Colours.qml`) |
@@ -38,10 +39,10 @@ version; `rebuild` installs your changes (`git add` new files first).
 | redraw the plasbeach cursors | `assets/cursors/plasbeach_cursors.py`: polygons, styles and the pixel pictures |
 | add a colour profile | a `.json` in `assets/palettes/` |
 | give another app the colours | a function in `scripts/theme.py` |
-| change a shortcut | `home/hypr/config/binds.lua` |
+| change a shortcut | `home/hypr/config/binds.lua` (and `Tutorial.qml` if it is in there) |
 
-Bar widgets: launcher, wallpaper, clock, workspaces, window-title, media, cpu,
-cpu-temp, gpu-temp, ram, tray, notifications, network, bluetooth, volume,
+Bar widgets: launcher, wallpaper, clock, agenda (next event), todo
+(open to-dos), workspaces, window-title, media, cpu, cpu-temp, gpu-temp, ram, tray, notifications, network, bluetooth, volume,
 brightness, battery, keyboard, control-center, settings, session, spacer.
 Icon names: <https://fonts.google.com/icons> (Sharp style).
 
@@ -51,11 +52,27 @@ Icon names: <https://fonts.google.com/icons> (Sharp style).
 shell.qml         what is on screen, and the functions `beach` can call
 lock.qml          the lock screen, a separate process (LockSurface.qml is its look)
 config.json       default settings
+Tutorial.qml      the keybind tutorial (Tutorial in the settings, or `beach tutorial`)
 Common/           Config (settings), Theme (colours), Ui (which panel is open)
 Services/         data: audio, network, stats, notifications, search...
 Widgets/          building blocks: Label, Icon, Btn, Slide, ListRow, Card...
 Bar/  Panels/     one file per bar widget / panel
-scripts/          app colours, mouse cursor, Firefox bookmarks reader
+scripts/          app colours, mouse cursor, Firefox bookmarks reader, calendars
+                  and to-dos
 ```
+
+## Calendars and to-dos
+
+Nothing about your accounts is in this repo: the list is in
+`~/.local/share/beach-shell/accounts.json`, passwords and calendar links are in
+the keyring.
+
+- **Link or file**: read-only. Google Calendar: *Settings > your calendar >
+  Secret address in iCal format*. Outlook: *Settings > Shared calendars >
+  Publish*. School timetables usually have such a link too.
+- **CalDAV**: also brings the account's task lists. Use an app password when the
+  account has two-factor login.
+- **Endotitre** (plasbeach setup only): the calendars and to-dos of plasbea.ch.
+- With no account that has to-dos, they are kept on this computer.
 
 `beach help` lists the commands, `beach log` shows what went wrong.

@@ -46,10 +46,27 @@ let
     '';
   };
 
+  # Python with what scripts/agenda.py needs (calendars and to-dos)
+  beach-agenda = pkgs.writeShellApplication {
+    name = "beach-agenda";
+    runtimeInputs = [
+      pkgs.libsecret # secret-tool: passwords in the keyring
+      (pkgs.python3.withPackages (p: [
+        p.caldav
+        p.icalendar
+        p.recurring-ical-events
+      ]))
+    ];
+    text = ''
+      exec python3 "$@"
+    '';
+  };
+
   beach = pkgs.writeShellApplication {
     name = "beach";
     runtimeInputs = with pkgs; [
       beach-cursor
+      beach-agenda
       beach-theme
       brightnessctl
       cliphist
@@ -71,9 +88,13 @@ let
       export BEACH_AVATAR="${
         lib.optionalString (profile == "plasbeach") "${plasbeach}/share/plasbeach/avatar.png"
       }"
+      # plasbeach's calendar + to-do app, offered in the calendar accounts
+      export BEACH_ENDOTITRE="${lib.optionalString (profile == "plasbeach") "https://www.plasbea.ch"}"
       export BEACH_WALLPAPER="${lib.optionalString osConfig.features.wallpaper "${wallpapers}/postiers.webp"}"
       export BEACH_PALETTES="${../assets/palettes}"
       export BEACH_EMOJI="${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
+      # Keybind tutorial on the first login, for people new to this setup
+      export BEACH_TUTORIAL="${lib.optionalString (profile == "generic") "1"}"
       # The shell draws everything itself: no KDE platform theme needed
       export QT_QPA_PLATFORMTHEME="" QT_STYLE_OVERRIDE=""
       export QS_ICON_THEME=breeze-dark
@@ -98,6 +119,7 @@ let
       beach cursor [theme] [size]   mouse cursor, no theme: list them
       beach dnd | awake             toggle do not disturb / keep awake
       beach screen <on|off>
+      beach tutorial                learn the keybinds (first login of generic)
       beach restart | log
       beach dev [folder]            run from ~/nixos and reload on every save
       EOF
@@ -153,7 +175,7 @@ let
             *) call cursor "" "$2" ;; # only a size
           esac
           ;;
-        close | mute | mic | dnd | awake) call "$1" ;;
+        close | mute | mic | dnd | awake | tutorial) call "$1" ;;
         restart) exec systemctl --user restart beach-shell.service ;;
         log) exec journalctl --user -u beach-shell.service -e "''${@:2}" ;;
         dev)

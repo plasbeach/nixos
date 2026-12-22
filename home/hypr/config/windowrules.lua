@@ -31,6 +31,12 @@ hl.window_rule({
     match = { title = "^(Open File|Open Folder|Save As|Save File|File Upload|Choose Files|Select a File|Confirm.*|Authentication Required)(.*)$" },
     float = true,
 })
+-- Mandelbulb3D: one program made of many small tool windows
+hl.window_rule({
+    name  = "float-mandelbulb3d",
+    match = { class = "^(mandelbulb3d.exe)$" },
+    float = true,
+})
 hl.window_rule({
     name  = "float-modal",
     match = { modal = true },

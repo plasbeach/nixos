@@ -17,6 +17,7 @@ Singleton {
     property bool awake: false
 
     signal again // the open panel's shortcut was pressed again
+    signal tutorial // start Tutorial.qml
     signal osd(string icon, real value, string label)
 
     function focusedScreen() {
