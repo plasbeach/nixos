@@ -193,6 +193,8 @@ bump the two `26.11` in `flake.nix`.
   with `Hyprland --verify-config -c ~/.config/hypr/hyprland.lua`.
 - **Desktop shell:** `Super+Z` for the settings, `beach dev` to edit its files with live
   reload. Everything is explained in [home/beach-shell/README.md](home/beach-shell/README.md).
+- **Touchpad, 3 fingers:** left / right changes desktop, up is fullscreen on / off, down opens a menu
+  to pick a desktop (`home/hypr/config/inputs.lua`).
 - **Keybind tutorial:** opens on the first login of the generic setup, and any time from
   *Tutorial* in the settings (`Super+Z`) or with `beach tutorial`. Its steps are in `home/beach-shell/Tutorial.qml`.
 - **Back to Noctalia:** set `desktop.shell = "noctalia";` in `hosts/beach/default.nix`

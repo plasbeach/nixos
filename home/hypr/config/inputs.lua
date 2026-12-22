@@ -17,11 +17,12 @@ hl.config({
     },
 })
 
--- 3 fingers: left/right = workspace, up = fullscreen on, down = fullscreen off
+-- 3 fingers: left/right = workspace, up = fullscreen on/off, down = desktop menu
+local sh = require("config.variables").shell
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.gesture({ fingers = 3, direction = "up", action = function()
-    hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "set" }))
+    hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 end })
 hl.gesture({ fingers = 3, direction = "down", action = function()
-    hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "unset" }))
+    hl.dispatch(hl.dsp.exec_cmd(sh.desktops))
 end })

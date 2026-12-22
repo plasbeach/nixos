@@ -113,7 +113,8 @@ let
       usage() {
         cat <<'EOF'
       beach toggle <panel> [page]   launcher, control-center, windows, clipboard,
-                                    wallpaper, settings, session, calendar
+                                    wallpaper, settings, session, calendar,
+                                    desktops
       beach lock                    lock the screen
       beach volume <+0.05|-0.05>    also: mute, mic, brightness <+0.05|-0.05>
       beach screenshot [region|full]

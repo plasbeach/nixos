@@ -44,7 +44,7 @@ LazyLoader {
         {
             title: "Move between windows",
             text: "Windows share the screen by themselves. Open a second one, then go from one to the other:",
-            keys: [["Super Arrows", "go to a window"], ["Super Shift Arrows", "move the window"], ["Super F", "fullscreen on / off"]],
+            keys: [["Super Arrows", "go to a window"], ["Super Shift Arrows", "move the window"], ["Super F", "fullscreen on / off"], ["3-finger Up", "fullscreen, on a touchpad"]],
             event: "focus"
         },
         {
@@ -56,7 +56,7 @@ LazyLoader {
         {
             title: "Use workspaces",
             text: "They are like extra screens, shown in the middle of the bar. Go to another one:",
-            keys: [["Super Alt 1-3", "go to workspace 1-3"], ["Super Shift 1-3", "send the window there"]],
+            keys: [["Super Alt 1-3", "go to workspace 1-3"], ["Super Shift 1-3", "send the window there"], ["3-finger Left/Right", "previous / next one"], ["3-finger Down", "see them all"]],
             event: "workspacev2"
         },
         {

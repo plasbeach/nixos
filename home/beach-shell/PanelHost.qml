@@ -1,6 +1,7 @@
 // Window that shows the open panel (Ui.panel): click outside or Escape closes.
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Common
 import qs.Panels // makes the files in Panels/ loadable
@@ -13,7 +14,8 @@ LazyLoader {
         id: win
         screen: Ui.screen
         WlrLayershell.namespace: "beach-panel"
-        WlrLayershell.layer: WlrLayer.Top
+        // a fullscreen window covers the Top layer
+        WlrLayershell.layer: Hyprland.monitorFor(Ui.screen)?.activeWorkspace?.hasFullscreen ? WlrLayer.Overlay : WlrLayer.Top
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
         exclusiveZone: 0
         anchors { top: true; bottom: true; left: true; right: true }
