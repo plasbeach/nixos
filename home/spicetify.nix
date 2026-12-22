@@ -1,7 +1,13 @@
 # Spotify + spicetify with the plasbeach theme (assets/spicetify/plasbeach, same as
 # themes/spicetify in the plasbeach repo): Gothic Terminal on headings and the
 # now-playing title (embedded in user.css), glow, CRT scanlines.
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  osConfig,
+  ...
+}:
 
 let
   spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
@@ -9,7 +15,7 @@ in
 {
   imports = [ inputs.spicetify-nix.homeManagerModules.default ];
 
-  programs.spicetify = {
+  programs.spicetify = lib.mkIf osConfig.features.spotify {
     enable = true;
     theme = {
       name = "plasbeach";
@@ -49,5 +55,5 @@ in
     ];
   };
 
-  home.packages = [ pkgs.spotify-player ];
+  home.packages = lib.optional osConfig.features.spotify pkgs.spotify-player;
 }

@@ -1,5 +1,5 @@
 # home-manager entry point for the user
-{ user, ... }:
+{ lib, user, profile, ... }:
 
 {
   imports = [
@@ -11,7 +11,8 @@
     ./apps.nix
     ./spicetify.nix
     ./git.nix
-  ];
+  ]
+  ++ lib.optional (profile == "plasbeach") ./plasbeach.nix;
 
   home.username = user;
   home.homeDirectory = "/home/${user}";

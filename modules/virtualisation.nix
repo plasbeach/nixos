@@ -1,7 +1,19 @@
 # Docker, libvirt/QEMU (virt-manager), quickemu, wine.
-{ pkgs, ... }:
-
 {
+  config,
+  lib,
+  pkgs,
+  user,
+  ...
+}:
+
+lib.mkIf config.features.virtualisation {
+  users.users.${user}.extraGroups = [
+    "docker"
+    "libvirtd"
+    "kvm"
+  ];
+
   virtualisation.docker = {
     enable = true;
     autoPrune.enable = true;

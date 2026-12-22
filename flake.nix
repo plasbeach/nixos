@@ -31,8 +31,6 @@
       ...
     }@inputs:
     let
-      user = "plastic";
-
       # Packages taken from nixos-unstable on top of the stable base: Noctalia
       # and noctalia-greeter (the config uses features newer than the
       # versions in 26.11). Hyprland is the same 0.57 on both.
@@ -46,24 +44,48 @@
           noctalia-greeter
           ;
       };
+      # host: folder in hosts/ and nixosConfigurations name
+      # profile: "plasbeach" (personal apps and accounts) or "generic"
+      mkSystem =
+        {
+          host,
+          user,
+          profile,
+        }:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs user profile host; };
+          modules = [
+            { nixpkgs.overlays = [ unstableOverlay ]; }
+            ./hosts/${host}
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                backupFileExtension = "hm-backup";
+                extraSpecialArgs = { inherit inputs user profile host; };
+                users.${user} = import ./home;
+              };
+            }
+          ];
+        };
+
+      # user name, host name, time zone of the generic host (from the installer)
+      genericSettings = import ./hosts/generic/settings.nix;
     in
     {
-      nixosConfigurations.beach = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs user; };
-        modules = [
-          { nixpkgs.overlays = [ unstableOverlay ]; }
-          ./hosts/beach
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "hm-backup";
-              extraSpecialArgs = { inherit inputs user; };
-              users.${user} = import ./home;
-            };
-          }
-        ];
+      # plasbeach's laptop: user plastic, personal apps, Nextcloud, school stuff
+      nixosConfigurations.beach = mkSystem {
+        host = "beach";
+        user = "plastic";
+        profile = "plasbeach";
+      };
+
+      # Same desktop for anyone else: your own user name, everyday apps only
+      nixosConfigurations.generic = mkSystem {
+        host = "generic";
+        inherit (genericSettings) user;
+        profile = "generic";
       };
 
       # Bootable USB installer: `nix build .#iso`, then flash result/iso/*.iso
@@ -73,6 +95,11 @@
         modules = [ ./installer/iso.nix ];
       };
       packages.x86_64-linux.iso = self.nixosConfigurations.installer.config.system.build.isoImage;
+      # from any NixOS live USB: sudo nix run github:plasbeach/nixos#install-beach
+      packages.x86_64-linux.install-beach = import ./installer/package.nix {
+        inherit self inputs;
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      };
 
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-rfc-style;
     };

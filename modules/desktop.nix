@@ -1,5 +1,11 @@
 # Hyprland (via UWSM) + noctalia-greeter on greetd, portals, keyring, fonts.
-{ pkgs, user, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  user,
+  ...
+}:
 
 let
   plasbeach = pkgs.callPackage ../assets { };
@@ -55,14 +61,6 @@ in
         size = 24;
       };
       keyboard.layout = "us";
-      # Same mode and scale as Hyprland (home/hypr/config/monitors.lua): no
-      # resolution switch at login, and no auto-scaling that made it huge.
-      output = {
-        width = 1920;
-        height = 1200;
-        scale = 1.0;
-        use_synced_settings = false;
-      };
       appearance = {
         font_family = "Gothic Terminal";
         theme_mode = "dark";
@@ -82,7 +80,7 @@ in
             outline = p.outline_variant;
             shadow = "#000000";
           };
-        wallpaper = {
+        wallpaper = lib.mkIf config.features.wallpaper {
           path = wallpaper;
           fill_mode = "crop";
         };

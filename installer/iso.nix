@@ -11,19 +11,7 @@
 }:
 
 let
-  install-beach = pkgs.writeShellApplication {
-    name = "install-beach";
-    runtimeInputs = with pkgs; [
-      inputs.disko.packages.${pkgs.stdenv.hostPlatform.system}.disko
-      git
-      curl
-      util-linux
-      coreutils
-      gnugrep
-      nixos-install-tools
-    ];
-    text = builtins.replaceStrings [ "@bundled@" ] [ "${self}" ] (builtins.readFile ./install-beach.sh);
-  };
+  install-beach = import ./package.nix { inherit self pkgs inputs; };
 in
 {
   imports = [ (modulesPath + "/installer/cd-dvd/installation-cd-minimal.nix") ];

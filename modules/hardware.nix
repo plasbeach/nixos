@@ -1,20 +1,14 @@
-# Laptop hardware: Intel graphics, power, audio, bluetooth.
+# Hardware: graphics, power, audio, bluetooth. Intel-only bits are in hosts/beach.
 { pkgs, ... }:
 
 {
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
 
-  # Intel UHD (Raptor Lake-P): VA-API + Vulkan
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
-    extraPackages = with pkgs; [
-      intel-media-driver # iHD VA-API
-      vpl-gpu-rt # QSV
-    ];
   };
-  environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
 
   # Bluetooth
   hardware.bluetooth = {
@@ -22,9 +16,8 @@
     powerOnBoot = true;
   };
 
-  # Power (power-profiles-daemon + Intel low power mode daemon), battery info
+  # Power profiles, battery info
   services.power-profiles-daemon.enable = true;
-  services.intel-lpmd.enable = true;
   services.upower.enable = true;
   services.thermald.enable = true;
   services.fwupd.enable = true;

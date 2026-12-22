@@ -1,58 +1,64 @@
-# GUI apps and dev tools
-{ lib, pkgs, ... }:
-
+# GUI apps and dev tools. Groups other than the base one follow the switches
+# in features.nix.
 {
-  home.packages = with pkgs; [
-    # files / utils
-    kdePackages.dolphin
-    kdePackages.ark
-    kdePackages.kio-extras
-    kdePackages.ffmpegthumbs
-    meld
-    gnome-text-editor
-    gnome-calculator
-    pavucontrol
-    qview
+  lib,
+  pkgs,
+  osConfig,
+  ...
+}:
 
-    # internet / chat
-    thunderbird
-    discord
-    whatsapp-electron
-    qbittorrent
-    bitwarden-desktop
+let
+  on = osConfig.features;
+in
+{
+  home.packages =
+    with pkgs;
+    [
+      # files / utils
+      kdePackages.dolphin
+      kdePackages.ark
+      kdePackages.kio-extras
+      kdePackages.ffmpegthumbs
+      gnome-text-editor
+      gnome-calculator
+      pavucontrol
+      qview
+      simple-scan
 
-    # office / school
-    onlyoffice-desktopeditors
-    xournalpp
-    geogebra6
-    typst
-    simple-scan
+      # media
+      vlc
+    ]
+    ++ lib.optionals on.office [
+      onlyoffice-desktopeditors
+      xournalpp
+      thunderbird
+    ]
+    ++ lib.optionals on.chat [
+      discord
+      whatsapp-electron
+    ]
+    ++ lib.optionals on.extras [
+      bitwarden-desktop
+      qbittorrent
+      meld
+    ]
+    ++ lib.optionals on.dev [
+      intellij-idea # unified IntelliJ, free tier = old Community (idea-oss is marked insecure)
+      python3
+      gcc
+      gnumake
+      (lib.hiPrio kubectl) # minikube also ships a bin/kubectl
+      minikube
+      terraform
+      azure-cli
+      claude-code
+    ]
+    ++ lib.optionals on.gaming [
+      prismlauncher
+    ];
 
-    # media
-    vlc
-
-    # dev
-    intellij-idea # unified IntelliJ, free tier = old Community (idea-oss is marked insecure)
-    python3
-    gcc
-    gnumake
-    (lib.hiPrio kubectl) # minikube also ships a bin/kubectl
-    minikube
-    terraform
-    azure-cli
-    claude-code
-
-    # gaming
-    prismlauncher
-  ];
-
-  services.nextcloud-client = {
+  services.nextcloud-client = lib.mkIf on.nextcloud {
     enable = true;
     startInBackground = true;
   };
-
-  # Typst lecture-notes template (HEIA-FR / HES-SO), usable from any document:
-  #   #import "@local/lesson-template:0.1.0": *
-  xdg.dataFile."typst/packages/local/lesson-template/0.1.0".source =
-    ../assets/typst/lesson-template;
 }

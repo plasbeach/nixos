@@ -1,11 +1,11 @@
-# Disk layout for beach, used by disko both to partition the disk at
+# Disk layout for every host, used by disko both to partition the disk at
 # install time and to generate fileSystems for the running system.
 #
 # GPT: 1 GiB EFI partition + one Btrfs partition with the usual
 # subvolumes (@, @home, @nix, @log, @cache, @snapshots).
 #
 # Called as a function so the installer can pass another disk:
-#   disko --mode destroy,format,mount hosts/beach/disk.nix --argstr device /dev/sda
+#   disko --mode destroy,format,mount modules/disk.nix --argstr device /dev/sda
 {
   device ? "/dev/nvme0n1",
   ...
