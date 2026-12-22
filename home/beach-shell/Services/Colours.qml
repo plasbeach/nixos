@@ -101,9 +101,9 @@ Singleton {
             red: dark ? "#ff2e7e" : "#c2185b",
             green: readable(b.primary, b, 4.5),
             yellow: readable(mix(b.tertiary, b.text, 0.25), b, 4.5),
-            blue: readable(b.secondary, b, 4.5),
+            blue: readable(mix(b.tertiary, b.text, 0.35), b, 6),
             magenta: readable(b.tertiary, b, 4.5),
-            cyan: readable(mix(b.secondary, b.primary, 0.5), b, 6),
+            cyan: readable(mix(b.primary, b.text, 0.35), b, 6),
             white: mix(b.text, b.background, 0.15)
         };
         const bright = {};

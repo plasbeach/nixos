@@ -121,7 +121,8 @@ Colour profiles live in `assets/palettes/`. Pick one in the settings (`Super+Z`)
 | `custom` | your own: 5 colours picked in the settings, the rest is worked out from them |
 | `wallpaper` | taken from the wallpaper, and again each time it changes |
 
-Terminal colours stay in blues, purples, mauve and pink in the first four.
+Terminal colours stay in purples, mauve and pink in the first four: "blue" is a purplish pink
+and "cyan" a light mauve.
 The shell pushes the profile to GTK 3/4, Qt/KDE (Dolphin & co., through kdeglobals),
 kitty, alacritty, btop and Hyprland's borders (`~/.config/hypr/beach.lua`, read by
 `home/hypr/config/colors.lua`). Spotify and the login screen keep the default profile's
