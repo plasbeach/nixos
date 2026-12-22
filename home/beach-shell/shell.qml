@@ -35,6 +35,7 @@ ShellRoot {
         Recent.order;
         Bookmarks.refresh();
         Colours.active;
+        Agenda.cached();
     }
 
     // Colours of GTK, Qt, kitty, btop and Hyprland follow the profile
