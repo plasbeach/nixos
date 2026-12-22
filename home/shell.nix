@@ -51,6 +51,9 @@
 
   programs.eza.enable = true;
   programs.bat.enable = true;
-  programs.fzf.enable = true;
+  programs.fzf = {
+    enable = true;
+    defaultOptions = [ "--color=16" ]; # the terminal's own colours
+  };
   programs.zoxide.enable = true;
 }

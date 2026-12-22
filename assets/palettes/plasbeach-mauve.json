@@ -29,9 +29,9 @@
         "red": "#ff2e7e",
         "green": "#a259ff",
         "yellow": "#ff4fd8",
-        "blue": "#4d6bff",
+        "blue": "#f06eff",
         "magenta": "#c936ff",
-        "cyan": "#2b9bff",
+        "cyan": "#d27dff",
         "white": "#d6c6dc"
       },
       "bright": {
@@ -39,9 +39,9 @@
         "red": "#ff5c9d",
         "green": "#b77dff",
         "yellow": "#ff7ae3",
-        "blue": "#7088ff",
+        "blue": "#f79aff",
         "magenta": "#d76bff",
-        "cyan": "#5cb3ff",
+        "cyan": "#e2a6ff",
         "white": "#f3e8f7"
       }
     }

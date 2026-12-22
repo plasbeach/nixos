@@ -51,13 +51,5 @@ PanelWindow {
             anchors.rightMargin: root.conf.padding
             height: parent.height
         }
-        // thin accent line on the edge that touches the windows
-        Rectangle {
-            visible: !root.conf.floating
-            width: parent.width
-            height: 1
-            y: root.bottom ? 0 : parent.height - 1
-            color: Theme.outline
-        }
     }
 }
