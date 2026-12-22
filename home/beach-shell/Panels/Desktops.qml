@@ -1,5 +1,6 @@
 // Desktop menu (3-finger swipe down): the workspaces as small screens with their
-// windows where they really are. Click, arrows + Enter or a number goes there.
+// windows where they really are. The empty ones are left out. Click, arrows +
+// Enter goes there, and a number goes to that workspace even if it is empty.
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
@@ -11,35 +12,17 @@ Panel {
     id: root
     readonly property var monitor: Hyprland.monitorFor(Ui.screen)
     readonly property int current: monitor?.activeWorkspace?.id ?? 1
-    readonly property var used: Hyprland.workspaces.values.filter(w => !w.name.startsWith("special") && (!w.monitor || w.monitor === monitor))
-    // [{ id, name, workspace }]: the ones always on the bar, the others in use,
-    // then a new one when none is empty
-    readonly property var desktops: {
-        const list = Array.from({ length: Config.data.widgets.workspaces?.count ?? 3 }, (_, i) => ({ id: i + 1, name: `${i + 1}`, workspace: null }));
-        for (const w of used) {
-            const known = list.find(d => d.id === w.id);
-            if (known)
-                known.workspace = w;
-            else
-                list.push({ id: w.id, name: w.name, workspace: w });
-        }
-        // named ones (gaming) have negative ids: at the end
-        list.sort((a, b) => (a.id < 0) - (b.id < 0) || a.id - b.id);
-        if (list.every(d => d.workspace?.toplevels.values.length)) {
-            let id = 1;
-            while (list.some(d => d.id === id))
-                id++;
-            list.push({ id: id, name: "New", workspace: null });
-        }
-        return list;
-    }
+    // The workspaces with windows; named ones (gaming) have negative ids: at the end
+    readonly property var desktops: Hyprland.workspaces.values
+        .filter(w => !w.name.startsWith("special") && (!w.monitor || w.monitor === monitor) && w.toplevels.values.length)
+        .sort((a, b) => (a.id < 0) - (b.id < 0) || a.id - b.id)
     property int index: 0
-    readonly property int columns: Math.min(4, desktops.length)
+    readonly property int columns: Math.min(4, Math.max(1, desktops.length))
     readonly property real cellWidth: Math.min(300, ((Ui.screen?.width ?? 1920) - 80) / columns - 10)
     readonly property real ratio: (Ui.screen?.height ?? 1200) / (Ui.screen?.width ?? 1920)
 
     implicitWidth: columns * (cellWidth + 10) - 10
-    implicitHeight: grid.implicitHeight
+    implicitHeight: desktops.length ? grid.implicitHeight : 40
 
     function select() {
         index = Math.max(0, desktops.findIndex(d => d.id === current));
@@ -59,15 +42,13 @@ Panel {
     Keys.onPressed: e => {
         const n = desktops.length;
         if (e.key >= Qt.Key_1 && e.key <= Qt.Key_9) {
-            const hit = desktops.find(d => d.id === e.key - Qt.Key_0);
-            if (hit)
-                go(hit);
+            go({ id: e.key - Qt.Key_0 });
         } else if (e.key === Qt.Key_Right || e.key === Qt.Key_Tab)
-            index = (index + 1) % n;
+            index = (index + 1) % Math.max(1, n);
         else if (e.key === Qt.Key_Left || e.key === Qt.Key_Backtab)
-            index = (index + n - 1) % n;
+            index = Math.max(0, index + n - 1) % Math.max(1, n);
         else if (e.key === Qt.Key_Down)
-            index = Math.min(n - 1, index + columns);
+            index = Math.max(0, Math.min(n - 1, index + columns));
         else if (e.key === Qt.Key_Up)
             index = Math.max(0, index - columns);
         else if (e.key === Qt.Key_Return || e.key === Qt.Key_Enter)
@@ -77,6 +58,12 @@ Panel {
         e.accepted = true;
     }
 
+    Label {
+        visible: !root.desktops.length
+        anchors.centerIn: parent
+        text: "No windows open"
+        color: Theme.dim
+    }
     Grid {
         id: grid
         columns: root.columns
@@ -89,7 +76,7 @@ Panel {
                 required property int index
                 readonly property bool selected: index === root.index
                 readonly property bool here: modelData.id === root.current
-                readonly property var windows: modelData.workspace?.toplevels.values ?? []
+                readonly property var windows: modelData.toplevels.values
                 width: root.cellWidth
                 height: mini.height + 46
                 radius: Theme.radius * 0.6
@@ -106,20 +93,6 @@ Panel {
                     height: Math.round(width * root.ratio)
                     color: Theme.surface
                     clip: true
-                    Image {
-                        anchors.fill: parent
-                        source: Config.wallpaper ? "file://" + Config.wallpaper : ""
-                        sourceSize.width: 320
-                        fillMode: Image.PreserveAspectCrop
-                        asynchronous: true
-                        opacity: 0.5
-                    }
-                    Icon {
-                        visible: cell.modelData.name === "New"
-                        anchors.centerIn: parent
-                        name: "add"
-                        size: 48
-                    }
                     Repeater {
                         model: cell.windows
                         Rectangle {
