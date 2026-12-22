@@ -11,7 +11,7 @@
 
 runCommandLocal "plasbeach-editor-themes"
   {
-    version = "1.0.0"; # same as VERSION in build.py
+    version = "1.1.0"; # same as VERSION in build.py
     nativeBuildInputs = [
       python3
       zip

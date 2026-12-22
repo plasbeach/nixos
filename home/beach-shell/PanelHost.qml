@@ -31,7 +31,12 @@ LazyLoader {
             readonly property bool atBottom: Config.data.bar.position === "bottom"
             width: (loader.item?.implicitWidth ?? 0) + pad * 2
             height: Math.min((loader.item?.implicitHeight ?? 0) + pad * 2, win.height - 16)
-            x: place === "left" ? 8 : place === "right" ? win.width - width - 8 : place === "point" ? Math.max(8, Math.min(win.width - width - 8, Math.round(Ui.pointX - width / 2))) : Math.round((win.width - width) / 2)
+            x: {
+                const end = win.width - width - 8;
+                if (place !== "middle" && Ui.pointX >= 0)
+                    return Math.max(8, Math.min(end, Math.round(Ui.pointX - width / 2)));
+                return place === "left" ? 8 : place === "right" ? end : Math.round((win.width - width) / 2);
+            }
             y: place === "middle" ? Math.round((win.height - height) / 2) : atBottom ? win.height - height - 8 : 8
             visible: loader.item !== null
 
