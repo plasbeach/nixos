@@ -27,7 +27,7 @@ where it is set up.
 ```
 flake.nix                 inputs: nixpkgs 26.11 (stable), nixpkgs-unstable (Noctalia +
                           greeter only), home-manager 26.11, disko, spicetify-nix
-assets/                   wallpaper, Gothic Terminal font, palettes/ (colour profiles)
+assets/                   wallpaper, Gothic Terminal font, palettes/ (colour profiles), cursors/
 features.nix              optional parts, one switch each (config.features.<name>)
 hosts/beach/              plasbeach's laptop: host entry, Intel bits, hardware-configuration.nix
 hosts/generic/            any PC: settings.nix + local.nix (written by the installer)
@@ -52,7 +52,7 @@ home/
   beach-shell/            its QML files and settings, see beach-shell/README.md
   noctalia.nix            the other desktop shell, used when desktop.shell = "noctalia"
   noctalia/               drop config.toml and palettes/*.json here to make them declarative
-  theming.nix             Bibata cursor, adw-gtk3, breeze icons, KDE theme for Qt apps
+  theming.nix             mouse cursor, adw-gtk3, breeze icons, KDE theme for Qt apps
   shell.nix terminal.nix apps.nix spicetify.nix git.nix
   plasbeach.nix           beach only: git identity, Typst template, GeoGebra
 ```
