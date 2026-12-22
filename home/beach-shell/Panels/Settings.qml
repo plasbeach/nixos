@@ -281,9 +281,21 @@ Panel {
             BarEditor { name: "Center"; key: "center"; all: root.allWidgets; width: parent.width }
             BarEditor { name: "Right"; key: "right"; all: root.allWidgets; width: parent.width }
 
+            Heading { text: "Night light" }
+            Choice { name: "Every evening"; key: "nightLight.auto"; options: [["On", true], ["Off", false]] }
+            Number { name: "From"; key: "nightLight.from"; from: 0; to: 23; unit: ":00" }
+            Number { name: "To"; key: "nightLight.to"; from: 0; to: 23; unit: ":00" }
+            Number { name: "Warmth"; key: "nightLight.temperature"; from: 2500; to: 6000; step: 100; unit: " K" }
+
+            Heading { text: "Music visualizer" }
+            Choice { name: "On the bar"; key: "visualizer.bar"; options: [["On", true], ["Off", false]] }
+            Choice { name: "On the wallpaper"; key: "visualizer.desktop"; options: [["On", true], ["Off", false]] }
+
             Heading { text: "Behaviour" }
             Number { name: "Lock after"; key: "idle.lock"; from: 0; to: 1800; step: 60; unit: " s" }
             Number { name: "Screen off after"; key: "idle.screenOff"; from: 0; to: 3600; step: 60; unit: " s" }
+            Number { name: "Sleep on battery"; key: "idle.sleep"; from: 0; to: 3600; step: 60; unit: " s" }
+            Number { name: "Battery low at"; key: "battery.low"; from: 5; to: 50; unit: "%" }
             Number { name: "Notifications stay"; key: "notifications.timeout"; from: 1000; to: 20000; step: 500; unit: " ms" }
             Choice { name: "Notifications side"; key: "notifications.position"; options: [["Left", "left"], ["Right", "right"]] }
         }

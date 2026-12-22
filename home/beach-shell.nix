@@ -71,17 +71,28 @@ let
       beach-agenda
       beach-theme
       brightnessctl
+      cava
       cliphist
       coreutils
       grim
       hyprpicker
+      hyprsunset
       imagemagick
       jq
+      libnotify
       quickshell
       satty
       slurp
       sqlite
       systemd
+      (tesseract.override {
+        enableLanguages = [
+          "eng"
+          "fra"
+          "deu"
+        ];
+      })
+      wf-recorder
       wl-clipboard
       zenity
     ];
@@ -104,6 +115,7 @@ let
       export BEACH_EMOJI="${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
       # Keybind tutorial on the first login, for people new to this setup
       export BEACH_TUTORIAL="${lib.optionalString (profile == "generic") "1"}"
+      export BEACH_PHONE="${lib.optionalString osConfig.features.phone "1"}"
       # The shell draws everything itself: no KDE platform theme needed
       export QT_QPA_PLATFORMTHEME="" QT_STYLE_OVERRIDE=""
       export QS_ICON_THEME=breeze-dark
@@ -122,6 +134,9 @@ let
       beach lock                    lock the screen
       beach volume <+0.05|-0.05>    also: mute, mic, brightness <+0.05|-0.05>
       beach screenshot [region|full]
+      beach record [region|full]    record the screen with its sound, again to stop
+      beach ocr                     copy the text in an area of the screen
+      beach nightlight              warmer screen on/off
       beach color                   pick a colour, copied as #rrggbb
       beach profile <name>          colour profile (assets/palettes, custom, wallpaper)
       beach wallpaper <file|fractal>
@@ -167,6 +182,85 @@ let
           fi
           ;;
         color) exec hyprpicker -a ;;
+        record) call record "''${2:-region}" ;;
+        record-run) # run by the shell (Services/Recorder.qml), which stops it with SIGINT
+          if [ "''${2:-region}" = full ]; then
+            where=(-o "''${3:?screen name}")
+          else
+            area=$(slurp) || exit 0
+            where=(-g "$area")
+          fi
+          folder="''${XDG_VIDEOS_DIR:-$HOME/Videos}/Recordings"
+          mkdir -p "$folder"
+          file="$folder/$(date +%Y-%m-%d_%H-%M-%S).mp4"
+          echo "beach-recording:$file"
+          # H.264 in yuv420p with even sizes plays everywhere, phones included
+          exec wf-recorder "''${where[@]}" -f "$file" -r 30 --audio=@DEFAULT_MONITOR@ \
+            -c libx264 -p preset=veryfast -p crf=22 -p color_range=tv -x yuv420p \
+            -F "crop=trunc(iw/2)*2:trunc(ih/2)*2,scale=out_range=limited"
+          ;;
+        record-done) # run by the shell: the file, and how wf-recorder ended
+          if [ "''${3:-0}" != 0 ] || [ ! -s "$2" ]; then
+            exec notify-send -a "Screen recorder" -i dialog-error "The recording failed" "beach log shows why"
+          fi
+          case "$(notify-send -a "Screen recorder" -i video-x-generic -A open=Watch -A folder="Open folder" \
+            "Recording saved" "$(basename "$2")")" in
+            open) hypr-launch xdg-open "$2" ;;
+            folder) hypr-launch xdg-open "$(dirname "$2")" ;;
+          esac
+          ;;
+        ocr)
+          area=$(slurp) || exit 0
+          # bigger and grey reads better
+          text=$(grim -g "$area" - | magick - -colorspace Gray -resize 300% png:- \
+            | tesseract - - -l eng+fra+deu --psm 6 2>/dev/null | sed '/^[[:space:]]*$/d')
+          if [ -n "$text" ]; then
+            printf %s "$text" | wl-copy
+            notify-send -a "Copy text" -i edit-copy "Text copied" "$(printf %s "''${text:0:200}" | sed 's/&/\&amp;/g; s/</\&lt;/g')"
+          else
+            notify-send -a "Copy text" -i dialog-error "No text found there"
+          fi
+          ;;
+        phone-status) # run by the shell: "name<TAB>battery" of the phones in reach
+          kdeconnect-cli --list-available --id-name-only 2>/dev/null | while read -r id name; do
+            charge=$(busctl --user get-property org.kde.kdeconnect "/modules/kdeconnect/devices/$id/battery" \
+              org.kde.kdeconnect.device.battery charge 2>/dev/null | cut -d' ' -f2) || charge=""
+            printf '%s\t%s\n' "$name" "''${charge#-1}"
+          done
+          ;;
+        update-check) # run by the shell: says once when an update is ready, or failed
+          seen="''${XDG_STATE_HOME:-$HOME/.local/state}/beach-shell/updates-seen"
+          mkdir -p "$(dirname "$seen")"
+          touch "$seen"
+          first_time() {
+            grep -qxF "$1" "$seen" && return 1
+            printf '%s\n' "$(tail -n 20 "$seen")" "$1" > "$seen.new"
+            mv "$seen.new" "$seen"
+          }
+          upgrade() { systemctl show nixos-upgrade.service --value -p "$1"; }
+          state=$(upgrade ActiveState)
+          if [ "$state" = activating ]; then exit 0; fi # still at it
+
+          if [ "$state" = failed ] && first_time "failed $(upgrade InvocationID)"; then
+            answer=$(notify-send -a "System update" -i dialog-error -A log="What happened" \
+              "The update failed" "Nothing changed on your system. It tries again tomorrow.")
+            if [ "$answer" = log ]; then hypr-launch kitty journalctl -u nixos-upgrade.service -e; fi
+          fi
+
+          new=$(readlink -f /nix/var/nix/profiles/system)
+          now=$(readlink -f /run/current-system)
+          if [ "$new" != "$now" ] && first_time "ready $new"; then
+            changes=$(nix store diff-closures "$now" "$new" | wc -l) || changes=0
+            [ "$changes" -gt 0 ] && what="$changes packages changed. " || what=""
+            answer=$(notify-send -a "System update" -i system-reboot \
+              -A reboot="Reboot now" -A news="What changed" \
+              "Update ready" "''${what}Reboot when you like to use it.")
+            case "$answer" in
+              reboot) systemctl reboot ;;
+              news) hypr-launch kitty sh -c "nix store diff-closures $now $new | less -R" ;;
+            esac
+          fi
+          ;;
         toggle) call toggle "''${2:?panel name}" "''${3:-}" ;;
         volume | brightness | profile | fractal) call "$1" "''${2:?value}" ;;
         wallpaper)
@@ -207,7 +301,7 @@ let
             *) call cursor "" "$2" ;; # only a size
           esac
           ;;
-        close | mute | mic | dnd | awake | tutorial) call "$1" ;;
+        close | mute | mic | dnd | awake | nightlight | tutorial) call "$1" ;;
         restart) exec systemctl --user restart beach-shell.service ;;
         log) exec journalctl --user -u beach-shell.service -e "''${@:2}" ;;
         dev)

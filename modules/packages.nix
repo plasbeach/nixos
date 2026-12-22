@@ -41,6 +41,12 @@ in
     };
   };
   programs.git.enable = true;
+  programs.steam.enable = config.features.steam;
+
+  # Phone link. This opens its ports (1714-1764), the daemon is in home/apps.nix.
+  programs.kdeconnect.enable = config.features.phone;
+  # iPhone over the cable: its photos in Dolphin
+  services.usbmuxd.enable = config.features.phone;
 
   services.locate = {
     enable = true; # plocate

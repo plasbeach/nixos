@@ -20,6 +20,12 @@
 
   networking.hostName = "beach";
 
+  # Everything in features.nix but these
+  features = {
+    obs = false;
+    blender = false;
+  };
+
   # Desktop shell: "beach" (home/beach-shell) or "noctalia"
   desktop.shell = "beach";
 

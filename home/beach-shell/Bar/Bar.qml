@@ -46,7 +46,8 @@ PanelWindow {
         }
         Section {
             bar: root
-            items: root.conf.right
+            // "recording" takes no room until you record
+            items: ["recording"].concat(root.conf.right)
             anchors.right: parent.right
             anchors.rightMargin: root.conf.padding
             height: parent.height

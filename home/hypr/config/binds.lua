@@ -31,6 +31,9 @@ bind(mod .. " + F",           exec(sh.fractal))          -- its options
 bind("Print",                 exec(sh.screenshot))      -- annotate in satty
 bind(mod .. " + Print",       exec(sh.screenshot_full))
 bind(mod .. " + P",           exec(sh.color_pick))
+bind(mod .. " + R",           exec(sh.record))          -- pick an area; again to stop
+bind(mod .. " + SHIFT + R",   exec(sh.record_full))
+bind(mod .. " + O",           exec(sh.ocr))             -- copy text from the screen
 
 -- ── Windows ─────────────────────────────────────────────────────────────────
 bind(mod .. " + Q",           hl.dsp.window.close())

@@ -60,6 +60,11 @@
     upgrade = false; # inputs are updated by the preStart below, not channels
   };
   systemd.services.nixos-upgrade.preStart = ''
+    # right after waking up the wifi is not back yet: give it 5 minutes
+    for _ in $(seq 60); do
+      ${pkgs.curl}/bin/curl -sf --max-time 5 -o /dev/null https://cache.nixos.org/nix-cache-info && break
+      sleep 5
+    done
     ${pkgs.util-linux}/bin/runuser -u ${user} -- env HOME=/home/${user} \
       ${config.nix.package}/bin/nix flake update --flake /home/${user}/nixos
   '';

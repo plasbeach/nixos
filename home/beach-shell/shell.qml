@@ -38,6 +38,9 @@ ShellRoot {
         Colours.active;
         Cursor.theme;
         Agenda.cached();
+        Power.told;
+        NightLight.on;
+        updates.start();
     }
 
     // Colours of GTK, Qt, kitty, btop and Hyprland follow the profile
@@ -59,6 +62,17 @@ ShellRoot {
     Process {
         id: applyTheme
         command: ["beach-theme", Theme.file]
+    }
+
+    // "Update ready" and "update failed" messages (modules/system.nix updates daily)
+    Timer {
+        id: updates
+        interval: 60000
+        onTriggered: {
+            Quickshell.execDetached(["beach", "update-check"]);
+            interval = 600000;
+            start();
+        }
     }
 
     // The login screen shows your user picture too
@@ -103,5 +117,7 @@ ShellRoot {
         }
         function dnd(): void { Ui.dnd = !Ui.dnd; }
         function awake(): void { Ui.awake = !Ui.awake; }
+        function nightlight(): void { NightLight.toggle(); }
+        function record(mode: string): void { Recorder.toggle(mode); }
     }
 }
