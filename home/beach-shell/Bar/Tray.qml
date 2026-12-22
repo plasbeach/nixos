@@ -2,11 +2,13 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
 import qs.Common
+import qs.Widgets
 
 Row {
     id: root
     property var bar
     property string name
+    readonly property bool themed: Config.data.widgets.tray?.themed ?? true
     readonly property bool shown: SystemTray.items.values.length > 0
     height: bar ? bar.barHeight : 40
     spacing: 8
@@ -20,7 +22,17 @@ Row {
             required property var modelData
             width: 22
             height: root.height
+            TintedIcon {
+                visible: root.themed
+                anchors.centerIn: parent
+                width: 20
+                height: 20
+                source: root.themed ? item.modelData.icon : ""
+                // its icon is the sync state itself
+                statusIcon: /nextcloud/i.test(item.modelData.id + item.modelData.title)
+            }
             Image {
+                visible: !root.themed
                 anchors.centerIn: parent
                 width: 20
                 height: 20

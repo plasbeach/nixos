@@ -12,7 +12,10 @@ Singleton {
     property string arg: ""
     property var screen: null
     property var menu: null // tray menu shown by Panels/TrayMenu.qml
-    property real pointX: 0 // where panels with place "point" open
+    // Middle of the bar widget the panel was opened from, it opens there.
+    // -1: opened by a shortcut, it goes to its own `place`.
+    property real pointX: -1
+    property real clickX: -1 // set by the widget during a click
     property bool dnd: false
     property bool awake: false
 
@@ -26,6 +29,9 @@ Singleton {
     }
 
     function open(name, argument, onScreen) {
+        // a panel changing its own page stays where it is
+        if (clickX >= 0 || panel !== name)
+            pointX = clickX;
         screen = onScreen ?? focusedScreen();
         arg = argument ?? "";
         panel = name;
@@ -47,8 +53,9 @@ Singleton {
 
     function showMenu(item, x, bar) {
         menu = item.menu;
-        pointX = x + bar.gap;
+        clickX = x + bar.gap;
         toggle("tray-menu", item.id, bar.screen);
+        clickX = -1;
     }
 
     // "control-center" -> "ControlCenter"

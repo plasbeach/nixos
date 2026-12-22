@@ -27,6 +27,7 @@
     "workspaces": { "count": 3 },
     "window-title": { "maxWidth": 400 },
     "media": { "maxWidth": 300, "artist": true },
+    "tray": { "themed": true },
     "control-center": { "image": "", "size": 28 },
     "cpu-temp": { "hot": 85 },
     "gpu-temp": { "hot": 85 }
