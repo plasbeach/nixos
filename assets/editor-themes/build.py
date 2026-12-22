@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import quoteattr
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 ANSI = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
 
 # Colours of code that are not in the palettes: blue to pink, no green or orange.
@@ -26,6 +26,10 @@ CODE = {
     "tag": "#b77dff",
 }
 
+# Lightness of the editor background, from 0 (black) to 1. The desktop is
+# around 0.05, which is tiring to read code on.
+BACKGROUND = 0.15
+
 
 def mix(a, b, t):
     """Colour t of the way from a to b."""
@@ -33,8 +37,44 @@ def mix(a, b, t):
     return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(pa, pb))
 
 
+def soften(p):
+    """The profile with less contrast, easier to read for hours: backgrounds
+    raised to a dark purple instead of near black, text a bit less white. The
+    accents and the colours of the terminal are kept."""
+
+    def lightness(c):
+        parts = [int(c[i : i + 2], 16) for i in (1, 3, 5)]
+        return (max(parts) + min(parts)) / 510
+
+    bg, muted = p["surface"], p["on_surface_variant"]
+    t = (BACKGROUND - lightness(bg)) / (lightness(muted) - lightness(bg))
+    t = max(t, 0.04)
+    raised = {
+        key: mix(p[key], muted, t)
+        for key in ("surface", "surface_container", "hover", "outline_variant")
+    }
+    fg = mix(p["on_surface"], muted, 0.35)
+    terminal = p["terminal"]
+    return {
+        **p,
+        **raised,
+        "on_surface": fg,
+        "terminal": {
+            **terminal,
+            "background": raised["surface"],
+            "foreground": fg,
+            "selection_bg": mix(terminal["selection_bg"], muted, t),
+            "bright": {
+                **terminal["bright"],
+                "black": mix(terminal["bright"]["black"], muted, 0.3),
+            },
+        },
+    }
+
+
 def roles(p):
     """What the two editors need, from the dark colours of a profile."""
+    p = soften(p)
     bg, fg, accent = p["surface"], p["on_surface"], p["primary"]
     return {
         **CODE,
@@ -59,8 +99,8 @@ def roles(p):
         "button_hover": mix(p["secondary"], accent, 0.4),
         # a bit lighter than in the window: thin text on a dark background
         "keyword": mix(accent, fg, 0.15),
-        "property": p["on_hover"],
-        "special": mix(p["tertiary"], fg, 0.15),
+        "property": mix(p["on_hover"], p["on_surface_variant"], 0.2),
+        "special": mix(p["tertiary"], fg, 0.2),
         "error": p["error"],
         "link": CODE["tag"],
         "warning": CODE["string"],
