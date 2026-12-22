@@ -8,7 +8,7 @@ Item {
     required property var notif
     property bool framed: false
     readonly property bool critical: notif?.urgency === NotificationUrgency.Critical
-    readonly property string picture: notif ? Notifs.icon(notif) : ""
+    readonly property bool pictured: pic.status === Image.Ready || app.status === Image.Ready
     signal closed
 
     implicitHeight: body.implicitHeight + 24
@@ -34,17 +34,25 @@ Item {
         id: pic
         x: 14
         y: 14
-        width: root.picture ? 40 : 0
+        width: root.pictured ? 40 : 0
         height: 40
-        source: root.picture
+        source: root.notif ? Notifs.source(root.notif.image) : ""
         sourceSize: Qt.size(80, 80)
         fillMode: Image.PreserveAspectFit
-        asynchronous: true
+    }
+    // without a picture, or when it can't be read
+    Image {
+        id: app
+        anchors.fill: pic
+        visible: pic.status !== Image.Ready
+        source: root.notif ? Notifs.appIcon(root.notif) : ""
+        sourceSize: Qt.size(80, 80)
+        fillMode: Image.PreserveAspectFit
     }
     Column {
         id: body
         anchors.left: pic.right
-        anchors.leftMargin: root.picture ? 12 : 0
+        anchors.leftMargin: root.pictured ? 12 : 0
         anchors.right: parent.right
         anchors.rightMargin: 14
         y: 12

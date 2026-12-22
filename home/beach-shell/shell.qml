@@ -61,6 +61,17 @@ ShellRoot {
         command: ["beach-theme", Theme.file]
     }
 
+    // The login screen shows your user picture too
+    Connections {
+        target: Config
+        function onPictureChanged() { loginPicture.running = true; }
+    }
+    Process {
+        id: loginPicture
+        running: !!(Config.picture || Config.avatar)
+        command: ["beach", "login-picture", Config.picture]
+    }
+
     // `beach <function> [arguments]`, used by the keybinds
     IpcHandler {
         target: "shell"
@@ -83,6 +94,7 @@ ShellRoot {
                 Config.useFractal(what);
         }
         function logo(path: string): void { Config.set("widgets.control-center.image", path === "default" ? undefined : path); }
+        function picture(path: string): void { Config.set("user.picture", path === "default" ? undefined : path); }
         function cursor(theme: string, size: int): void {
             if (theme)
                 Config.set("cursor.theme", theme);

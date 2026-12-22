@@ -15,13 +15,10 @@ Column {
     Item {
         width: parent.width
         height: 48
-        Image {
+        Avatar {
             id: avatar
-            visible: Config.avatar
             width: visible ? 48 : 0
             height: 48
-            sourceSize: Qt.size(96, 96)
-            source: Config.avatar
         }
         Column {
             anchors.left: avatar.right

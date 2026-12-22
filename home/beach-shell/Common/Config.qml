@@ -25,6 +25,9 @@ Singleton {
     readonly property string palettes: Quickshell.env("BEACH_PALETTES") || Quickshell.shellPath("../../assets/palettes")
     readonly property string emoji: Quickshell.env("BEACH_EMOJI") || ""
 
+    // Your user picture: its own setting, or else your own image of the bar
+    readonly property string picture: expand(data.user.picture || data.widgets["control-center"].image)
+
     readonly property string wallpaper: expand(data.wallpaper.path) || defaultWallpaper
     // The zoomable fractal instead of the picture. wallpaper.mode: "picture",
     // "fractal", or empty for what this setup starts with
