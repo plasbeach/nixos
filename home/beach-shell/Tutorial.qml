@@ -1,7 +1,8 @@
 // Short keybind tutorial: a card in the corner that waits until you have really
 // pressed the shortcut, then goes on. Opens by itself on the first login of a
 // generic install (BEACH_TUTORIAL, set in home/beach-shell.nix), and any time
-// with `beach tutorial`. The shortcuts are in home/hypr/config/binds.lua.
+// from the settings (Super+Z) or with `beach tutorial`. The shortcuts are in
+// home/hypr/config/binds.lua.
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
@@ -66,7 +67,7 @@ LazyLoader {
         },
         {
             title: "That's it!",
-            text: "A few more to remember. To see this again, run \"beach tutorial\" in a terminal.",
+            text: "A few more to remember. To see this again: Tutorial, in the settings.",
             keys: [
                 ["Super W", "Firefox"],
                 ["Super E", "files"],
@@ -127,6 +128,7 @@ LazyLoader {
 
     property Connections panels: Connections {
         target: Ui
+        function onTutorial() { root.start(); }
         function onPanelChanged() {
             if (Ui.panel && Ui.panel === root.current.panel)
                 root.success();

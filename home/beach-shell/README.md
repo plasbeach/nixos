@@ -49,7 +49,7 @@ Icon names: <https://fonts.google.com/icons> (Sharp style).
 shell.qml         what is on screen, and the functions `beach` can call
 lock.qml          the lock screen, a separate process (LockSurface.qml is its look)
 config.json       default settings
-Tutorial.qml      the keybind tutorial (`beach tutorial`)
+Tutorial.qml      the keybind tutorial (Tutorial in the settings, or `beach tutorial`)
 Common/           Config (settings), Theme (colours), Ui (which panel is open)
 Services/         data: audio, network, stats, notifications, search...
 Widgets/          building blocks: Label, Icon, Btn, Slide, ListRow, Card...

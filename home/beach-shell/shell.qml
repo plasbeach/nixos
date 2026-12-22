@@ -27,7 +27,7 @@ ShellRoot {
     Osd {}
     Polkit {}
     Idle {}
-    Tutorial { id: tutorial }
+    Tutorial {}
 
     // keep these running even when nothing on the bar uses them
     Component.onCompleted: {
@@ -63,7 +63,7 @@ ShellRoot {
         target: "shell"
 
         function toggle(panel: string, arg: string): void { Ui.toggle(panel, arg); }
-        function tutorial(): void { tutorial.start(); }
+        function tutorial(): void { Ui.tutorial(); }
         function close(): void { Ui.close(); }
         function volume(delta: real): void { Audio.step(delta); }
         function mute(): void { Audio.toggleMute(); }

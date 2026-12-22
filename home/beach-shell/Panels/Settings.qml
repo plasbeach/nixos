@@ -127,6 +127,14 @@ Panel {
                     anchors.right: parent.right
                     spacing: 6
                     Btn {
+                        icon: "school"
+                        text: "Tutorial"
+                        onClicked: {
+                            Ui.close();
+                            Ui.tutorial();
+                        }
+                    }
+                    Btn {
                         icon: "edit_note"
                         text: "Edit file"
                         onClicked: {
