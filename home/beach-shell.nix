@@ -56,6 +56,8 @@ let
       export BEACH_WALLPAPER="${lib.optionalString osConfig.features.wallpaper "${wallpapers}/postiers.webp"}"
       export BEACH_PALETTES="${../assets/palettes}"
       export BEACH_EMOJI="${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
+      # Keybind tutorial on the first login, for people new to this setup
+      export BEACH_TUTORIAL="${lib.optionalString (profile == "generic") "1"}"
       # The shell draws everything itself: no KDE platform theme needed
       export QT_QPA_PLATFORMTHEME="" QT_STYLE_OVERRIDE=""
       export QS_ICON_THEME=breeze-dark
@@ -79,6 +81,7 @@ let
       beach logo [file|default]     your own image on the bar, no file: choose it
       beach dnd | awake             toggle do not disturb / keep awake
       beach screen <on|off>
+      beach tutorial                learn the keybinds (first login of generic)
       beach restart | log
       beach dev [folder]            run from ~/nixos and reload on every save
       EOF
@@ -127,7 +130,7 @@ let
           esac
           call logo "$file"
           ;;
-        close | mute | mic | dnd | awake) call "$1" ;;
+        close | mute | mic | dnd | awake | tutorial) call "$1" ;;
         restart) exec systemctl --user restart beach-shell.service ;;
         log) exec journalctl --user -u beach-shell.service -e "''${@:2}" ;;
         dev)
