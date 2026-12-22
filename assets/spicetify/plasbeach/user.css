@@ -41,8 +41,29 @@ body::after {
 
 /* Square-ish pixel corners on cards and buttons, purple accents */
 .main-card-card, .main-cardImage-imageWrapper, .main-image-image { border-radius: 4px !important; }
-.main-playButton-PlayButton button, .main-playPauseButton-button, button[data-testid="play-button"] span {
+.main-playButton-PlayButton button, .main-playPauseButton-button, button[data-testid="play-button"] > span {
   box-shadow: 0 0 10px rgba(124, 77, 255, 0.6);
+}
+
+/* Play buttons (home shortcuts, cards, playlist pages): purple disc, light icon. Spotify paints
+   them from its bright-accent colour set, which can end up as dark on dark, so both the
+   set and the button itself get their colours here. */
+.encore-bright-accent-set {
+  --background-base: var(--spice-button) !important;
+  --background-highlight: var(--spice-button-active) !important;
+  --background-press: var(--spice-button) !important;
+  --text-base: var(--spice-text) !important;
+  --essential-base: var(--spice-text) !important;
+}
+.main-playButton-PlayButton > button > span, button[data-testid="play-button"] > span {
+  background-color: var(--spice-button) !important;
+  color: var(--spice-text) !important;
+}
+.main-playButton-PlayButton > button:hover > span, button[data-testid="play-button"]:hover > span {
+  background-color: var(--spice-button-active) !important;
+}
+.main-playButton-PlayButton > button svg, button[data-testid="play-button"] svg {
+  fill: currentColor !important;
 }
 .progress-bar { --fg-color: var(--spice-button) !important; }
 .progress-bar:hover { --fg-color: var(--spice-button-active) !important; }
