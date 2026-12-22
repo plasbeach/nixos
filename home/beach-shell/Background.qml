@@ -42,6 +42,6 @@ PanelWindow {
         anchors.fill: parent
         active: Config.fractal
         source: "Fractal.qml"
-        onLoaded: item.name = root.screen.name
+        onLoaded: item.screen = root.screen
     }
 }

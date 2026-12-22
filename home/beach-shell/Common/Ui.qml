@@ -20,6 +20,7 @@ Singleton {
     property bool awake: false
 
     signal again // the open panel's shortcut was pressed again
+    signal fractalHome // the fractal wallpaper goes back to its start
     signal tutorial // start Tutorial.qml
     signal osd(string icon, real value, string label)
 

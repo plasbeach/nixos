@@ -210,6 +210,21 @@ Panel {
                     onTriggered: Config.set(`colors.${root.colour}`, colour)
                 }
             }
+            Line {
+                name: "Wallpaper"
+                Btn {
+                    icon: "all_inclusive"
+                    text: "Fractal"
+                    active: Config.fractal
+                    onClicked: Ui.toggle("fractal")
+                }
+                Btn {
+                    icon: "image"
+                    text: "Picture"
+                    active: !Config.fractal
+                    onClicked: Ui.toggle("wallpaper")
+                }
+            }
             Number { name: "Text size"; key: "font.size"; from: 10; to: 24; unit: " px" }
             Number { name: "Rounding"; key: "look.radius"; from: 0; to: 24; unit: " px" }
             Number { name: "Border"; key: "look.border"; from: 0; to: 6; unit: " px" }

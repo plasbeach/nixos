@@ -1,19 +1,34 @@
 // The fractal wallpaper, from https://github.com/plasbeach/fractal-desktop.
 // Hold click on the empty desktop to zoom in where you point, right click to
-// zoom out, middle click to start over. It has the colours of the profile.
+// zoom out, middle click to start over. It has the colours of the profile, and
+// its options are in Panels/Fractal.qml (Super+F).
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
+import Quickshell.Services.UPower
 import FractalDesktop as F
 import qs.Common
 
 Loader {
     id: root
-    property string name: "" // of the screen: each one remembers its place
-    active: name !== ""
+    property var screen: null
+    active: screen !== null
 
     sourceComponent: F.Fractal {
-        colors: [Theme.surface, Theme.secondary, Theme.primary, Theme.tertiary, Theme.text]
+        id: fractal
+        readonly property var workspace: Hyprland.monitorFor(root.screen)?.activeWorkspace
+        colors: Theme.fractal
+        kind: Config.data.wallpaper.fractal
         speed: Config.data.wallpaper.fractalSpeed
-        stateFile: Quickshell.statePath(`fractal-${root.name}.json`)
+        drift: Config.data.wallpaper.fractalAuto
+        driftSpeed: Config.data.wallpaper.fractalAutoSpeed
+        // No power wasted on what you can't see, or hardly see on battery
+        paused: workspace?.hasFullscreen || (UPower.onBattery && workspace?.toplevels.values.length > 0)
+        // each screen and each fractal remembers its place
+        stateFile: Quickshell.statePath(`fractal-${root.screen.name}-${kind}.json`)
+        Connections {
+            target: Ui
+            function onFractalHome() { fractal.home(); }
+        }
     }
 }
