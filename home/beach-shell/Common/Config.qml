@@ -26,6 +26,9 @@ Singleton {
     readonly property string emoji: Quickshell.env("BEACH_EMOJI") || ""
 
     readonly property string wallpaper: expand(data.wallpaper.path) || defaultWallpaper
+    // The zoomable fractal instead of the picture. wallpaper.mode: "picture",
+    // "fractal", or empty for what this setup starts with
+    readonly property bool fractal: data.wallpaper.mode ? data.wallpaper.mode === "fractal" : !!Quickshell.env("BEACH_FRACTAL")
 
     function expand(path) {
         return path ? path.replace(/^~(?=\/|$)/, home) : "";
@@ -58,6 +61,10 @@ Singleton {
         else
             o[last] = value;
         save(next);
+    }
+
+    function usePicture(path) {
+        set("wallpaper", Object.assign({}, overrides.wallpaper, { mode: "picture", path: path }));
     }
 
     function save(next) {

@@ -73,7 +73,7 @@ ShellRoot {
         function mic(): void { Audio.toggleMic(); }
         function brightness(delta: real): void { Brightness.step(delta); }
         function profile(name: string): void { Config.set("profile", name); }
-        function wallpaper(path: string): void { Config.set("wallpaper.path", path); }
+        function wallpaper(path: string): void { path === "fractal" ? Config.set("wallpaper.mode", path) : Config.usePicture(path); }
         function logo(path: string): void { Config.set("widgets.control-center.image", path === "default" ? undefined : path); }
         function cursor(theme: string, size: int): void {
             if (theme)

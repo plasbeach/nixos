@@ -1,4 +1,5 @@
-// Wallpaper on every screen, crossfading when it changes.
+// Wallpaper on every screen, crossfading when it changes: a picture, or the
+// fractal you can zoom into (Fractal.qml).
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -36,4 +37,11 @@ PanelWindow {
     }
     Picture { id: one }
     Picture { id: two }
+
+    Loader {
+        anchors.fill: parent
+        active: Config.fractal
+        source: "Fractal.qml"
+        onLoaded: item.name = root.screen.name
+    }
 }

@@ -14,13 +14,22 @@ Panel {
         color: Theme.primary
         height: 34
     }
-    Btn {
+    Row {
         anchors.right: parent.right
-        icon: "folder_open"
-        text: "Open folder"
-        onClicked: {
-            Ui.launch(["xdg-open", Config.expand(Config.data.wallpaper.directory)]);
-            Ui.close();
+        spacing: 6
+        Btn {
+            icon: "all_inclusive"
+            text: Config.fractal ? "Hold click to zoom" : "Zoomable fractal"
+            active: Config.fractal
+            onClicked: Config.set("wallpaper.mode", "fractal")
+        }
+        Btn {
+            icon: "folder_open"
+            text: "Open folder"
+            onClicked: {
+                Ui.launch(["xdg-open", Config.expand(Config.data.wallpaper.directory)]);
+                Ui.close();
+            }
         }
     }
     GridView {
@@ -37,7 +46,7 @@ Panel {
             nameFilters: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.avif", "*.bmp"]
             showDirs: false
         }
-        Keys.onReturnPressed: if (currentItem) Config.set("wallpaper.path", currentItem.filePath)
+        Keys.onReturnPressed: if (currentItem) Config.usePicture(currentItem.filePath)
         delegate: Item {
             id: cell
             required property string filePath
@@ -50,7 +59,7 @@ Panel {
                 color: Theme.container
                 radius: 4
                 border.width: Theme.border
-                border.color: Config.wallpaper === cell.filePath ? Theme.tertiary : cell.GridView.isCurrentItem ? Theme.primary : "transparent"
+                border.color: !Config.fractal && Config.wallpaper === cell.filePath ? Theme.tertiary : cell.GridView.isCurrentItem ? Theme.primary : "transparent"
                 Image {
                     anchors.fill: parent
                     anchors.margins: 4
@@ -62,7 +71,7 @@ Panel {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Config.set("wallpaper.path", cell.filePath)
+                    onClicked: Config.usePicture(cell.filePath)
                 }
             }
         }
