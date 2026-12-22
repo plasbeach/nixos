@@ -30,9 +30,26 @@ let
     '';
   };
 
+  # Python with what scripts/agenda.py needs (calendars and to-dos)
+  beach-agenda = pkgs.writeShellApplication {
+    name = "beach-agenda";
+    runtimeInputs = [
+      pkgs.libsecret # secret-tool: passwords in the keyring
+      (pkgs.python3.withPackages (p: [
+        p.caldav
+        p.icalendar
+        p.recurring-ical-events
+      ]))
+    ];
+    text = ''
+      exec python3 "$@"
+    '';
+  };
+
   beach = pkgs.writeShellApplication {
     name = "beach";
     runtimeInputs = with pkgs; [
+      beach-agenda
       beach-theme
       brightnessctl
       cliphist
@@ -53,6 +70,8 @@ let
       export BEACH_AVATAR="${
         lib.optionalString (profile == "plasbeach") "${plasbeach}/share/plasbeach/avatar.png"
       }"
+      # plasbeach's calendar + to-do app, offered in the calendar accounts
+      export BEACH_ENDOTITRE="${lib.optionalString (profile == "plasbeach") "https://www.plasbea.ch"}"
       export BEACH_WALLPAPER="${lib.optionalString osConfig.features.wallpaper "${wallpapers}/postiers.webp"}"
       export BEACH_PALETTES="${../assets/palettes}"
       export BEACH_EMOJI="${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
