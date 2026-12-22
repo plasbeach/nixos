@@ -851,7 +851,11 @@ def main():
             "version": VERSION,
             "engines": {"vscode": "^1.80.0"},
             "categories": ["Themes"],
-            "contributes": {"themes": contributed},
+            "contributes": {
+                "themes": contributed,
+                # used until another theme is picked in the settings
+                "configurationDefaults": {"workbench.colorTheme": "plasbeach"},
+            },
         },
     )
     # what VS Code wants around the extension in a .vsix
