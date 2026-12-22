@@ -55,16 +55,13 @@ WlSessionLockSurface {
             color: Theme.dim
         }
     }
-    Image {
+    Logo {
         id: logo
         visible: root.conf.logo && Config.logo
         anchors.centerIn: parent
         anchors.verticalCenterOffset: -20
         width: Math.min(root.conf.logoSize, parent.height * 0.4)
         height: width
-        sourceSize: Qt.size(1024, 1024)
-        mipmap: true
-        source: Config.logo
     }
 
     Column {

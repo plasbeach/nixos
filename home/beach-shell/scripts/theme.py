@@ -124,7 +124,7 @@ def kde(c):
         "Complementary": (c["surface"], c["surface_container"], c["on_surface"]),
         "Header": (c["surface_container"], c["surface"], c["on_surface"]),
         "Header][Inactive": (c["surface"], c["surface_container"], c["on_surface"]),
-        "Selection": (c["primary"], c["secondary"], c["on_primary"]),
+        "Selection": (c["secondary"], c["primary"], c["on_secondary"]),
         "Tooltip": (c["surface_container"], c["surface"], c["on_surface"]),
         "View": (c["surface"], c["surface_container"], c["on_surface"]),
         "Window": (c["surface_container"], c["surface"], c["on_surface"]),
@@ -153,6 +153,9 @@ def kde(c):
         "inactiveForeground": rgb(c["on_surface_variant"]),
     }
     sections["General"] = {"ColorScheme": "beach", "Name": "beach"}
+    # KDE derives light and dark shades from the window colour. With its default
+    # contrast (7), "light" on a near-black window is almost white.
+    sections["KDE"] = {"contrast": "0"}
 
     def render(items):
         return [
@@ -179,7 +182,7 @@ def kde(c):
             kept.append("ColorScheme=beach")
     if "[General]" not in kept:
         kept += ["", "[General]", "ColorScheme=beach"]
-    colours = {k: v for k, v in sections.items() if k != "General"}
+    colours = {k: v for k, v in sections.items() if k not in ("General", "KDE")}
     text = "\n".join(kept).rstrip() + "\n\n" + "\n".join(render(colours))
     if write(CONFIG / "kdeglobals", text):
         # running KDE apps repaint on this signal (0 = palette changed)

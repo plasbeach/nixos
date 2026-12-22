@@ -19,6 +19,7 @@ Singleton {
 
     // Set by the `beach` command (home/beach-shell.nix)
     readonly property string logo: Quickshell.env("BEACH_LOGO") || ""
+    readonly property string logoSmall: Quickshell.env("BEACH_LOGO_SMALL") || ""
     readonly property string avatar: Quickshell.env("BEACH_AVATAR") || ""
     readonly property string defaultWallpaper: Quickshell.env("BEACH_WALLPAPER") || ""
     readonly property string palettes: Quickshell.env("BEACH_PALETTES") || Quickshell.shellPath("../../assets/palettes")

@@ -1,5 +1,6 @@
 pragma Singleton
-// Colours of the active profile (assets/palettes/<profile>.json) and sizes.
+// Colours of the active profile (assets/palettes/<profile>.json, or the ones
+// Services/Colours.qml writes for "custom" and "wallpaper") and sizes.
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -31,7 +32,9 @@ Singleton {
     readonly property int anim: Config.data.look.animations
 
     readonly property string profile: Config.data.profile
-    readonly property string file: `${Config.palettes}/${profile}.json`
+    readonly property bool isGenerated: profile === "custom" || profile === "wallpaper"
+    readonly property string generated: `${Quickshell.env("XDG_STATE_HOME") || Config.home + "/.local/state"}/beach-shell/palette.json`
+    readonly property string file: isGenerated ? generated : `${Config.palettes}/${profile}.json`
 
     function alpha(c, a) {
         return Qt.rgba(c.r, c.g, c.b, a);
@@ -40,6 +43,7 @@ Singleton {
     FileView {
         path: root.file
         blockLoading: true
+        printErrors: !root.isGenerated // not written yet the first time
         watchChanges: true
         onFileChanged: reload()
         onLoaded: {

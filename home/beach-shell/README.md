@@ -29,8 +29,11 @@ version; `rebuild` installs your changes (`git add` new files first).
 |---|---|
 | add a button to the bar | an entry under `custom` in config.json (icon, text or command, onClick), then `"custom:name"` in `bar.left`, `center` or `right` |
 | group widgets in a capsule | put them in a list inside the list: `["cpu-temp", "ram"]` |
+| put my own image on the bar | *Logo* in the settings, `beach logo picture.png`, or `widgets.control-center.image` in config.json (svg, png, jpg, webp...); `beach logo default` goes back. The plasbeach logo follows the colours, your image keeps its own |
 | add a real widget | `Bar/MyThing.qml` starting from `BarItem { }`, then `"my-thing"` in the bar |
 | add a panel | `Panels/MyPanel.qml` starting from `Panel { }`, opened by `beach toggle my-panel` |
+| use my own colours | *Your own* in the settings, or `"profile": "custom"` and `"colors": { "primary", "secondary", "tertiary", "background", "text" }` in config.json; the rest is worked out from these 5 (`Services/Colours.qml`) |
+| take the colours from the wallpaper | *From the wallpaper* in the settings, or `beach profile wallpaper` |
 | add a colour profile | a `.json` in `assets/palettes/` |
 | give another app the colours | a function in `scripts/theme.py` |
 | change a shortcut | `home/hypr/config/binds.lua` |

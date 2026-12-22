@@ -45,9 +45,11 @@ let
       sqlite
       systemd
       wl-clipboard
+      zenity
     ];
     text = ''
-      export BEACH_LOGO="${plasbeach}/share/plasbeach/logo.png"
+      export BEACH_LOGO="${plasbeach}/share/plasbeach/logo.svg"
+      export BEACH_LOGO_SMALL="${plasbeach}/share/plasbeach/logo-small.svg"
       export BEACH_AVATAR="${
         lib.optionalString (profile == "plasbeach") "${plasbeach}/share/plasbeach/avatar.png"
       }"
@@ -72,8 +74,9 @@ let
       beach volume <+0.05|-0.05>    also: mute, mic, brightness <+0.05|-0.05>
       beach screenshot [region|full]
       beach color                   pick a colour, copied as #rrggbb
-      beach profile <name>          colour profile (assets/palettes)
+      beach profile <name>          colour profile (assets/palettes, custom, wallpaper)
       beach wallpaper <file>
+      beach logo [file|default]     your own image on the bar, no file: choose it
       beach dnd | awake             toggle do not disturb / keep awake
       beach screen <on|off>
       beach restart | log
@@ -114,6 +117,16 @@ let
         toggle) call toggle "''${2:?panel name}" "''${3:-}" ;;
         volume | brightness | profile) call "$1" "''${2:?value}" ;;
         wallpaper) call wallpaper "$(realpath "''${2:?file}")" ;;
+        logo)
+          case "''${2:-}" in
+            "") file=$(zenity --file-selection --title="Image for the bar" \
+              --file-filter="Images | *.svg *.png *.jpg *.jpeg *.webp *.avif *.gif" \
+              --file-filter="All files | *") || exit 0 ;;
+            default) file=default ;;
+            *) file=$(realpath "$2") ;;
+          esac
+          call logo "$file"
+          ;;
         close | mute | mic | dnd | awake) call "$1" ;;
         restart) exec systemctl --user restart beach-shell.service ;;
         log) exec journalctl --user -u beach-shell.service -e "''${@:2}" ;;

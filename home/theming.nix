@@ -31,6 +31,9 @@ in
   home.activation.qtKdeTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run ${kwrite} --file kdeglobals --group Icons --key Theme breeze-dark
     run ${kwrite} --file kdeglobals --group KDE --key widgetStyle Breeze
+    # shades of near-black windows stay dark (the default, 7, makes them almost
+    # white: Nextcloud's panels)
+    run ${kwrite} --file kdeglobals --group KDE --key contrast 0
     run ${kwrite} --file kdeglobals --group General --key TerminalApplication kitty
   '';
 

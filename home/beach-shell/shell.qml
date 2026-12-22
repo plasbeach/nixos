@@ -34,16 +34,26 @@ ShellRoot {
         Brightness.value;
         Recent.order;
         Bookmarks.refresh();
+        Colours.active;
     }
 
     // Colours of GTK, Qt, kitty, btop and Hyprland follow the profile
     Connections {
         target: Theme
-        function onFileChanged() { applyTheme.running = true; }
+        function onPChanged() { applySoon.restart(); }
+    }
+    Timer {
+        id: applySoon // once, after the last move in the colour picker
+        interval: 400
+        onTriggered: {
+            if (applyTheme.running)
+                restart();
+            else
+                applyTheme.running = true;
+        }
     }
     Process {
         id: applyTheme
-        running: true
         command: ["beach-theme", Theme.file]
     }
 
@@ -59,6 +69,7 @@ ShellRoot {
         function brightness(delta: real): void { Brightness.step(delta); }
         function profile(name: string): void { Config.set("profile", name); }
         function wallpaper(path: string): void { Config.set("wallpaper.path", path); }
+        function logo(path: string): void { Config.set("widgets.control-center.image", path === "default" ? undefined : path); }
         function dnd(): void { Ui.dnd = !Ui.dnd; }
         function awake(): void { Ui.awake = !Ui.awake; }
     }

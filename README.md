@@ -99,9 +99,10 @@ plasbeach repo. They are the defaults for:
 
 ### Logo
 
-The plasbeach logo (from the site favicon, 1024 px with its neon glow, transparent) is
-`assets/logo/plasbeach-logo.png`. It is on the lock screen and is the control center button of
-the bar. After 5 idle minutes the screen locks; it turns off after 30 minutes (Settings, or
+The plasbeach logo (`assets/logo/plasbeach-logo.svg`) is on the lock screen, and its simplified
+version (`plasbeach-logo-small.svg`) is the control center button of the bar. Both take the colours
+of the active profile. To put your own image on the bar: *Logo* in the settings (`Super+Z`), or
+`beach logo picture.png`. After 5 idle minutes the screen locks; it turns off after 30 minutes (Settings, or
 `idle` in `home/beach-shell/config.json`).
 The same logo replaces the Noctalia logo at the bottom of the login screen (noctalia-greeter), and
 `plasbeach-avatar.png` is your avatar (control center, greeter user picture).
@@ -117,8 +118,10 @@ Colour profiles live in `assets/palettes/`. Pick one in the settings (`Super+Z`)
 | `plasbeach-midnight` | darkest, almost black `#06030c`, indigo-violet accents |
 | `plasbeach-postiers` | saturated purple `#1a0e3a` sampled from the wallpaper |
 | `plasbeach-mauve` | dark plum `#100815`, mauve / pink accents |
+| `custom` | your own: 5 colours picked in the settings, the rest is worked out from them |
+| `wallpaper` | taken from the wallpaper, and again each time it changes |
 
-Terminal colours stay in blues, purples, mauve and pink in every profile.
+Terminal colours stay in blues, purples, mauve and pink in the first four.
 The shell pushes the profile to GTK 3/4, Qt/KDE (Dolphin & co., through kdeglobals),
 kitty, alacritty, btop and Hyprland's borders (`~/.config/hypr/beach.lua`, read by
 `home/hypr/config/colors.lua`). Spotify and the login screen keep the default profile's

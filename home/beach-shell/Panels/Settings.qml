@@ -3,6 +3,7 @@
 import QtQuick
 import Quickshell
 import qs.Common
+import qs.Services
 import qs.Widgets
 
 Panel {
@@ -80,6 +81,29 @@ Panel {
             }
         }
     }
+    // One of the 5 colours of the custom profile
+    property string colour: "primary"
+    component Swatch: Rectangle {
+        id: swatch
+        property string name
+        property string key
+        width: 98
+        height: 34
+        radius: Theme.radius * 0.6
+        color: Colours.custom[key]
+        border.width: root.colour === key ? 3 : 1
+        border.color: root.colour === key ? Theme.text : Theme.outline
+        Label {
+            anchors.centerIn: parent
+            text: swatch.name
+            color: Colours.on(String(swatch.color), "#000000")
+        }
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: root.colour = swatch.key
+        }
+    }
     component Heading: Label {
         height: 34
         color: Theme.primary
@@ -138,6 +162,46 @@ Panel {
                     }
                 }
             }
+            Line {
+                name: ""
+                Btn {
+                    icon: "palette"
+                    text: "Your own"
+                    active: Theme.profile === "custom"
+                    onClicked: Colours.useCustom()
+                }
+                Btn {
+                    icon: "wallpaper"
+                    text: "From the wallpaper"
+                    active: Theme.profile === "wallpaper"
+                    onClicked: Config.set("profile", "wallpaper")
+                }
+            }
+            Line {
+                visible: Theme.profile === "custom"
+                name: "Your colours"
+                Swatch { name: "Main"; key: "primary" }
+                Swatch { name: "Second"; key: "secondary" }
+                Swatch { name: "Third"; key: "tertiary" }
+                Swatch { name: "Back"; key: "background" }
+                Swatch { name: "Text"; key: "text" }
+            }
+            ColorPicker {
+                visible: Theme.profile === "custom"
+                x: 200
+                width: parent.width - x - 20
+                value: Colours.custom[root.colour]
+                onPicked: c => {
+                    pickSave.colour = c;
+                    pickSave.start();
+                }
+                Timer {
+                    id: pickSave
+                    property string colour
+                    interval: 40
+                    onTriggered: Config.set(`colors.${root.colour}`, colour)
+                }
+            }
             Number { name: "Text size"; key: "font.size"; from: 10; to: 24; unit: " px" }
             Number { name: "Rounding"; key: "look.radius"; from: 0; to: 24; unit: " px" }
             Number { name: "Border"; key: "look.border"; from: 0; to: 6; unit: " px" }
@@ -150,6 +214,24 @@ Panel {
             Number { name: "Height"; key: "bar.height"; from: 26; to: 60; unit: " px" }
             Number { name: "Bar rounding"; key: "bar.radius"; from: 0; to: 30; unit: " px" }
             Number { name: "Bar opacity"; key: "bar.opacity"; from: 0; to: 1; step: 0.01 }
+            Line {
+                name: "Logo"
+                Btn {
+                    icon: "image"
+                    text: "Choose image"
+                    active: !!Config.data.widgets["control-center"].image
+                    onClicked: {
+                        Ui.launch(["beach", "logo"]);
+                        Ui.close();
+                    }
+                }
+                Btn {
+                    text: "plasbeach"
+                    active: !Config.data.widgets["control-center"].image
+                    onClicked: Config.set("widgets.control-center.image", undefined)
+                }
+            }
+            Number { name: "Logo size"; key: "widgets.control-center.size"; from: 16; to: 56; unit: " px" }
             BarEditor { name: "Left"; key: "left"; all: root.allWidgets; width: parent.width }
             BarEditor { name: "Center"; key: "center"; all: root.allWidgets; width: parent.width }
             BarEditor { name: "Right"; key: "right"; all: root.allWidgets; width: parent.width }
