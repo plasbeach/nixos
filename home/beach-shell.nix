@@ -88,7 +88,7 @@ let
       export BEACH_LOGO="${plasbeach}/share/plasbeach/logo.svg"
       export BEACH_LOGO_SMALL="${plasbeach}/share/plasbeach/logo-small.svg"
       export BEACH_AVATAR="${
-        lib.optionalString (profile == "plasbeach") "${plasbeach}/share/plasbeach/avatar.png"
+        lib.optionalString (profile == "plasbeach") "${plasbeach}/share/plasbeach/logo-small.svg"
       }"
       # plasbeach's calendar + to-do app, offered in the calendar accounts
       export BEACH_ENDOTITRE="${lib.optionalString (profile == "plasbeach") "https://www.plasbea.ch"}"

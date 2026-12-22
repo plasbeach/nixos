@@ -4,10 +4,10 @@
 #                                     (6400x4000 original, saved as 3840x2400 webp)
 #   logo/plasbeach-logo.png           site/public/favicon.svg without its background,
 #                                     rendered at 1024px with its neon glow
-#                                     (.svg: same without background, greeter;
-#                                     avatar.png: padded on the background)
+#                                     (.svg: same without background, greeter)
 #   logo/plasbeach-logo-small.svg     theme/logo/logo-one-step.svg without background
 #                                     and glow, thicker lines to stay readable small
+#   logo/plasbeach-avatar.png         the simplified logo, padded on the background
 # Re-copy them from there when they change.
 { runCommandLocal }:
 

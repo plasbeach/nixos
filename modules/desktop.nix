@@ -32,11 +32,12 @@ let
 in
 
 {
-  # User avatars for the greeter. Yours is the plasbeach logo; Noctalia sets it
-  # by itself when it is the desktop shell.
+  # User avatars for the greeter. Yours is the simplified plasbeach logo; Noctalia
+  # sets it by itself when it is the desktop shell. A link, so that a new picture
+  # replaces the old one.
   services.accounts-daemon.enable = true;
   systemd.tmpfiles.settings = lib.mkIf (profile == "plasbeach" && config.desktop.shell == "beach") {
-    "10-avatar"."/var/lib/AccountsService/icons/${user}".C.argument =
+    "10-avatar"."/var/lib/AccountsService/icons/${user}"."L+".argument =
       "${plasbeach}/share/plasbeach/avatar.png";
     "10-avatar"."/var/lib/AccountsService/users/${user}".C.argument =
       "${pkgs.writeText "accountsservice-${user}" ''

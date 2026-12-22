@@ -21,6 +21,7 @@ Image {
         "#121019": Theme.surface,
         "#0d0a14": Theme.surface
     })
+    property string path: small ? Config.logoSmall : Config.logo
     readonly property string svg: file.text().replace(/#[0-9a-f]{6}/g, c => String(colours[c] ?? Theme.hover))
 
     fillMode: Image.PreserveAspectFit
@@ -29,7 +30,7 @@ Image {
 
     FileView {
         id: file
-        path: root.small ? Config.logoSmall : Config.logo
+        path: root.path
         blockLoading: true
     }
 }

@@ -15,13 +15,12 @@ Column {
     Item {
         width: parent.width
         height: 48
-        Image {
+        Logo {
             id: avatar
-            visible: Config.avatar
+            path: Config.avatar
+            visible: path
             width: visible ? 48 : 0
             height: 48
-            sourceSize: Qt.size(96, 96)
-            source: Config.avatar
         }
         Column {
             anchors.left: avatar.right
