@@ -46,4 +46,8 @@
     name = "gaming";
     description = "Prism Launcher (Minecraft)";
   }
+  {
+    name = "fractals";
+    description = "Mandelbulb3D (3D fractals) and Wine to run it";
+  }
 ]
