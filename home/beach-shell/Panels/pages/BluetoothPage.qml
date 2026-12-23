@@ -2,13 +2,14 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 import qs.Common
+import qs.Services
 import qs.Widgets
 
 Page {
     id: root
     title: "Bluetooth"
     readonly property var adapter: Bluetooth.defaultAdapter
-    readonly property var devices: Bluetooth.devices.values.filter(d => d.name && (d.paired || adapter?.discovering)).sort((a, b) => (b.connected - a.connected) || (b.paired - a.paired) || a.name.localeCompare(b.name))
+    readonly property var devices: Bluetooth.devices.values.filter(d => d.name && (d.paired || adapter?.discovering || d === BtConnect.device || d === BtConnect.failed)).sort((a, b) => (b.connected - a.connected) || (b.paired - a.paired) || a.name.localeCompare(b.name))
 
     header: [
         Btn {
@@ -39,17 +40,23 @@ Page {
             image: Quickshell.iconPath(modelData.icon, true)
             icon: "bluetooth"
             title: modelData.name
-            sub: modelData.pairing ? "pairing..." : modelData.connected ? (modelData.batteryAvailable ? `${Math.round(modelData.battery * 100)}%` : "connected") : modelData.paired ? "" : "new"
+            sub: {
+                if (modelData === BtConnect.device)
+                    return modelData.paired ? "connecting..." : "pairing...";
+                if (modelData.connected)
+                    return modelData.batteryAvailable ? `${Math.round(modelData.battery * 100)}%` : "connected";
+                if (modelData === BtConnect.failed)
+                    return modelData.paired ? "couldn't connect" : "couldn't pair";
+                return modelData.paired ? "" : "new";
+            }
             selected: modelData.connected
             onClicked: {
-                if (modelData.connected)
+                if (modelData === BtConnect.device)
+                    return;
+                if (modelData.connected && modelData.paired)
                     modelData.disconnect();
-                else if (modelData.paired)
-                    modelData.connect();
-                else {
-                    modelData.trusted = true;
-                    modelData.pair();
-                }
+                else
+                    BtConnect.start(modelData);
             }
             Btn {
                 visible: modelData.paired && !modelData.connected
