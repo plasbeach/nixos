@@ -43,10 +43,12 @@ ShellRoot {
         updates.start();
     }
 
-    // Colours of GTK, Qt, kitty, btop and Hyprland follow the profile
+    // Colours of GTK, Qt, kitty, btop and Hyprland follow the profile, and the
+    // terminals the font
     Connections {
         target: Theme
         function onPChanged() { applySoon.restart(); }
+        function onTerminalFontChanged() { applySoon.restart(); }
     }
     Timer {
         id: applySoon // once, after the last move in the colour picker
@@ -61,7 +63,7 @@ ShellRoot {
     }
     Process {
         id: applyTheme
-        command: ["beach-theme", Theme.file]
+        command: ["beach-theme", Theme.file, Theme.terminalFont]
     }
 
     // "Update ready" and "update failed" messages (modules/system.nix updates daily)
@@ -109,6 +111,7 @@ ShellRoot {
         }
         function logo(path: string): void { Config.set("widgets.control-center.image", path === "default" ? undefined : path); }
         function picture(path: string): void { Config.set("user.picture", path === "default" ? undefined : path); }
+        function font(name: string): void { Config.set("font.family", name === "default" ? undefined : name); }
         function cursor(theme: string, size: int): void {
             if (theme)
                 Config.set("cursor.theme", theme);

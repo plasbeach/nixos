@@ -74,6 +74,8 @@ let
       cava
       cliphist
       coreutils
+      fontconfig
+      gnugrep
       grim
       hyprpicker
       hyprsunset
@@ -144,6 +146,7 @@ let
       beach logo [file|default]     your own image on the bar, no file: choose it
       beach picture [file|default]  your user picture, the same way
       beach cursor [theme] [size]   mouse cursor, no theme: list them
+      beach font [name|default]     any installed font, no name: the ones to choose from
       beach dnd | awake             toggle do not disturb / keep awake
       beach bar                     hide or show the bar
       beach screen <on|off>
@@ -300,6 +303,19 @@ let
             "") beach-cursor list | jq -r '.[].name' ;;
             *[!0-9]*) call cursor "$2" "''${3:-0}" ;;
             *) call cursor "" "$2" ;; # only a size
+          esac
+          ;;
+        font)
+          case "''${2:-}" in
+            "") jq -r '.font.choices[]' "$ui/config.json" ;;
+            default) call font default ;;
+            *)
+              name=$(fc-list --format '%{family}\n' | tr ',' '\n' | grep -ixF -- "$2" | head -n 1) || {
+                echo "no font called \"$2\", see fc-list : family" >&2
+                exit 1
+              }
+              call font "$name"
+              ;;
           esac
           ;;
         close | mute | mic | dnd | awake | bar | nightlight | tutorial) call "$1" ;;
