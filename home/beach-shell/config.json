@@ -1,7 +1,16 @@
 {
   "profile": "plasbeach",
   "colors": {},
-  "font": { "family": "Gothic Terminal", "size": 18 },
+  "font": {
+    "family": "Gothic Terminal",
+    "size": 18,
+    "terminal": true,
+    "choices": [
+      "Gothic Terminal", "Departure Mono", "Monocraft", "Miracode",
+      "Terminus (TTF)", "JetBrains Mono", "Fira Code", "Hack",
+      "Fantasque Sans Mono", "SpaceMono Nerd Font", "Victor Mono", "DejaVu Sans Mono"
+    ]
+  },
   "look": {
     "radius": 10,
     "border": 2,

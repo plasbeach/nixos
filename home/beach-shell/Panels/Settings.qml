@@ -225,11 +225,15 @@ Panel {
                     onClicked: Ui.toggle("wallpaper")
                 }
             }
-            Number { name: "Text size"; key: "font.size"; from: 10; to: 24; unit: " px" }
             Number { name: "Rounding"; key: "look.radius"; from: 0; to: 24; unit: " px" }
             Number { name: "Border"; key: "look.border"; from: 0; to: 6; unit: " px" }
             Number { name: "Panel opacity"; key: "look.panelOpacity"; from: 0.5; to: 1; step: 0.01 }
             Choice { name: "Scanlines"; key: "look.scanlines"; options: [["On", true], ["Off", false]] }
+
+            Heading { text: "Font" }
+            FontPicker { width: parent.width }
+            Number { name: "Text size"; key: "font.size"; from: 10; to: 24; unit: " px" }
+            Choice { name: "Terminal"; key: "font.terminal"; options: [["Same font", true], ["Keep its own", false]] }
 
             Heading { text: "Mouse cursor" }
             CursorPicker { width: parent.width }

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""beach-theme <palette.json>: give the apps the colours of a profile.
+"""beach-theme <palette.json> [font]: give the apps the colours of a profile, and
+the terminals a font (none: the one of home/terminal.nix).
 
 Writes the colour files of GTK 3/4, KDE/Qt, kitty, alacritty, btop and
 Hyprland, then asks the running ones to reload. To theme another app, add a
@@ -192,7 +193,7 @@ def kde(c):
         )
 
 
-def kitty(c):
+def kitty(c, font):
     t = c["terminal"]
     lines = [
         f"background {t['background']}",
@@ -212,12 +213,14 @@ def kitty(c):
     for i, name in enumerate(ANSI):
         lines.append(f"color{i} {t['normal'][name]}")
         lines.append(f"color{i + 8} {t['bright'][name]}")
+    if font:
+        lines.append(f"font_family {font}")
     if write(CONFIG / "kitty/themes/beach.conf", "\n".join(lines) + "\n"):
         # the process is called .kitty-wrapped on NixOS
         run("pkill", "-USR1", "-u", str(os.getuid()), r"^(\.)?kitty(-wrapped)?$")
 
 
-def alacritty(c):
+def alacritty(c, font):
     t = c["terminal"]
 
     def table(name, items):
@@ -233,6 +236,8 @@ def alacritty(c):
         + table("normal", [(n, t["normal"][n]) for n in ANSI])
         + table("bright", [(n, t["bright"][n]) for n in ANSI])
     )
+    if font:
+        lines += ["[font.normal]", f"family = {json.dumps(font)}", ""]
     write(CONFIG / "alacritty/themes/beach.toml", "\n".join(lines))
     conf = CONFIG / "alacritty/alacritty.toml"
     old = read(conf)
@@ -288,13 +293,14 @@ def hyprland(c):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
     colours = json.loads(Path(sys.argv[1]).read_text())["dark"]
+    font = sys.argv[2] if len(sys.argv) == 3 else ""
     failed = False
     for app in (gtk, kde, kitty, alacritty, btop, hyprland):
         try:
-            app(colours)
+            app(colours, font) if app in (kitty, alacritty) else app(colours)
         except Exception as e:  # one app must not stop the others
             print(f"{app.__name__}: {e!r}", file=sys.stderr)
             failed = True
