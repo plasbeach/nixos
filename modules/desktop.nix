@@ -124,6 +124,10 @@ in
     };
   };
 
+  # Screen recording (Super+R): a helper with the right to read the screen from
+  # the graphics card, so it doesn't depend on what Hyprland lets apps capture
+  programs.gpu-screen-recorder.enable = config.desktop.shell == "beach";
+
   # ── Session services ──────────────────────────────────────────────────────
   security.polkit.enable = true; # the desktop shell is the polkit agent
   services.gnome.gnome-keyring.enable = true;
