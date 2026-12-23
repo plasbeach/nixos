@@ -22,6 +22,10 @@ hl.config({
 
     render = {
         direct_scanout = true,
+        -- When a window shrinks, the app redraws at its new size before the
+        -- animation is over. Scale that picture over the space still left,
+        -- instead of smearing the pixels of its edges.
+        expand_undersized_textures = false,
     },
 
     xwayland = {
