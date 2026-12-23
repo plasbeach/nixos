@@ -9,8 +9,22 @@ Row {
     property int gap: Config.data.bar.spacing
     spacing: gap
 
+    // What the center of the bar is lined up on: the workspaces, so that they
+    // don't move with the song title next to them, or else the whole list
+    readonly property int pivotIndex: items.findIndex(i => [].concat(i).includes("workspaces"))
+    property Item pivot: null
+    readonly property real middle: pivot ? pivot.x + pivot.width / 2 : width / 2
+
     Repeater {
         model: root.items
+        onItemAdded: (index, item) => {
+            if (index === root.pivotIndex)
+                root.pivot = item;
+        }
+        onItemRemoved: (index, item) => {
+            if (item === root.pivot)
+                root.pivot = null;
+        }
         Loader {
             required property var modelData
             anchors.verticalCenter: parent.verticalCenter

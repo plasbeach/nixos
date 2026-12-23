@@ -1,11 +1,11 @@
 import QtQuick
-import Quickshell.Services.Mpris
 import qs.Common
+import qs.Services
 import qs.Widgets
 
 Rectangle {
     id: root
-    readonly property var player: Mpris.players.values.find(p => p.isPlaying) ?? Mpris.players.values[0] ?? null
+    readonly property var player: Music.player
     visible: player !== null
     implicitHeight: 96
     radius: Theme.radius * 0.6
