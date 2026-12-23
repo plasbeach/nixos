@@ -116,6 +116,7 @@ ShellRoot {
                 Config.set("cursor.size", size);
         }
         function dnd(): void { Ui.dnd = !Ui.dnd; }
+        function bar(): void { Ui.barHidden = !Ui.barHidden; }
         function awake(): void { Ui.awake = !Ui.awake; }
         function nightlight(): void { NightLight.toggle(); }
         function record(mode: string): void { Recorder.toggle(mode); }

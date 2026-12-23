@@ -24,6 +24,7 @@ bind(mod .. " + V",           exec(sh.clipboard))
 bind(mod .. " + A",           exec(sh.control_center))   -- notifications
 bind(mod .. " + X",           exec(sh.system))
 bind(mod .. " + Z",           exec(sh.settings))
+bind(mod .. " + H",           exec(sh.bar))              -- hide / show the bar
 bind(mod .. " + L",           exec(sh.lock))
 bind(mod .. " + ALT + C",     exec(sh.session))
 bind(mod .. " + SHIFT + W",   exec(sh.wallpaper))

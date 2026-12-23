@@ -77,6 +77,7 @@ LazyLoader {
                 ["Super O", "copy text from the screen"],
                 ["Super Z", "settings, colours"],
                 ["Super F", "fractal wallpaper"],
+                ["Super H", "hide or show the bar"],
                 ["Super L", "lock"],
                 ["Super Alt C", "power off, log out"],
                 ["Ctrl Space", "keyboard US / Swiss"]

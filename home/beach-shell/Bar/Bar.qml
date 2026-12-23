@@ -10,6 +10,7 @@ PanelWindow {
     readonly property bool bottom: conf.position === "bottom"
     readonly property int gap: conf.floating ? conf.margin : 0
 
+    visible: !Ui.barHidden // the windows take its place
     WlrLayershell.namespace: "beach-bar"
     WlrLayershell.layer: WlrLayer.Top
     anchors {
