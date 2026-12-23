@@ -74,6 +74,7 @@ let
       cava
       cliphist
       coreutils
+      gpu-screen-recorder # its helper that reads the screen: modules/desktop.nix
       grim
       hyprpicker
       hyprsunset
@@ -92,7 +93,6 @@ let
           "deu"
         ];
       })
-      wf-recorder
       wl-clipboard
       zenity
     ];
@@ -186,23 +186,26 @@ let
         record) call record "''${2:-region}" ;;
         record-run) # run by the shell (Services/Recorder.qml), which stops it with SIGINT
           if [ "''${2:-region}" = full ]; then
-            where=(-o "''${3:?screen name}")
+            where=(-w "''${3:?screen name}")
           else
-            area=$(slurp) || exit 0
-            where=(-g "$area")
+            area=$(slurp -f "%wx%h+%x+%y") || exit 0
+            where=(-w region -region "$area")
           fi
           folder="''${XDG_VIDEOS_DIR:-$HOME/Videos}/Recordings"
           mkdir -p "$folder"
           file="$folder/$(date +%Y-%m-%d_%H-%M-%S).mp4"
           echo "beach-recording:$file"
-          # H.264 in yuv420p with even sizes plays everywhere, phones included
-          exec wf-recorder "''${where[@]}" -f "$file" -r 30 --audio=@DEFAULT_MONITOR@ \
-            -c libx264 -p preset=veryfast -p crf=22 -p color_range=tv -x yuv420p \
-            -F "crop=trunc(iw/2)*2:trunc(ih/2)*2,scale=out_range=limited"
+          # H.264 and AAC play everywhere, phones included
+          exec gpu-screen-recorder "''${where[@]}" -o "$file" -a default_output \
+            -k h264 -ac aac -fallback-cpu-encoding yes -v no \
+            2> "''${XDG_RUNTIME_DIR:?}/beach-record.log"
           ;;
-        record-done) # run by the shell: the file, and how wf-recorder ended
+        record-done) # run by the shell: the file, and how the recorder ended
           if [ "''${3:-0}" != 0 ] || [ ! -s "$2" ]; then
-            exec notify-send -a "Screen recorder" -i dialog-error "The recording failed" "beach log shows why"
+            log="$XDG_RUNTIME_DIR/beach-record.log"
+            why=$(grep -m 1 error "$log" || tail -n 1 "$log") || why=""
+            exec notify-send -a "Screen recorder" -i dialog-error "The recording failed" \
+              "$(printf %s "''${why:-No reason given}" | sed 's/&/\&amp;/g; s/</\&lt;/g')"
           fi
           case "$(notify-send -a "Screen recorder" -i video-x-generic -A open=Watch -A folder="Open folder" \
             "Recording saved" "$(basename "$2")")" in
