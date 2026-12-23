@@ -21,7 +21,9 @@ hl.layer_rule({
 
 hl.layer_rule({
     name  = "shell-blur",
-    match = { namespace = shell_surfaces },
+    -- not beach-bar: it is opaque, and with the moving fractal behind it the whole
+    -- screen would be blurred again on every frame
+    match = { namespace = shell_surfaces:gsub("%(bar|", "(", 1) },
     ignore_alpha = 0.5,
     blur         = true,
     blur_popups  = true,

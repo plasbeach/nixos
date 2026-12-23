@@ -19,9 +19,10 @@ Loader {
         readonly property var workspace: Hyprland.monitorFor(root.screen)?.activeWorkspace
         colors: Theme.fractal
         kind: Config.data.wallpaper.fractal
-        speed: Config.data.wallpaper.fractalSpeed
+        // the most the sliders allow, whatever was saved before: slow is smooth
+        speed: Math.min(0.4, Config.data.wallpaper.fractalSpeed)
         drift: Config.data.wallpaper.fractalAuto
-        driftSpeed: Config.data.wallpaper.fractalAutoSpeed
+        driftSpeed: Math.min(0.1, Config.data.wallpaper.fractalAutoSpeed)
         // No power wasted on what you can't see, or hardly see on battery
         paused: workspace?.hasFullscreen || (UPower.onBattery && workspace?.toplevels.values.length > 0)
         // each screen and each fractal remembers its place
