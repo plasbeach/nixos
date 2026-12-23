@@ -1,4 +1,5 @@
-// The music playing: title - artist. Click to pause, scroll for the previous or
+// The title of the music playing (and the artist with
+// `"media": { "artist": true }`). Click to pause, scroll for the previous or
 // next one, right click for the player in the control center. Small bars move with
 // the sound (`visualizer.bar`).
 import QtQuick
@@ -50,7 +51,7 @@ BarItem {
     Label {
         anchors.verticalCenter: parent.verticalCenter
         width: Math.min(implicitWidth, root.options.maxWidth ?? 300)
-        text: root.options.artist ?? true ? root.full : root.title
+        text: root.options.artist ? root.full : root.title
         color: root.tint
     }
 }
