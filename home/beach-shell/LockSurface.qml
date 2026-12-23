@@ -64,7 +64,46 @@ WlSessionLockSurface {
         height: width
     }
 
+    // What is playing: music, a video... (`lock.media`)
+    Row {
+        id: media
+        visible: root.conf.media && Music.playing && Music.title
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: entry.top
+        anchors.bottomMargin: 28
+        spacing: 16
+        Image {
+            visible: status === Image.Ready
+            // videos have wide pictures
+            width: Math.min(128, implicitHeight ? height * implicitWidth / implicitHeight : height)
+            height: 72
+            source: media.visible ? Music.player?.trackArtUrl ?? "" : ""
+            sourceSize.height: 144
+            fillMode: Image.PreserveAspectCrop
+            asynchronous: true
+        }
+        Column {
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 6
+            Label {
+                width: Math.min(implicitWidth, 480)
+                text: Music.title
+                color: Theme.primary
+                font.pixelSize: Math.round(Theme.size * 1.25)
+                wrapMode: Text.Wrap
+                maximumLineCount: 2
+            }
+            Label {
+                width: Math.min(implicitWidth, 480)
+                visible: text
+                text: [Music.artist, Music.player?.trackAlbum].filter(x => x).join(" - ")
+                color: Theme.dim
+            }
+        }
+    }
+
     Column {
+        id: entry
         anchors.horizontalCenter: parent.horizontalCenter
         y: parent.height - 220
         spacing: 14

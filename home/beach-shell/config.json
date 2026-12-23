@@ -53,7 +53,7 @@
   },
   "notifications": { "timeout": 6000, "width": 400, "max": 5, "position": "right" },
   "wallpaper": { "mode": "", "path": "", "directory": "~/Pictures/Wallpapers", "fractal": "mandelbrot", "fractalSpeed": 0.2, "fractalAuto": false, "fractalAutoSpeed": 0.04 },
-  "lock": { "logo": true, "logoSize": 360, "clockFormat": "HH:mm", "dateFormat": "dddd d MMMM" },
+  "lock": { "logo": true, "logoSize": 360, "media": true, "clockFormat": "HH:mm", "dateFormat": "dddd d MMMM" },
   "user": { "picture": "" },
   "idle": { "lock": 300, "screenOff": 1800, "sleep": 900 },
   "battery": { "low": 15, "critical": 5 },
