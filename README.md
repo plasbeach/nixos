@@ -4,7 +4,7 @@
 
 # plastic beach
 
-**My NixOS desktop: Hyprland, a desktop shell written from scratch, a wallpaper you can fall into, and purple everywhere.**
+**A NixOS desktop: Hyprland, a desktop shell written from scratch, a wallpaper you can fall into, and purple everywhere.**
 
 [Tour](#tour) · [Shortcuts](#shortcuts) · [Install](#install) · [Make it yours](#make-it-yours) · [How it works](#how-it-works)
 
@@ -19,16 +19,16 @@ USB key that installs all of it on an empty disk.
 
 ## Tour
 
-![A tour of the desktop: launcher, music player, control center, fractal wallpaper](docs/tour.webp)
-
-<sub>[The same as a video](docs/tour.mp4), sharper.</sub>
-
 ### A wallpaper you can fall into
 
 Hold click on the empty desktop and it dives in where you point, for as long as you hold. Right click
 comes back out. There are eight fractals, in the colours of the desktop, and an automatic zoom that goes on
-behind your windows. It is its own project too:
+behind your windows. Turn it on with *Fractal* in the settings (`Super+Z`). It is its own project too:
 [fractal-desktop](https://github.com/plasbeach/fractal-desktop).
+
+[![Zooming into the fractal wallpaper](docs/zoom.webp)](docs/zoom.mp4)
+
+<sub>Faster here than on the desktop. Click it for the video.</sub>
 
 ![The fractal options: eight fractals, automatic zoom, speeds](docs/fractals.webp)
 
@@ -88,17 +88,8 @@ On the touchpad with three fingers: left and right change desktop, up is fullscr
 > [!WARNING]
 > The installer erases the whole disk you pick.
 
-There is one installer per setup:
-
-| | `beach` | `generic` |
-|---|---|---|
-| for | plasbeach's laptop (Intel i5-1334U, Intel UHD, 32 GB) | **any other x86_64 PC, so probably yours** |
-| user | `plastic`, git identity, plasbeach avatar | your own user name, computer name, time zone |
-| [optional parts](features.nix) | all but OBS and Blender | the ones you pick in the installer |
-| starts with | the fractal wallpaper | a picture, and the keybind tutorial |
-| school things (Typst template, GeoGebra) | yes | no |
-| build the USB key | `nix build .#iso` | `nix build .#iso-generic` |
-| then, once booted | `sudo install-beach` | `sudo install-generic` |
+It works on any x86_64 PC that boots in UEFI mode. You choose your user name, the computer's name, the time zone
+and the [optional parts](features.nix) you want.
 
 **1. Make the USB key**, on any machine with Nix:
 
@@ -124,8 +115,6 @@ No ISO at hand? Any NixOS live USB works too:
 sudo nix --extra-experimental-features 'nix-command flakes' run github:plasbeach/nixos#install-generic
 ```
 
-(`#install-beach` for the other setup.)
-
 <details>
 <summary>What the installer does</summary>
 
@@ -143,10 +132,11 @@ Commit the new `hardware-configuration.nix` and `flake.lock` from `~/nixos` afte
 ```sh
 git clone https://github.com/plasbeach/nixos ~/nixos
 cd ~/nixos
-sudo nixos-generate-config --no-filesystems --show-hardware-config > hosts/beach/hardware-configuration.nix
+sudo nixos-generate-config --no-filesystems --show-hardware-config > hosts/generic/hardware-configuration.nix
+$EDITOR hosts/generic/local.nix    # your names and time zone, see settings.nix next to it
+git add hosts/generic
 nix flake lock
-sudo nixos-rebuild switch --flake .#beach
-# (generic: write hosts/generic/local.nix like the installer does, use hosts/generic and .#generic)
+sudo nixos-rebuild switch --flake .#generic
 ```
 
 </details>
@@ -158,10 +148,10 @@ sudo nixos-rebuild switch --flake .#beach
   explained in [home/beach-shell/README.md](home/beach-shell/README.md).
 - **Hyprland:** edit `home/hypr/config/*.lua` and rebuild. Check a change
   with `Hyprland --verify-config -c ~/.config/hypr/hyprland.lua`.
-- **Optional parts:** on the generic setup they are in `hosts/generic/local.nix`; flip one and rebuild. To add a
+- **Optional parts:** they are in `hosts/generic/local.nix`; flip one and rebuild. To add a
   new one: an entry in `features.nix` (the installer then asks for it), and `lib.mkIf config.features.<name>`
   (or `osConfig.features.<name>` in home/) where it is set up.
-- **Another desktop shell:** `desktop.shell = "noctalia";` in `hosts/beach/default.nix` goes to Noctalia. Its bar,
+- **Another desktop shell:** `desktop.shell = "noctalia";` in `hosts/generic/default.nix` goes to Noctalia. Its bar,
   plugin and settings are in `home/noctalia.nix`.
 
 The fish aliases for the everyday things:
@@ -185,12 +175,11 @@ flake.nix                 inputs: nixpkgs 26.11 (stable), nixpkgs-unstable (Noct
 assets/                   wallpaper, Gothic Terminal font, palettes/ (colour profiles), cursors/
 docs/                     pictures of this README
 features.nix              optional parts, one switch each (config.features.<name>)
-hosts/beach/              plasbeach's laptop: host entry, Intel bits, hardware-configuration.nix
-hosts/generic/            any PC: settings.nix + local.nix (written by the installer)
-installer/                USB installer ISOs (one per host) + install script
+hosts/generic/            the PC: settings.nix + local.nix (written by the installer)
+installer/                USB installer ISO + install script
 modules/
   features.nix            turns features.nix into NixOS options
-  disk.nix                disko Btrfs layout (both hosts)
+  disk.nix                disko Btrfs layout
   system.nix              boot (systemd-boot, plymouth, latest kernel), nix, locale, user
   hardware.nix            Intel GPU, bluetooth, power (ppd, intel-lpmd, ananicy-cpp), pipewire, printing/scanning
   networking.nix          NetworkManager (iwd backend, OpenVPN), firewall, resolved
@@ -210,20 +199,18 @@ home/
   noctalia/               drop config.toml and palettes/*.json here to make them declarative
   theming.nix             mouse cursor, adw-gtk3, breeze icons, KDE theme for Qt apps
   shell.nix terminal.nix apps.nix spicetify.nix git.nix
-  plasbeach.nix           beach only: git identity, Typst template, GeoGebra
 ```
 
 ### Wallpaper and font
 
-The `beach` desktop starts with a live fractal instead of a picture: hold click on
+The wallpaper is a picture or a live fractal (*Fractal* in the settings): hold click on
 the empty desktop to zoom in where you point, right click to zoom out. `Super+F` has
 its options: eight fractals, start over, automatic zoom. It follows the colour
 profile. `Super+Shift+W` puts a picture instead. It comes from
 [fractal-desktop](https://github.com/plasbeach/fractal-desktop).
 
-`assets/` holds the personal look: the *Home of the Postiers* wallpaper
-(3840×2400 webp, made from the 6400×4000 original) and the **Gothic Terminal** pixel font from the
-plasbeach repo. They are the defaults for:
+`assets/` holds the *Home of the Postiers* wallpaper
+(3840×2400 webp, made from the 6400×4000 original) and the **Gothic Terminal** pixel font. They are the defaults for:
 
 - the desktop shell: font + default wallpaper (also linked into `~/Pictures/Wallpapers`)
 - noctalia-greeter: font + login background
@@ -231,15 +218,13 @@ plasbeach repo. They are the defaults for:
 
 #### Logo
 
-The plasbeach logo (`assets/logo/plasbeach-logo.svg`) is on the lock screen, and its simplified
+The logo (`assets/logo/plasbeach-logo.svg`) is on the lock screen, and its simplified
 version (`plasbeach-logo-small.svg`) is the control center button of the bar. Both take the colours
 of the active profile. To put your own image on the bar: *Logo* in the settings (`Super+Z`), or
 `beach logo picture.png`. After 5 idle minutes the screen locks; it turns off after 30 minutes (Settings, or
 `idle` in `home/beach-shell/config.json`).
-The simplified one is also at the bottom of the login screen (noctalia-greeter), and it is your user
-picture: in the control center with the colours of the profile, and
-`plasbeach-avatar.png` on the login screen. Your own image of the bar replaces it in both places; for a
-different one: *Your picture* in the settings, or `beach picture me.jpg`.
+The simplified one is also at the bottom of the login screen (noctalia-greeter). Your user picture, in the
+control center and on the login screen: *Your picture* in the settings, or `beach picture me.jpg`.
 
 ### Colours
 
@@ -298,16 +283,6 @@ and noctalia-greeter come from nixos-unstable (overlay in `flake.nix`), because 
 uses features newer than the stable versions. When the next stable release is out (27.05),
 bump the two `26.11` in `flake.nix`.
 
-### Typst lesson template (beach only)
-
-`assets/typst/lesson-template` (HEIA-FR / HES-SO lecture notes) is installed as a
-local Typst package on the `beach` setup, so any document can use it:
-
-```typst
-#import "@local/lesson-template:0.1.0": *
-#show: lesson.with(title: "...", course: "...", date: datetime.today())
-```
-
 ### Notes
 
 - Kernel: `linuxPackages_latest`; switch to `linuxPackages` (LTS) if something breaks.
@@ -321,4 +296,3 @@ local Typst package on the `beach` setup, so any document can use it:
 - `intellij-idea` is the unified build (`idea-oss` is marked insecure in nixpkgs).
 - Spotify uses the plasbeach spicetify theme (`assets/spicetify/plasbeach`): Gothic Terminal headings, glow, scanlines.
 - Multipass isn't packaged in nixpkgs; use quickemu or virt-manager.
-- OBS and Blender are turned off on `beach`, in `hosts/beach/default.nix`.
