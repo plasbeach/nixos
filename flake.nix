@@ -78,6 +78,21 @@
 
       # user name, host name, time zone of the generic host (from the installer)
       genericSettings = import ./hosts/generic/settings.nix;
+
+      # The installer comes once per host: "beach" or "generic"
+      mkInstallerIso =
+        host:
+        nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit self inputs host; };
+          modules = [ ./installer/iso.nix ];
+        };
+      mkInstaller =
+        host:
+        import ./installer/package.nix {
+          inherit self inputs host;
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        };
     in
     {
       # plasbeach's laptop: user plastic, personal apps, Nextcloud, school stuff
@@ -94,18 +109,18 @@
         profile = "generic";
       };
 
-      # Bootable USB installer: `nix build .#iso`, then flash result/iso/*.iso
-      nixosConfigurations.installer = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit self inputs; };
-        modules = [ ./installer/iso.nix ];
-      };
+      # Bootable USB installers, one per host. Build one, flash result/iso/*.iso:
+      #   nix build .#iso           plasbeach's laptop (beach)
+      #   nix build .#iso-generic   anyone else (generic)
+      nixosConfigurations.installer = mkInstallerIso "beach";
+      nixosConfigurations.installer-generic = mkInstallerIso "generic";
       packages.x86_64-linux.iso = self.nixosConfigurations.installer.config.system.build.isoImage;
-      # from any NixOS live USB: sudo nix run github:plasbeach/nixos#install-beach
-      packages.x86_64-linux.install-beach = import ./installer/package.nix {
-        inherit self inputs;
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
-      };
+      packages.x86_64-linux.iso-generic =
+        self.nixosConfigurations.installer-generic.config.system.build.isoImage;
+      # The same two from any NixOS live USB:
+      #   sudo nix run github:plasbeach/nixos#install-beach (or #install-generic)
+      packages.x86_64-linux.install-beach = mkInstaller "beach";
+      packages.x86_64-linux.install-generic = mkInstaller "generic";
       # .vsix and .jar of the editor themes, to install by hand
       packages.x86_64-linux.editor-themes =
         nixpkgs.legacyPackages.x86_64-linux.callPackage ./assets/editor-themes

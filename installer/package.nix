@@ -1,9 +1,11 @@
-# The `install-beach` command. Built into the ISO, and also runnable from any
-# NixOS live USB: nix run github:plasbeach/nixos#install-beach
+# The `install-beach` and `install-generic` commands. Each is built into its own
+# ISO, and also runnable from any NixOS live USB:
+#   nix run github:plasbeach/nixos#install-beach (or #install-generic)
 {
   self,
   pkgs,
   inputs,
+  host, # the host it installs: "beach" or "generic"
 }:
 
 let
@@ -13,7 +15,7 @@ let
   );
 in
 pkgs.writeShellApplication {
-  name = "install-beach";
+  name = "install-${host}";
   runtimeInputs = with pkgs; [
     inputs.disko.packages.${pkgs.stdenv.hostPlatform.system}.disko
     git
@@ -26,8 +28,8 @@ pkgs.writeShellApplication {
     gnugrep
     nixos-install-tools
   ];
-  text = builtins.replaceStrings [ "@bundled@" "@features@" "@zoneinfo@" ]
-    [ "${self}" features "${pkgs.tzdata}/share/zoneinfo" ] (
-    builtins.readFile ./install-beach.sh
+  text = builtins.replaceStrings [ "@host@" "@bundled@" "@features@" "@zoneinfo@" ]
+    [ host "${self}" features "${pkgs.tzdata}/share/zoneinfo" ] (
+    builtins.readFile ./install.sh
   );
 }
