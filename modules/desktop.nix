@@ -14,7 +14,7 @@ let
   palette = builtins.fromJSON (builtins.readFile ../assets/palettes/plasbeach.json);
   cursor = (lib.importJSON ../home/beach-shell/config.json).cursor;
 
-  # noctalia-greeter with the plasbeach logo in place of the Noctalia logo
+  # noctalia-greeter with the simplified plasbeach logo in place of the Noctalia logo
   # (bottom of the login screen). A plain copy of the package with one asset
   # swapped, so nothing is rebuilt; store paths pointing at the original are
   # rewritten so the polkit sync action still matches.
@@ -27,7 +27,7 @@ let
         grep -rlIF ${pkgs.noctalia-greeter} $out | while read -r f; do
           substituteInPlace "$f" --replace-quiet ${pkgs.noctalia-greeter} $out
         done
-        cp ${../assets/logo/plasbeach-logo.svg} $out/share/noctalia-greeter/assets/noctalia.svg
+        cp ${../assets/logo/plasbeach-logo-small.svg} $out/share/noctalia-greeter/assets/noctalia.svg
       '';
 in
 
