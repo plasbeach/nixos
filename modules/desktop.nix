@@ -29,6 +29,25 @@ let
         done
         cp ${../assets/logo/plasbeach-logo-small.svg} $out/share/noctalia-greeter/assets/noctalia.svg
       '';
+
+  # The login screen's "Hyprland (uwsm-managed)" entry, with the start-up
+  # messages sent to the journal (journalctl -t hyprland-session). Printed on the
+  # bare console, they flash by at login and again when the session ends. Only
+  # this console's output moves: everything still runs as the same command.
+  quietSession = pkgs.writeShellScript "quiet-session" ''
+    printf '\033[?25l' # no blinking text cursor either
+    exec ${config.systemd.package}/bin/systemd-cat --identifier=hyprland-session -- \
+      ${pkgs.coreutils}/bin/env -u JOURNAL_STREAM "$@"
+  '';
+  hyprland-quiet-session = lib.hiPrio (
+    pkgs.runCommandLocal "hyprland-quiet-session" { } ''
+      entry=share/wayland-sessions/hyprland-uwsm.desktop
+      mkdir -p $out/share/wayland-sessions
+      sed 's|^Exec=|Exec=${quietSession} |' \
+        ${config.programs.hyprland.package}/$entry > $out/$entry
+      grep -q '^Exec=${quietSession} .*uwsm start' $out/$entry
+    ''
+  );
 in
 
 {
@@ -54,6 +73,9 @@ in
     withUWSM = true; # Hyprland is started through UWSM (systemd session)
     xwayland.enable = true;
   };
+  # Shadows Hyprland's own entry of the same name (the login screen looks in
+  # the system's share/wayland-sessions first)
+  environment.systemPackages = [ hyprland-quiet-session ];
 
   xdg.portal = {
     enable = true;
