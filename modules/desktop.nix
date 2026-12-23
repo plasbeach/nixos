@@ -14,6 +14,18 @@ let
   palette = builtins.fromJSON (builtins.readFile ../assets/palettes/plasbeach.json);
   cursor = (lib.importJSON ../home/beach-shell/config.json).cursor;
 
+  # Login screen: the logo as big as on the lock screen. The greeter only has a
+  # small one at the bottom, so it is drawn on the wallpaper, above the panel,
+  # on a soft dark spot. Sizes are for 3840x2400, twice the laptop's screen.
+  bigLogo = config.desktop.shell == "beach" && config.features.wallpaper;
+  loginWallpaper = pkgs.runCommandLocal "login-wallpaper.webp" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
+    magick ${wallpaper} \
+      \( -size 3840x2400 xc:none -fill '${palette.dark.surface}cc' -draw 'circle 1920,550 1920,130' \
+        -resize 25% -blur 0x40 -resize 400% \) -composite \
+      \( ${plasbeach}/share/plasbeach/logo.png -resize 660x660 \) \
+      -gravity north -geometry +0+210 -composite -quality 92 $out
+  '';
+
   # noctalia-greeter with the plasbeach logo in place of the Noctalia logo
   # (bottom of the login screen). A plain copy of the package with one asset
   # swapped, so nothing is rebuilt; store paths pointing at the original are
@@ -95,10 +107,12 @@ in
             shadow = "#000000";
           };
         wallpaper = lib.mkIf config.features.wallpaper {
-          path = wallpaper;
+          path = if bigLogo then loginWallpaper else wallpaper;
           fill_mode = "crop";
         };
+        hide_logo = bigLogo;
       };
+      clock.position = if bigLogo then "bottom-center" else "above-panel";
     };
   };
 

@@ -114,7 +114,7 @@ version (`plasbeach-logo-small.svg`) is the control center button of the bar. Bo
 of the active profile. To put your own image on the bar: *Logo* in the settings (`Super+Z`), or
 `beach logo picture.png`. After 5 idle minutes the screen locks; it turns off after 30 minutes (Settings, or
 `idle` in `home/beach-shell/config.json`).
-The same logo replaces the Noctalia logo at the bottom of the login screen (noctalia-greeter), and
+The same logo is on the login screen (noctalia-greeter), drawn on its wallpaper, and
 your user picture is the simplified one: in the control center with the colours of the profile, and
 `plasbeach-avatar.png` on the login screen. Your own image of the bar replaces it in both places; for a
 different one: *Your picture* in the settings, or `beach picture me.jpg`.
