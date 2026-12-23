@@ -1,22 +1,32 @@
 # Custom installer ISO: boots the NixOS live system with this repo on board
-# and an `install-beach` command that does the whole install.
-#   nix build .#iso   ->  result/iso/*.iso, flash with dd / Ventoy / Impression
+# and an `install-<host>` command that does the whole install.
+#   nix build .#iso           plasbeach's laptop, `install-beach`
+#   nix build .#iso-generic   any other PC, `install-generic`
+#   ->  result/iso/*.iso, flash with dd / Ventoy / Impression
 {
   self,
   lib,
   pkgs,
   modulesPath,
   inputs,
+  host,
   ...
 }:
 
 let
-  install-beach = import ./package.nix { inherit self pkgs inputs; };
+  installer = import ./package.nix {
+    inherit
+      self
+      pkgs
+      inputs
+      host
+      ;
+  };
 in
 {
   imports = [ (modulesPath + "/installer/cd-dvd/installation-cd-minimal.nix") ];
 
-  image.baseName = lib.mkForce "nixos-beach-installer";
+  image.baseName = lib.mkForce "nixos-${host}-installer";
 
   # same kernel as the installed system, so the laptop's wifi/GPU work
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -39,15 +49,15 @@ in
   console.keyMap = "us";
 
   environment.systemPackages = [
-    install-beach
+    installer
     pkgs.git
   ];
 
   services.getty.helpLine = lib.mkForce ''
 
-    ── beach installer ──────────────────────────────────────────
+    ── ${host} installer ──────────────────────────────────────────
     Wifi:     nmtui
-    Install:  sudo install-beach   (ERASES the disk you pick)
+    Install:  sudo install-${host}   (ERASES the disk you pick)
     ─────────────────────────────────────────────────────────────
   '';
 }

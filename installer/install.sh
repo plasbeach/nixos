@@ -1,16 +1,18 @@
 # One-shot installer. Runs from the custom ISO (or any NixOS live USB through
-# `nix run`). Asks plasbeach (the beach host) or generic (your own user and a
-# pick of the optional parts in features.nix), wipes the chosen disk, lays out
-# Btrfs with disko, and installs the flake.
+# `nix run`). Built once per host: install-beach sets up plasbeach's laptop,
+# install-generic asks for your own user and a pick of the optional parts in
+# features.nix. Then it wipes the chosen disk, lays out Btrfs with disko, and
+# installs the flake.
 
 REPO_URL="https://github.com/plasbeach/nixos"
+HOST="@host@" # beach or generic, set when the installer is built
 BUNDLED="@bundled@" # copy of the repo baked into the ISO
 FEATURES="@features@" # lines of "name<TAB>description", from features.nix
 
 bold() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 die() { printf '\033[31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 
-[ "$(id -u)" -eq 0 ] || die "run me as root: sudo install-beach"
+[ "$(id -u)" -eq 0 ] || die "run me as root: sudo install-$HOST"
 [ -d /sys/firmware/efi ] || die "not booted in UEFI mode; systemd-boot needs UEFI. Turn off legacy/CSM boot."
 
 bold "1/7 Network"
@@ -21,12 +23,6 @@ done
 echo "ok"
 
 bold "2/7 Setup"
-echo "  1) plasbeach  plasbeach's own laptop (user plastic, everything installed)"
-echo "  2) generic    your own user name, and you pick what gets installed"
-until [ "${choice:-}" = 1 ] || [ "${choice:-}" = 2 ]; do
-  read -rp "Which one? [1/2]: " choice
-done
-
 ask_yes() { # ask_yes "question" -> 0 for yes (the default), 1 for no
   local a
   read -rp "$1 [Y/n] " a
@@ -34,11 +30,10 @@ ask_yes() { # ask_yes "question" -> 0 for yes (the default), 1 for no
 }
 
 feature_lines=""
-if [ "$choice" = 1 ]; then
-  HOST="beach"
+if [ "$HOST" = beach ]; then
   USER_NAME="plastic"
+  echo "plasbeach's laptop (user $USER_NAME)"
 else
-  HOST="generic"
   until [[ "${USER_NAME:-}" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] && [ "$USER_NAME" != root ]; do
     read -rp "User name (lowercase, e.g. alex): " USER_NAME
   done
