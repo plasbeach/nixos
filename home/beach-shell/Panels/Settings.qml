@@ -292,6 +292,7 @@ Panel {
             Choice { name: "On the wallpaper"; key: "visualizer.desktop"; options: [["On", true], ["Off", false]] }
 
             Heading { text: "Behaviour" }
+            Choice { name: "On the lock screen"; key: "lock.media"; options: [["Show what is playing", true], ["Hide it", false]] }
             Number { name: "Lock after"; key: "idle.lock"; from: 0; to: 1800; step: 60; unit: " s" }
             Number { name: "Screen off after"; key: "idle.screenOff"; from: 0; to: 3600; step: 60; unit: " s" }
             Number { name: "Sleep on battery"; key: "idle.sleep"; from: 0; to: 3600; step: 60; unit: " s" }
