@@ -45,12 +45,12 @@ version; `rebuild` installs your changes (`git add` new files first).
 | record the screen | `Super+R` picks an area, `Super+Shift+R` takes the whole screen, `Super+R` again or a click on the red timer stops. With the computer's sound, in `~/Videos/Recordings` |
 | copy text from a picture or a video | `Super+O`, then select it (English, French, German; the list is `enableLanguages` in `home/beach-shell.nix`) |
 | change the night light | *Night light* in the settings, or `nightLight` in config.json: hours and warmth. The button in the control center turns it on or off until the next change |
-| see the music move | *Music visualizer* in the settings: on the bar, on the wallpaper. `cava.conf` has the finer settings |
+| see the music move | *Music visualizer* in the settings: on the bar (the `visualizer` widget), on the wallpaper. `cava.conf` has the finer settings |
 | change the battery messages and the sleep | `battery` (low and critical, in %) and `idle.sleep` (seconds without input, on battery only) in config.json. It doesn't sleep while music plays or the screen is recorded |
 | change a shortcut | `home/hypr/config/binds.lua` (and `Tutorial.qml` if it is in there) |
 
 Bar widgets: launcher, wallpaper, clock, agenda (next event), todo
-(open to-dos), workspaces, window-title, media (the music playing), cpu, cpu-temp, gpu-temp, ram, tray, notifications, network, bluetooth, volume,
+(open to-dos), workspaces, window-title, media (the song title, click for the player), visualizer (moves with the music), cpu, cpu-temp, gpu-temp, ram, tray, notifications, network, bluetooth, volume,
 brightness, battery, keyboard, control-center, settings, session, spacer.
 Icon names: <https://fonts.google.com/icons> (Sharp style).
 

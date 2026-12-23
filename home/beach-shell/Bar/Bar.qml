@@ -41,7 +41,7 @@ PanelWindow {
         Section {
             bar: root
             items: root.conf.center
-            anchors.horizontalCenter: parent.horizontalCenter
+            x: Math.round(parent.width / 2 - middle)
             height: parent.height
         }
         Section {

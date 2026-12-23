@@ -12,7 +12,7 @@ Panel {
     implicitHeight: Math.min(col.implicitHeight, 960)
 
     // Everything that can go on the bar
-    readonly property var allWidgets: ["launcher", "wallpaper", "clock", "agenda", "todo", "workspaces", "window-title", "media", "cpu", "cpu-temp", "gpu-temp", "ram", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery", "keyboard", "control-center", "settings", "session", "spacer"].concat(Object.keys(Config.data.custom).map(c => "custom:" + c))
+    readonly property var allWidgets: ["launcher", "wallpaper", "clock", "agenda", "todo", "workspaces", "window-title", "media", "visualizer", "cpu", "cpu-temp", "gpu-temp", "ram", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery", "keyboard", "control-center", "settings", "session", "spacer"].concat(Object.keys(Config.data.custom).map(c => "custom:" + c))
 
     component Line: Item {
         id: line

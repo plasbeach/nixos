@@ -19,15 +19,16 @@
     "radius": 0,
     "padding": 10,
     "spacing": 8,
-    "left": ["launcher", "wallpaper", "clock", "media"],
-    "center": [["workspaces"]],
-    "right": [["cpu-temp", "gpu-temp", "ram"], "tray", "notifications", "network", "volume", "battery", "control-center", "session"]
+    "left": ["launcher", "wallpaper", "clock", ["cpu-temp", "gpu-temp", "ram"]],
+    "center": ["media", ["workspaces"], "visualizer"],
+    "right": ["tray", "notifications", "network", "volume", "battery", "control-center", "session"]
   },
   "widgets": {
     "clock": { "format": "HH:mm dddd MM/dd/yy" },
     "workspaces": { "count": 3 },
     "window-title": { "maxWidth": 400 },
     "media": { "maxWidth": 300, "artist": false },
+    "visualizer": { "bars": 16 },
     "tray": { "themed": true },
     "control-center": { "image": "", "size": 28 },
     "cpu-temp": { "hot": 85 },
