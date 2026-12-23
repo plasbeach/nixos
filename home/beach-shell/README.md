@@ -42,6 +42,7 @@ version; `rebuild` installs your changes (`git add` new files first).
 | redraw the plasbeach cursors | `assets/cursors/plasbeach_cursors.py`: polygons, styles and the pixel pictures |
 | add a colour profile | a `.json` in `assets/palettes/` |
 | give another app the colours | a function in `scripts/theme.py` |
+| hide the bar | `Super+H`, again to bring it back (or `beach bar`). It is back at the next login |
 | record the screen | `Super+R` picks an area, `Super+Shift+R` takes the whole screen, `Super+R` again or a click on the red timer stops. With the computer's sound, in `~/Videos/Recordings` |
 | copy text from a picture or a video | `Super+O`, then select it (English, French, German; the list is `enableLanguages` in `home/beach-shell.nix`) |
 | change the night light | *Night light* in the settings, or `nightLight` in config.json: hours and warmth. The button in the control center turns it on or off until the next change |

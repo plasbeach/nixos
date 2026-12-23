@@ -18,6 +18,7 @@ Singleton {
     property real clickX: -1 // set by the widget during a click
     property bool dnd: false
     property bool awake: false
+    property bool barHidden: false // until the next login, see Bar/Bar.qml
 
     signal again // the open panel's shortcut was pressed again
     signal fractalHome // the fractal wallpaper goes back to its start

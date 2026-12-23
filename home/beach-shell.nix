@@ -145,6 +145,7 @@ let
       beach picture [file|default]  your user picture, the same way
       beach cursor [theme] [size]   mouse cursor, no theme: list them
       beach dnd | awake             toggle do not disturb / keep awake
+      beach bar                     hide or show the bar
       beach screen <on|off>
       beach tutorial                learn the keybinds (first login of generic)
       beach restart | log
@@ -301,7 +302,7 @@ let
             *) call cursor "" "$2" ;; # only a size
           esac
           ;;
-        close | mute | mic | dnd | awake | nightlight | tutorial) call "$1" ;;
+        close | mute | mic | dnd | awake | bar | nightlight | tutorial) call "$1" ;;
         restart) exec systemctl --user restart beach-shell.service ;;
         log) exec journalctl --user -u beach-shell.service -e "''${@:2}" ;;
         dev)
