@@ -109,6 +109,7 @@ Panel {
             }
         }
         Settings.Choice { name: "Automatic zoom"; key: "wallpaper.fractalAuto"; options: [["On", true], ["Off", false]] }
+        Settings.Choice { name: "Behind windows"; key: "wallpaper.fractalBehind"; options: [["Keep zooming", true], ["Pause", false]] }
         Settings.Number { name: "Automatic speed"; key: "wallpaper.fractalAutoSpeed"; from: 0.01; to: 0.1; step: 0.01 }
         Settings.Number { name: "Speed on click"; key: "wallpaper.fractalSpeed"; from: 0.02; to: 0.4; step: 0.02 }
         Label {

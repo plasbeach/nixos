@@ -5,7 +5,6 @@
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
-import Quickshell.Services.UPower
 import FractalDesktop as F
 import qs.Common
 
@@ -23,8 +22,9 @@ Loader {
         speed: Math.min(0.4, Config.data.wallpaper.fractalSpeed)
         drift: Config.data.wallpaper.fractalAuto
         driftSpeed: Math.min(0.1, Config.data.wallpaper.fractalAutoSpeed)
-        // No power wasted on what you can't see, or hardly see on battery
-        paused: workspace?.hasFullscreen || (UPower.onBattery && workspace?.toplevels.values.length > 0)
+        // Behind windows the automatic zoom goes on or waits, as chosen in the
+        // options. A fullscreen one hides all of it: no power wasted then
+        paused: workspace?.toplevels.values.some(t => !Config.data.wallpaper.fractalBehind || t.wayland?.fullscreen) ?? false
         // each screen and each fractal remembers its place
         stateFile: Quickshell.statePath(`fractal-${root.screen.name}-${kind}.json`)
         Connections {
