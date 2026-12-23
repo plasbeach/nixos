@@ -9,14 +9,14 @@ Two setups:
 |---|---|---|
 | machine | plasbeach's laptop (Intel i5-1334U, Intel UHD, 32 GB) | any x86_64 PC |
 | user | `plastic`, git identity, plasbeach avatar | your own user name, host name, time zone |
-| optional parts (`features.nix`) | all of them | the ones you pick in the installer |
+| optional parts (`features.nix`) | all but OBS and Blender | the ones you pick in the installer |
 | school stuff (Typst template, GeoGebra) | yes | no |
 
 The optional parts: the Postiers wallpaper, the plasbeach Firefox theme +
 purple DuckDuckGo, Spotify (spicetify theme), Nextcloud client, office apps,
 chat apps, extras (Bitwarden, qBittorrent, Meld), developer tools,
 virtualisation (Docker, virt-manager, Wine), gaming, fractals (Mandelbulb3D,
-runs on Wine). On the generic setup they are saved in
+runs on Wine), Steam, OBS, Blender, GIMP, and the phone link (KDE Connect). On the generic setup they are saved in
 `hosts/generic/local.nix`; flip one there and rebuild. To add a new
 one: an entry in `features.nix` (the installer then asks for it), and
 `lib.mkIf config.features.<name>` (or `osConfig.features.<name>` in home/)
@@ -141,6 +141,20 @@ kitty, alacritty, btop and Hyprland's borders (`~/.config/hypr/beach.lua`, read 
 colours (`home/spicetify.nix`, `modules/desktop.nix`). Drop another `.json` in
 `assets/palettes/` to add a profile.
 
+## Phone
+
+Install KDE Connect on the phone, open it on the same wifi, and pair it from the *Phone* button of
+the control center (`Super+A`).
+
+| | iPhone | Android |
+|---|---|---|
+| send files and the clipboard | yes, with the app open on the phone | yes |
+| phone notifications on the laptop | no, iOS doesn't let apps read them | yes |
+| works in the background | no, iOS stops it | yes |
+| photos over the cable, in Dolphin | yes, after *Trust* on the phone | yes, in file transfer mode |
+
+It opens ports 1714-1764 in the firewall. `phone = false;` under `features` removes it all.
+
 ## Firefox bookmarks in the launcher
 
 Type in the launcher as usual and matching Firefox bookmarks appear under the apps;
@@ -183,7 +197,8 @@ Every day (or at the next boot if the laptop was off), `nixos-upgrade.service` r
 `nix flake update` in `~/nixos` as you, then builds the new system and sets it as the
 default for the **next boot**: the running session is never touched. `git diff flake.lock`
 shows what was updated; commit it whenever. Logs: `journalctl -u nixos-upgrade`. Run it
-now with `sudo systemctl start nixos-upgrade`.
+now with `sudo systemctl start nixos-upgrade`. The desktop shell tells you when an update
+is ready to reboot into, or failed.
 
 The base is the stable release (nixos-26.11 + home-manager release-26.11). Noctalia
 and noctalia-greeter come from nixos-unstable (overlay in `flake.nix`), because the config
@@ -216,4 +231,4 @@ bump the two `26.11` in `flake.nix`.
 - `intellij-idea` is the unified build (`idea-oss` is marked insecure in nixpkgs).
 - Spotify uses the plasbeach spicetify theme (`assets/spicetify/plasbeach`): Gothic Terminal headings, glow, scanlines.
 - Multipass isn't packaged in nixpkgs; use quickemu or virt-manager.
-- Steam isn't installed; add `programs.steam.enable = true;` if you want it.
+- OBS and Blender are turned off on `beach`, in `hosts/beach/default.nix`.

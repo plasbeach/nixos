@@ -66,7 +66,10 @@ in
     ]
     ++ lib.optionals on.gaming [
       prismlauncher
-    ];
+    ]
+    ++ lib.optional on.obs obs-studio
+    ++ lib.optional on.blender blender
+    ++ lib.optional on.gimp gimp;
 
   # VS Code, plasbeach theme by default. Settings and other extensions are left
   # to VS Code itself, so both can be changed from the app.
@@ -84,6 +87,9 @@ in
       })
     ];
   };
+
+  # Phone link: runs in the background, pair the phone in kdeconnect-app
+  services.kdeconnect.enable = on.phone;
 
   services.nextcloud-client = lib.mkIf on.nextcloud {
     enable = true;

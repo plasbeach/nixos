@@ -44,4 +44,11 @@ PanelWindow {
         source: "Fractal.qml"
         onLoaded: item.screen = root.screen
     }
+    Loader {
+        active: Config.data.visualizer.desktop
+        source: "Visualizer.qml"
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+        height: parent.height * 0.25
+        onLoaded: item.screen = root.screen
+    }
 }

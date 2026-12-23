@@ -85,6 +85,54 @@ Column {
             on: Ui.awake
             onClicked: Ui.awake = !Ui.awake
         }
+        Tile {
+            width: parent.cell
+            icon: "nightlight"
+            title: "Night light"
+            sub: NightLight.on ? "warmer screen" : NightLight.conf.auto ? `from ${NightLight.conf.from}:00` : "off"
+            on: NightLight.on
+            onClicked: NightLight.toggle()
+        }
+        Tile {
+            width: parent.cell
+            icon: Recorder.recording ? "stop_circle" : "videocam"
+            title: Recorder.recording ? "Stop" : "Record"
+            sub: Recorder.recording ? Recorder.time : "pick an area"
+            on: Recorder.recording
+            onClicked: {
+                Ui.close();
+                Recorder.toggle("region");
+            }
+        }
+        Tile {
+            width: parent.cell
+            icon: "document_scanner"
+            title: "Copy text"
+            sub: "from the screen"
+            onClicked: {
+                Ui.close();
+                Quickshell.execDetached(["beach", "ocr"]);
+            }
+        }
+        Tile {
+            visible: Phone.available
+            width: parent.cell
+            icon: "smartphone"
+            title: Phone.name || "Phone"
+            sub: !Phone.name ? "not connected" : Phone.charge >= 0 ? `${Phone.charge}%` : "connected"
+            on: !!Phone.name
+            onClicked: {
+                Ui.launch(["kdeconnect-app"]);
+                Ui.close();
+            }
+            Timer {
+                running: Phone.available
+                interval: 10000
+                repeat: true
+                triggeredOnStart: true
+                onTriggered: Phone.refresh()
+            }
+        }
     }
 
     // ── Power profile ───────────────────────────────────────────────────

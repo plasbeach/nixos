@@ -1,4 +1,5 @@
-# Optional parts of the system. The beach host gets all of them; the generic
+# Optional parts of the system. The beach host gets all of them
+# but the ones turned off in hosts/beach/default.nix; the generic
 # host gets the ones picked in the installer (saved in hosts/generic/local.nix,
 # change them there and rebuild).
 #
@@ -45,6 +46,26 @@
   {
     name = "gaming";
     description = "Prism Launcher (Minecraft)";
+  }
+  {
+    name = "steam";
+    description = "Steam";
+  }
+  {
+    name = "obs";
+    description = "OBS Studio (streaming and recording)";
+  }
+  {
+    name = "blender";
+    description = "Blender (3D)";
+  }
+  {
+    name = "gimp";
+    description = "GIMP (pictures)";
+  }
+  {
+    name = "phone";
+    description = "the phone link (KDE Connect, for iPhone and Android)";
   }
   {
     name = "fractals";

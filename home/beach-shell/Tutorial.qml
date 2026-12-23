@@ -73,6 +73,8 @@ LazyLoader {
                 ["Super E", "files"],
                 ["Super V", "clipboard history"],
                 ["Print", "screenshot"],
+                ["Super R", "record the screen, or stop"],
+                ["Super O", "copy text from the screen"],
                 ["Super Z", "settings, colours"],
                 ["Super F", "fractal wallpaper"],
                 ["Super L", "lock"],
