@@ -1,22 +1,31 @@
 {
   "profile": "plasbeach",
   "colors": {},
-  "font": { "family": "Gothic Terminal", "size": 16 },
+  "font": {
+    "family": "Gothic Terminal",
+    "size": 18,
+    "terminal": true,
+    "choices": [
+      "Gothic Terminal", "Departure Mono", "Monocraft", "Miracode",
+      "Terminus (TTF)", "JetBrains Mono", "Fira Code", "Hack",
+      "Fantasque Sans Mono", "SpaceMono Nerd Font", "Victor Mono", "DejaVu Sans Mono"
+    ]
+  },
   "look": {
     "radius": 10,
     "border": 2,
-    "panelOpacity": 0.92,
+    "panelOpacity": 0.8,
     "scanlines": true,
     "animations": 180
   },
-  "cursor": { "theme": "plasbeach-neon", "size": 24 },
+  "cursor": { "theme": "plasbeach-neon", "size": 28 },
   "bar": {
     "position": "top",
     "height": 40,
-    "opacity": 1.0,
-    "floating": false,
+    "opacity": 0.8,
+    "floating": true,
     "margin": 8,
-    "radius": 0,
+    "radius": 30,
     "padding": 10,
     "spacing": 8,
     "left": ["launcher", "wallpaper", "clock", ["cpu-temp", "gpu-temp", "ram"]],
@@ -30,7 +39,7 @@
     "media": { "maxWidth": 300, "artist": false },
     "visualizer": { "bars": 16 },
     "tray": { "themed": true },
-    "control-center": { "image": "", "size": 28 },
+    "control-center": { "image": "", "size": 26 },
     "cpu-temp": { "hot": 85 },
     "gpu-temp": { "hot": 85 }
   },
@@ -57,6 +66,6 @@
   "user": { "picture": "" },
   "idle": { "lock": 300, "screenOff": 1800, "sleep": 900 },
   "battery": { "low": 15, "critical": 5 },
-  "nightLight": { "auto": true, "from": 20, "to": 7, "temperature": 4000 },
+  "nightLight": { "auto": false, "from": 20, "to": 7, "temperature": 4700 },
   "visualizer": { "bar": true, "desktop": false }
 }

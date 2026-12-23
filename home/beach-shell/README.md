@@ -38,6 +38,7 @@ version; `rebuild` installs your changes (`git add` new files first).
 | change the fractal | `Super+F`: which one, start over, automatic zoom and the speeds. Or `beach fractal star`, `beach fractal home`, `beach fractal auto`, and `wallpaper.fractal...` in config.json. The automatic zoom goes on behind windows unless *Behind windows* is on *Pause*, and always waits while one is fullscreen. The wallpaper is its own project, [fractal-desktop](https://github.com/plasbeach/fractal-desktop), updated with `nix flake update fractal-desktop` |
 | keep the apps' own colours in the tray | *App icons* in the settings, or `widgets.tray.themed` in config.json |
 | take the colours from the wallpaper | *From the wallpaper* in the settings, or `beach profile wallpaper` |
+| change the font | *Font* in the settings, `beach font "Fira Code"` (any installed font), or `font.family` in config.json. The terminals follow it unless *Terminal* is on *Keep its own*; they need a monospaced one. To add one to the list: its package in `fonts.packages` (`modules/desktop.nix`) and its name in `font.choices`. The login screen keeps Gothic Terminal |
 | change the mouse cursor | *Mouse cursor* in the settings, `beach cursor plasbeach-crystal 32`, or `cursor` in config.json. The four plasbeach ones (neon, crystal, diamond, pixel) follow the colours; any other theme put in `~/.local/share/icons` shows up too |
 | redraw the plasbeach cursors | `assets/cursors/plasbeach_cursors.py`: polygons, styles and the pixel pictures |
 | add a colour profile | a `.json` in `assets/palettes/` |

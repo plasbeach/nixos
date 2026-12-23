@@ -60,8 +60,14 @@ LazyLoader {
             event: "workspacev2"
         },
         {
+            title: "Set a window aside",
+            text: "The scratchpad is a hidden workspace that opens over the others. Put a window in it, then show or hide it:",
+            keys: [["Super Shift S", "put the window in it"], ["Super S", "show or hide it"]],
+            event: "activespecial"
+        },
+        {
             title: "Wifi, sound, notifications",
-            text: "All in the control center:",
+            text: "For the music player, click the song title on the bar. The rest is in the control center:",
             keys: [["Super A", "control center"]],
             panel: "control-center"
         },
@@ -73,7 +79,8 @@ LazyLoader {
                 ["Super E", "files"],
                 ["Super V", "clipboard history"],
                 ["Print", "screenshot"],
-                ["Super R", "record the screen, or stop"],
+                ["Super R", "record an area, or stop"],
+                ["Super Shift R", "record the whole screen"],
                 ["Super O", "copy text from the screen"],
                 ["Super Z", "settings, colours"],
                 ["Super F", "fractal wallpaper"],
@@ -169,7 +176,7 @@ LazyLoader {
         anchors { bottom: true; left: true }
         margins { bottom: 16; left: 16 }
         exclusiveZone: 0
-        implicitWidth: 480
+        implicitWidth: 30 * Theme.size
         implicitHeight: column.implicitHeight + 40
         color: "transparent"
 
@@ -238,7 +245,7 @@ LazyLoader {
                                 }
                             }
                             Label {
-                                x: 232
+                                x: 14.5 * Theme.size
                                 width: parent.width - x
                                 height: parent.height
                                 text: line.modelData[1]

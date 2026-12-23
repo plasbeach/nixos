@@ -168,6 +168,17 @@ in
       liberation_ttf
       open-sans
       cantarell-fonts
+      # to choose from in the settings (font.choices in home/beach-shell/config.json)
+      departure-mono
+      fantasque-sans-mono
+      fira-code
+      hack-font
+      jetbrains-mono
+      miracode
+      monocraft
+      nerd-fonts.space-mono
+      terminus_font_ttf
+      victor-mono
     ];
     fontconfig.defaultFonts = {
       sansSerif = [ "Noto Sans" ];

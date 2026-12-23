@@ -28,6 +28,8 @@ Singleton {
     readonly property list<color> fractal: [surface, secondary, primary, tertiary, text]
 
     readonly property string font: Config.data.font.family
+    // for the terminals; empty: the one of home/terminal.nix
+    readonly property string terminalFont: Config.data.font.terminal && font !== Config.defaults.font?.family ? font : ""
     readonly property string iconFont: "Material Symbols Sharp"
     readonly property int size: Config.data.font.size
     readonly property int radius: Config.data.look.radius
