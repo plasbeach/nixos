@@ -109,8 +109,8 @@ Panel {
             }
         }
         Settings.Choice { name: "Automatic zoom"; key: "wallpaper.fractalAuto"; options: [["On", true], ["Off", false]] }
-        Settings.Number { name: "Automatic speed"; key: "wallpaper.fractalAutoSpeed"; from: 0.05; to: 0.6; step: 0.05 }
-        Settings.Number { name: "Speed on click"; key: "wallpaper.fractalSpeed"; from: 0.2; to: 1.5; step: 0.1 }
+        Settings.Number { name: "Automatic speed"; key: "wallpaper.fractalAutoSpeed"; from: 0.01; to: 0.6; step: 0.01 }
+        Settings.Number { name: "Speed on click"; key: "wallpaper.fractalSpeed"; from: 0.05; to: 1.5; step: 0.05 }
         Label {
             text: "Hold click on the empty desktop to zoom in, right click to zoom out"
             color: Theme.dim
