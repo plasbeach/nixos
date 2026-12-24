@@ -78,6 +78,7 @@ Panel {
             glyph: modelData.glyph ?? ""
             title: modelData.title
             sub: modelData.sub ?? ""
+            titleSize: Math.round(Theme.size * 1.2)
             selected: index === list.currentIndex
             onHovered: list.currentIndex = index
             onClicked: root.run(modelData)

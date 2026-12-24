@@ -9,6 +9,7 @@ Rectangle {
     property string glyph: "" // a character shown as the icon (emoji)
     property string title: ""
     property string sub: ""
+    property int titleSize: Theme.size
     property bool selected: false
     property bool strong: false
     default property alias extra: right.data
@@ -67,6 +68,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         width: Math.min(implicitWidth, right.x - x - 12)
         text: root.title
+        font.pixelSize: root.titleSize
         color: root.selected || root.strong ? Theme.hoverText : Theme.text
     }
     Label {

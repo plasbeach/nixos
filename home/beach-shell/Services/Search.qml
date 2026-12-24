@@ -1,5 +1,6 @@
 pragma Singleton
-// What the launcher finds. A result: { title, sub, icon | image, run() }
+// What the launcher finds. A result: { title, icon | image, run() }, and
+// `sub` for a small text on the right (apps show only their name)
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -49,7 +50,6 @@ Singleton {
                 continue;
             out.push({
                 title: app.name,
-                sub: app.genericName || app.comment || "",
                 image: Quickshell.iconPath(app.icon, true),
                 icon: "apps",
                 score: s + Math.min(15, usage[app.id] ?? 0),
