@@ -13,6 +13,7 @@
     ../../modules/desktop.nix
     ../../modules/packages.nix
     ../../modules/firefox-theme.nix
+    ../../modules/firefox-endotitre.nix
     ../../modules/virtualisation.nix
     ../../modules/fractals.nix
     ../../modules/snapshots.nix

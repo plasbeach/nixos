@@ -269,6 +269,12 @@ Type in the launcher as usual and matching Firefox bookmarks appear under the ap
 `places.sqlite`, so it works with Firefox open or closed, and refreshes when
 the bookmarks change.
 
+### Endotitre in Firefox
+
+On `beach` only, Firefox starts on [Endotitre](https://www.plasbea.ch/endotitre/) and opens it in every
+new tab, already loaded in the background. Private windows keep Firefox's own page. To go back to the
+Firefox page, remove `firefox-endotitre.nix` from `hosts/beach/default.nix`.
+
 ### Automatic updates
 
 Every day (or at the next boot if the laptop was off), `nixos-upgrade.service` runs

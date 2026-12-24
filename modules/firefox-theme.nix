@@ -9,7 +9,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 
@@ -19,11 +18,6 @@ in
 {
   config = lib.mkIf config.features.firefoxTheme {
     programs.firefox = {
-      # autoconfig needs to reach Firefox internals (AddonManager)
-      package = pkgs.firefox.override {
-        extraAutoConfig = ''pref("general.config.sandbox_enabled", false);'';
-      };
-
       autoConfig = ''
         // plasbeach theme
         const plasbeachLog = (e) => Services.console.logStringMessage("plasbeach theme: " + e);
