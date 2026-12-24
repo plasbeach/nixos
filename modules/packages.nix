@@ -26,6 +26,13 @@ in
 {
   programs.firefox = {
     enable = true;
+    # autoconfig (firefox-theme.nix, firefox-endotitre.nix) needs to reach
+    # Firefox internals
+    package = lib.mkIf (config.programs.firefox.autoConfig != "") (
+      pkgs.firefox.override {
+        extraAutoConfig = ''pref("general.config.sandbox_enabled", false);'';
+      }
+    );
     policies.SearchEngines = lib.mkIf config.features.firefoxTheme {
       Add = [
         {
