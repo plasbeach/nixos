@@ -1,8 +1,8 @@
 # The school's VPN (HEFR, vpn.hefr.ch), only on plasbeach's own machine.
 #
 # It is a Cisco Secure Client VPN: openconnect speaks its protocol, and the
-# login is the Microsoft 365 one (with the second factor) in a small window.
-# Nothing personal is stored here, the account is typed in that window.
+# login is the Microsoft 365 one (with the second factor) in the browser, after
+# "Login" in the small window. Nothing personal is stored here.
 #
 #   hefr-vpn          connect, or disconnect when connected
 #   hefr-vpn up | down | status
@@ -12,6 +12,8 @@ let
   id = "hefr";
   uuid = "c0a7f1e4-5d0b-4c55-9f0e-6b1d2a7e83c9";
   gateway = "vpn.hefr.ch";
+  # the server refuses the plugin's own name, but takes openconnect's
+  useragent = "AnyConnect-compatible OpenConnect VPN Agent";
   service = "org.freedesktop.NetworkManager.openconnect";
 
   hefr-vpn = pkgs.writeShellApplication {
@@ -35,6 +37,7 @@ let
         answer=$(printf '%s\n' \
           DATA_KEY=gateway DATA_VAL=${gateway} \
           DATA_KEY=protocol DATA_VAL=anyconnect \
+          DATA_KEY=useragent 'DATA_VAL=${useragent}' \
           DONE QUIT |
           ${pkgs.networkmanager-openconnect}/libexec/nm-openconnect-auth-dialog \
             -u ${uuid} -n HEFR -s ${service} -i) || true
@@ -82,7 +85,7 @@ in
       };
       vpn = {
         service-type = service;
-        inherit gateway;
+        inherit gateway useragent;
         protocol = "anyconnect";
         # asked at each login, never saved
         cookie-flags = 2;
