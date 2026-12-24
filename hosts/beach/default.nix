@@ -14,6 +14,7 @@
     ../../modules/packages.nix
     ../../modules/firefox-theme.nix
     ../../modules/firefox-endotitre.nix
+    ../../modules/firefox-no-history.nix
     ../../modules/virtualisation.nix
     ../../modules/fractals.nix
     ../../modules/snapshots.nix

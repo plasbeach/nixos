@@ -275,6 +275,12 @@ On `beach` only, Firefox starts on [Endotitre](https://www.plasbea.ch/endotitre/
 new tab, already loaded in the background. Private windows keep Firefox's own page. To go back to the
 Firefox page, remove `firefox-endotitre.nix` from `hosts/beach/default.nix`.
 
+### No history in Firefox
+
+On `beach` only, Firefox doesn't remember visited pages, downloads, searches or form entries. Cookies,
+logins and bookmarks stay. History from before is not deleted: `Ctrl+Shift+Del` does that. Firefox Sync still
+works, and history synced from other devices isn't saved here either. To turn history back on, remove `firefox-no-history.nix` from `hosts/beach/default.nix`.
+
 ### Automatic updates
 
 Every day (or at the next boot if the laptop was off), `nixos-upgrade.service` runs
