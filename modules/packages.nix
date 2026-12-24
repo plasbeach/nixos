@@ -96,6 +96,7 @@ in
 
     # network / security
     nmap
+    openvpn # also in NetworkManager, see networking.nix
     openssh
     dig
   ];
