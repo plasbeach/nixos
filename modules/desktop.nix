@@ -30,23 +30,30 @@ let
         cp ${../assets/logo/plasbeach-logo-small.svg} $out/share/noctalia-greeter/assets/noctalia.svg
       '';
 
-  # The login screen's "Hyprland (uwsm-managed)" entry, with the start-up
-  # messages sent to the journal (journalctl -t hyprland-session). Printed on the
-  # bare console, they flash by at login and again when the session ends. Only
-  # this console's output moves: everything still runs as the same command.
+  # The sessions of the login screen, without any text on the bare console: it
+  # would flash by at login and again when the session ends or at shutdown.
+  # - "Hyprland (uwsm-managed)" sends its start-up messages to the journal
+  #   (journalctl -t hyprland-session). Only the output moves: everything still
+  #   runs as the same command.
+  # - plain "Hyprland" is hidden from the list: it logs to the console and starts
+  #   without the desktop shell. The file stays, uwsm reads the command from it.
   quietSession = pkgs.writeShellScript "quiet-session" ''
     printf '\033[?25l' # no blinking text cursor either
     exec ${config.systemd.package}/bin/systemd-cat --identifier=hyprland-session -- \
       ${pkgs.coreutils}/bin/env -u JOURNAL_STREAM "$@"
   '';
-  hyprland-quiet-session = lib.hiPrio (
-    pkgs.runCommandLocal "hyprland-quiet-session" { } ''
-      entry=share/wayland-sessions/hyprland-uwsm.desktop
-      mkdir -p $out/share/wayland-sessions
-      sed 's|^Exec=|Exec=${quietSession} |' \
-        ${config.programs.hyprland.package}/$entry > $out/$entry
-      grep -q '^Exec=${quietSession} .*uwsm start' $out/$entry
-    ''
+  quietSessions = lib.hiPrio (
+    pkgs.runCommandLocal "hyprland-quiet-sessions"
+      { passthru.providedSessions = [ "hyprland" "hyprland-uwsm" ]; }
+      ''
+        from=${config.programs.hyprland.package}/share/wayland-sessions
+        to=$out/share/wayland-sessions
+        mkdir -p $to
+        sed 's|^Exec=|Exec=${quietSession} |' $from/hyprland-uwsm.desktop > $to/hyprland-uwsm.desktop
+        grep -q '^Exec=${quietSession} .*uwsm start' $to/hyprland-uwsm.desktop
+        sed '/^\[Desktop Entry\]/a NoDisplay=true' $from/hyprland.desktop > $to/hyprland.desktop
+        grep -q '^NoDisplay=true' $to/hyprland.desktop
+      ''
   );
 in
 
@@ -73,9 +80,9 @@ in
     withUWSM = true; # Hyprland is started through UWSM (systemd session)
     xwayland.enable = true;
   };
-  # Shadows Hyprland's own entry of the same name (the login screen looks in
-  # the system's share/wayland-sessions first)
-  environment.systemPackages = [ hyprland-quiet-session ];
+  # In place of Hyprland's own entries, in both places the login screen looks
+  environment.systemPackages = [ quietSessions ];
+  services.displayManager.sessionPackages = lib.mkForce [ quietSessions ];
 
   xdg.portal = {
     enable = true;
