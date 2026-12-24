@@ -35,7 +35,7 @@ in
       pavucontrol
       qview
       simple-scan
-
+      openvpn
       # media
       vlc
     ]
@@ -54,7 +54,7 @@ in
       meld
     ]
     ++ lib.optionals on.dev [
-      intellij # unified IntelliJ, free tier = old Community (idea-oss is marked insecure)
+      intellij
       python3
       gcc
       gnumake
