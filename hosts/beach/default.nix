@@ -10,6 +10,7 @@
     ../../modules/system.nix
     ../../modules/hardware.nix
     ../../modules/networking.nix
+    ../../modules/hefr-vpn.nix
     ../../modules/desktop.nix
     ../../modules/packages.nix
     ../../modules/firefox-theme.nix

@@ -183,6 +183,7 @@ modules/
   system.nix              boot (systemd-boot, plymouth, latest kernel), nix, locale, user
   hardware.nix            Intel GPU, bluetooth, power (ppd, intel-lpmd, ananicy-cpp), pipewire, printing/scanning
   networking.nix          NetworkManager (iwd backend, OpenVPN), firewall, resolved
+  hefr-vpn.nix            the school VPN (openconnect), `hefr-vpn` command, only on beach
   desktop.nix             Hyprland + UWSM, noctalia-greeter (greetd), portals, keyring, fonts
   packages.nix            system CLI tools
   virtualisation.nix      docker, libvirt/virt-manager, quickemu, wine
