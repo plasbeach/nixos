@@ -15,7 +15,7 @@
 ![The desktop: three terminals over a fractal wallpaper](docs/desktop.webp)
 
 One repo holds the whole system: the desktop, the apps and their themes, the login screen, and a
-USB key that installs all of it on an empty disk.
+USB key that installs all of it, on a whole disk or on one partition.
 
 ## Tour
 
@@ -86,7 +86,7 @@ On the touchpad with three fingers: left and right change desktop, up is fullscr
 ## Install
 
 > [!WARNING]
-> The installer erases the whole disk you pick.
+> The installer erases what you pick: a whole disk, or one partition of it.
 
 It works on any x86_64 PC that boots in UEFI mode. You choose your user name, the computer's name, the time zone
 and the [optional parts](features.nix) you want.
@@ -104,7 +104,7 @@ sudo dd if=result/iso/nixos-generic-installer.iso of=/dev/sdX bs=4M status=progr
 
 ```sh
 nmtui                   # connect to wifi
-sudo install-generic    # your name, the parts you want, the disk -> installs
+sudo install-generic    # your name, the parts you want, the disk or partition -> installs
 ```
 
 **3. Reboot and log in.** The config is in `~/nixos`.
@@ -116,12 +116,30 @@ sudo nix --extra-experimental-features 'nix-command flakes' run github:plasbeach
 ```
 
 <details>
+<summary>Next to another system (one partition)</summary>
+
+Pick *One partition* when the installer asks. The disk must be GPT, and the partition at least 30 GB (60 or more
+is comfortable). To make one, shrink the other system from its own tools, then add a partition in the free space
+with `sudo cfdisk /dev/<disk>` on the USB key.
+
+Only that partition is erased. It becomes two: 1 GiB to boot from and the rest for the system, so the boot files
+of the other system are never written to. This one starts first afterwards. For the other one, open the boot
+menu of the firmware while the computer starts (often F12, F9 or Esc).
+
+Shut the other system down fully before installing, no hibernation or Windows fast startup. To install again
+over an earlier try, pick its big partition (`disk-main-root`): both are used again. Only one install of this config
+can be on a computer at a time.
+
+</details>
+
+<details>
 <summary>What the installer does</summary>
 
 It first fetches the latest version of this repo from GitHub (public, no login; falls back to the copy on
-the key when offline), so an old USB key still installs the current config. It then partitions the disk
-with disko (`modules/disk.nix`: 1 GiB EFI + Btrfs with `@ @home @nix @log @cache @snapshots`, zstd), puts the
-repo in `~/nixos`, generates `hardware-configuration.nix`, runs `nixos-install`, and asks for your password.
+the key when offline), so an old USB key still installs the current config. It then partitions the disk, or splits
+the partition you picked, with the layout of `modules/disk.nix` (disko: 1 GiB EFI + Btrfs with
+`@ @home @nix @log @cache @snapshots`, zstd), puts the repo in `~/nixos`, generates `hardware-configuration.nix`,
+runs `nixos-install`, and asks for your password.
 Commit the new `hardware-configuration.nix` and `flake.lock` from `~/nixos` afterwards.
 
 </details>

@@ -57,7 +57,7 @@ in
 
     ── ${host} installer ──────────────────────────────────────────
     Wifi:     nmtui
-    Install:  sudo install-${host}   (ERASES the disk you pick)
+    Install:  sudo install-${host}   (on a whole disk or one partition, which it ERASES)
     ─────────────────────────────────────────────────────────────
   '';
 }
