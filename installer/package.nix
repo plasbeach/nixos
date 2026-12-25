@@ -23,6 +23,9 @@ pkgs.writeShellApplication {
     gnutar
     gzip
     util-linux
+    gptfdisk
+    systemd # udevadm
+    gawk
     coreutils
     findutils
     gnugrep
