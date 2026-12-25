@@ -157,6 +157,11 @@ if [ -n "${fresh_git:-}" ]; then
   git -C "$work" add -A
 fi
 
+# An older disk.nix would ignore the partition and take its default disk.
+if [ "$where" = 2 ] && ! grep -q '^  root ? null,$' "$work/modules/disk.nix"; then
+  die "this copy of the config can't install on one partition yet, nothing touched"
+fi
+
 bold "5/7 Partitioning + Btrfs subvolumes (disko)"
 if [ "$where" = 1 ]; then
   disko --mode destroy,format,mount --yes-wipe-all-disks \
