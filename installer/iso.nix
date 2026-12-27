@@ -30,6 +30,9 @@ in
 
   # same kernel as the installed system, so the laptop's wifi/GPU work
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  # The live system turns ZFS on by default, but its module often doesn't support
+  # the newest kernel yet and then the ISO doesn't build. The install is Btrfs.
+  boot.supportedFilesystems.zfs = lib.mkForce false;
   hardware.enableRedistributableFirmware = true;
 
   # NetworkManager (nmtui) with iwd, same as the installed system.
