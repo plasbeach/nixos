@@ -67,5 +67,6 @@
   "idle": { "lock": 300, "screenOff": 1800, "sleep": 900 },
   "battery": { "low": 15, "critical": 5 },
   "nightLight": { "auto": false, "from": 20, "to": 7, "temperature": 4700 },
+  "leds": { "style": "gradient", "brightness": 100 },
   "visualizer": { "bar": true, "desktop": false }
 }

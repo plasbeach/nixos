@@ -206,6 +206,7 @@ modules/
   packages.nix            system CLI tools
   virtualisation.nix      docker, libvirt/virt-manager, quickemu, wine
   fractals.nix            Mandelbulb3D and Wine
+  leds.nix                OpenRGB: fan and case lights in the profile's colours, only on beach
   snapshots.nix           snapper (only when / is Btrfs)
 pkgs/mandelbulb3d.nix     Mandelbulb3D wrapped with Wine (files in ~/.local/share/mandelbulb3d)
 home/
@@ -267,6 +268,16 @@ kitty, alacritty, btop and Hyprland's borders (`~/.config/hypr/beach.lua`, read 
 `home/hypr/config/colors.lua`). Spotify and the login screen keep the default profile's
 colours (`home/spicetify.nix`, `modules/desktop.nix`). Drop another `.json` in
 `assets/palettes/` to add a profile.
+
+### Fan and case lights
+
+On `beach` only, the LEDs [OpenRGB](https://openrgb.org) can control (fans, motherboard, memory, graphics
+card, keyboard) take the colours of the profile, and change with it. *Fan and case lights* in the settings:
+a gradient, one colour, off, or leave them to the OpenRGB app.
+
+A fan header can't tell how many LEDs are plugged into it, so 80 are lit. If the end of a longer chain stays
+dark, set the real number in the OpenRGB app (*Edit zone* on the header). To have this on another host, add
+`../../modules/leds.nix` to its imports.
 
 ### Phone
 
