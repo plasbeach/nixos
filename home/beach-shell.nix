@@ -48,6 +48,16 @@ let
     '';
   };
 
+  # The LEDs of the computer, when modules/leds.nix is there
+  leds = osConfig.services.hardware.openrgb.enable;
+  beach-leds = pkgs.writeShellApplication {
+    name = "beach-leds";
+    runtimeInputs = [ (pkgs.python3.withPackages (p: [ p.openrgb-python ])) ];
+    text = ''
+      exec python3 ${./beach-shell/scripts/leds.py} "$@"
+    '';
+  };
+
   # Python with what scripts/agenda.py needs (calendars and to-dos)
   beach-agenda = pkgs.writeShellApplication {
     name = "beach-agenda";
@@ -97,7 +107,8 @@ let
       })
       wl-clipboard
       zenity
-    ];
+    ]
+    ++ lib.optional leds beach-leds;
     text = ''
       export BEACH_LOGO="${plasbeach}/share/plasbeach/logo.svg"
       export BEACH_LOGO_SMALL="${plasbeach}/share/plasbeach/logo-small.svg"
@@ -117,6 +128,7 @@ let
       export BEACH_EMOJI="${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
       # Keybind tutorial on the first login, for people new to this setup
       export BEACH_TUTORIAL="${lib.optionalString (profile == "generic") "1"}"
+      export BEACH_LEDS="${lib.optionalString leds "1"}"
       export BEACH_PHONE="${lib.optionalString osConfig.features.phone "1"}"
       # The shell draws everything itself: no KDE platform theme needed
       export QT_QPA_PLATFORMTHEME="" QT_STYLE_OVERRIDE=""
@@ -139,6 +151,8 @@ let
       beach record [region|full]    record the screen with its sound, again to stop
       beach ocr                     copy the text in an area of the screen
       beach nightlight              warmer screen on/off
+      beach leds [style]            fan lights: gradient, solid, off, manual
+                                    (the OpenRGB app), no style: set them again
       beach color                   pick a colour, copied as #rrggbb
       beach profile <name>          colour profile (assets/palettes, custom, wallpaper)
       beach wallpaper <file|fractal>
@@ -268,6 +282,12 @@ let
             esac
           fi
           ;;
+        leds)
+          case "''${2:-}" in
+            "" | gradient | solid | off | manual) call leds "''${2:-}" ;;
+            *) usage >&2; exit 1 ;;
+          esac
+          ;;
         toggle) call toggle "''${2:?panel name}" "''${3:-}" ;;
         volume | brightness | profile | fractal) call "$1" "''${2:?value}" ;;
         wallpaper)
@@ -393,7 +413,9 @@ in
           (lib.getExe pkgs.swayidle)
           "-w"
           "before-sleep '${lib.getExe beach} lock'"
-          "after-resume '${lib.getExe beach} screen on'"
+          "after-resume '${lib.getExe beach} screen on${
+            lib.optionalString leds "; ${lib.getExe beach} leds" # some forget their colour
+          }'"
           "lock '${lib.getExe beach} lock'"
         ];
         Restart = "on-failure";

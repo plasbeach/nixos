@@ -17,6 +17,7 @@
     ../../modules/firefox-endotitre.nix
     ../../modules/virtualisation.nix
     ../../modules/fractals.nix
+    ../../modules/leds.nix
     ../../modules/snapshots.nix
   ];
 

@@ -291,6 +291,10 @@ Panel {
             Number { name: "To"; key: "nightLight.to"; from: 0; to: 23; unit: ":00" }
             Number { name: "Warmth"; key: "nightLight.temperature"; from: 2500; to: 6000; step: 100; unit: " K" }
 
+            Heading { visible: Leds.available; text: "Fan and case lights" }
+            Choice { visible: Leds.available; name: "Lights"; key: "leds.style"; options: [["Gradient", "gradient"], ["One colour", "solid"], ["Off", "off"], ["OpenRGB app", "manual"]] }
+            Number { visible: Leds.available; name: "Brightness"; key: "leds.brightness"; from: 5; to: 100; step: 5; unit: "%" }
+
             Heading { text: "Music visualizer" }
             Choice { name: "On the bar"; key: "visualizer.bar"; options: [["On", true], ["Off", false]] }
             Choice { name: "On the wallpaper"; key: "visualizer.desktop"; options: [["On", true], ["Off", false]] }

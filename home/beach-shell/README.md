@@ -47,6 +47,7 @@ version; `rebuild` installs your changes (`git add` new files first).
 | record the screen | `Super+R` picks an area, `Super+Shift+R` takes the whole screen, `Super+R` again or a click on the red timer stops. With the computer's sound, in `~/Videos/Recordings` |
 | copy text from a picture or a video | `Super+O`, then select it (English, French, German; the list is `enableLanguages` in `home/beach-shell.nix`) |
 | change the night light | *Night light* in the settings, or `nightLight` in config.json: hours and warmth. The button in the control center turns it on or off until the next change |
+| change the fan and case lights | *Fan and case lights* in the settings, `beach leds solid`, or `leds` in config.json. *OpenRGB app* leaves them alone, to set them in that app. Only on hosts with `modules/leds.nix` |
 | see the music move | *Music visualizer* in the settings: on the bar (the `visualizer` widget), on the wallpaper. `cava.conf` has the finer settings |
 | change the battery messages and the sleep | `battery` (low and critical, in %) and `idle.sleep` (seconds without input, on battery only) in config.json. It doesn't sleep while music plays or the screen is recorded |
 | change a shortcut | `home/hypr/config/binds.lua` (and `Tutorial.qml` if it is in there) |
@@ -67,7 +68,7 @@ Common/           Config (settings), Theme (colours), Ui (which panel is open)
 Services/         data: audio, network, stats, notifications, search...
 Widgets/          building blocks: Label, Icon, Btn, Slide, ListRow, Card...
 Bar/  Panels/     one file per bar widget / panel
-scripts/          app colours, mouse cursor, Firefox bookmarks reader, calendars
+scripts/          app colours, fan lights, mouse cursor, Firefox bookmarks reader, calendars
                   and to-dos
 ```
 
