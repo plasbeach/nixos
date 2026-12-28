@@ -207,6 +207,7 @@ modules/
   virtualisation.nix      docker, libvirt/virt-manager, quickemu, wine
   fractals.nix            Mandelbulb3D and Wine
   leds.nix                OpenRGB: fan and case lights in the profile's colours, only on beach
+  nvidia.nix              the NVIDIA driver, only on beach-desktop
   snapshots.nix           snapper (only when / is Btrfs)
 pkgs/mandelbulb3d.nix     Mandelbulb3D wrapped with Wine (files in ~/.local/share/mandelbulb3d)
 home/
@@ -305,6 +306,17 @@ the bookmarks change.
 On `beach` only, Firefox starts on [Endotitre](https://www.plasbea.ch/endotitre/) and opens it in every
 new tab, already loaded in the background. Private windows keep Firefox's own page. To go back to the
 Firefox page, remove `firefox-endotitre.nix` from `hosts/beach/default.nix`.
+
+### NVIDIA cards
+
+`beach-desktop` is `beach` for a PC with an NVIDIA card: the same setup plus `modules/nvidia.nix`, NVIDIA's own
+driver, which Windows games on Steam need. Switch to it once and reboot, `rebuild` and `update` then stay on it:
+
+```sh
+sudo nixos-rebuild boot --flake ~/nixos#beach-desktop
+```
+
+To have the driver on another host, add `../../modules/nvidia.nix` to its imports (RTX and GTX 16 cards or newer).
 
 ### Automatic updates
 
