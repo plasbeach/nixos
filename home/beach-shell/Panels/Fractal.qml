@@ -1,6 +1,7 @@
 // Options of the fractal wallpaper (Super+F): which one, start over, and zoom
 // in slowly on its own. The fractals come from the fractal-desktop project.
 import QtQuick
+import Quickshell
 import FractalDesktop as F
 import qs.Common
 import qs.Widgets
@@ -110,6 +111,12 @@ Panel {
         }
         Settings.Choice { name: "Automatic zoom"; key: "wallpaper.fractalAuto"; options: [["On", true], ["Off", false]] }
         Settings.Choice { name: "Behind windows"; key: "wallpaper.fractalBehind"; options: [["Keep zooming", true], ["Pause", false]] }
+        Settings.Choice {
+            visible: Quickshell.screens.length > 1 || Config.data.wallpaper.fractalSpan
+            name: "Several screens"
+            key: "wallpaper.fractalSpan"
+            options: [["One across all", true], ["One each", false]]
+        }
         Settings.Number { name: "Automatic speed"; key: "wallpaper.fractalAutoSpeed"; from: 0.01; to: 0.1; step: 0.01 }
         Settings.Number { name: "Speed on click"; key: "wallpaper.fractalSpeed"; from: 0.02; to: 0.4; step: 0.02 }
         Label {

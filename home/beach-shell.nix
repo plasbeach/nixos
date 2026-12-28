@@ -142,7 +142,8 @@ let
       beach color                   pick a colour, copied as #rrggbb
       beach profile <name>          colour profile (assets/palettes, custom, wallpaper)
       beach wallpaper <file|fractal>
-      beach fractal <name|home|auto>  choose one, start over, automatic zoom on/off
+      beach fractal <name|home|auto|span>  choose one, start over, automatic zoom on/off,
+                              one across all screens on/off
       beach logo [file|default]     your own image on the bar, no file: choose it
       beach picture [file|default]  your user picture, the same way
       beach cursor [theme] [size]   mouse cursor, no theme: list them

@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798020236,
-        "narHash": "sha256-D51U/dfN4J7n2fzdM0vMmVvWVSDwf4iabE0Q2XIRPxM=",
+        "lastModified": 1798419371,
+        "narHash": "sha256-cB3Q7N6TfI0B68U3WjndaeDbH8DPO0lXEOyhRsN0jtY=",
         "owner": "plasbeach",
         "repo": "fractal-desktop",
-        "rev": "3973ef09550e457c98d7b040abb05a18c2d30a35",
+        "rev": "3337929bb3cd9fe1cc8c5d2958b2ec1aac744696",
         "type": "github"
       },
       "original": {

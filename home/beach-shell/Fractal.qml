@@ -4,9 +4,9 @@
 // its options are in Panels/Fractal.qml (Super+F).
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import FractalDesktop as F
 import qs.Common
+import qs.Services
 
 Loader {
     id: root
@@ -15,7 +15,10 @@ Loader {
 
     sourceComponent: F.Fractal {
         id: fractal
-        readonly property var workspace: Hyprland.monitorFor(root.screen)?.activeWorkspace
+        // one for all screens, or each its own as below
+        shared: Config.data.wallpaper.fractalSpan ? FractalSpace.space : null
+        screenX: root.screen.x
+        screenY: root.screen.y
         colors: Theme.fractal
         kind: Config.data.wallpaper.fractal
         // the most the sliders allow, whatever was saved before: slow is smooth
@@ -24,7 +27,7 @@ Loader {
         driftSpeed: Math.min(0.1, Config.data.wallpaper.fractalAutoSpeed)
         // Behind windows the automatic zoom goes on or waits, as chosen in the
         // options. A fullscreen one hides all of it: no power wasted then
-        paused: workspace?.toplevels.values.some(t => !Config.data.wallpaper.fractalBehind || t.wayland?.fullscreen) ?? false
+        paused: FractalSpace.hidden(root.screen)
         // each screen and each fractal remembers its place
         stateFile: Quickshell.statePath(`fractal-${root.screen.name}-${kind}.json`)
         Connections {
