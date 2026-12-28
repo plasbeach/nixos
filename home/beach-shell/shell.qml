@@ -106,6 +106,8 @@ ShellRoot {
                 Ui.fractalHome();
             else if (what === "auto")
                 Config.set("wallpaper.fractalAuto", !Config.data.wallpaper.fractalAuto);
+            else if (what === "span")
+                Config.set("wallpaper.fractalSpan", !Config.data.wallpaper.fractalSpan);
             else
                 Config.useFractal(what);
         }

@@ -224,7 +224,8 @@ home/
 
 The wallpaper is a picture or a live fractal (*Fractal* in the settings): hold click on
 the empty desktop to zoom in where you point, right click to zoom out. `Super+F` has
-its options: eight fractals, start over, automatic zoom. It follows the colour
+its options: eight fractals, start over, automatic zoom, one large fractal across all
+screens. It follows the colour
 profile. `Super+Shift+W` puts a picture instead. It comes from
 [fractal-desktop](https://github.com/plasbeach/fractal-desktop).
 
