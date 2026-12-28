@@ -78,7 +78,7 @@ LazyLoader {
                 ["Super W", "Firefox"],
                 ["Super E", "files"],
                 ["Super V", "clipboard history"],
-                ["Print", "screenshot"],
+                ["Super Shift P", "screenshot (or Print)"],
                 ["Super R", "record an area, or stop"],
                 ["Super Shift R", "record the whole screen"],
                 ["Super O", "copy text from the screen"],
