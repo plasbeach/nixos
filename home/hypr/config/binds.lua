@@ -58,15 +58,16 @@ for i = 1, 3 do
     bind(mod .. " + ALT + " .. i,   hl.dsp.focus({ workspace = i }))
     bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
-bind(mod .. " + CTRL + left",  hl.dsp.focus({ workspace = "e-1" }))
-bind(mod .. " + CTRL + right", hl.dsp.focus({ workspace = "e+1" }))
-bind(mod .. " + CTRL + down",  hl.dsp.focus({ workspace = "empty" }))
--- take the active window along to the previous / next workspace
--- (r+1 goes on to a fresh empty workspace instead of wrapping around)
+-- previous / next workspace, always on the screen you are on: r skips the ones of
+-- the other screens, and r+1 goes on to a fresh empty one instead of wrapping around
+bind(mod .. " + CTRL + left",  hl.dsp.focus({ workspace = "r-1" }))
+bind(mod .. " + CTRL + right", hl.dsp.focus({ workspace = "r+1" }))
+bind(mod .. " + CTRL + down",  hl.dsp.focus({ workspace = "emptym", on_current_monitor = true }))
+-- take the active window along
 bind(mod .. " + CTRL + SHIFT + left",  hl.dsp.window.move({ workspace = "r-1", follow = true }))
 bind(mod .. " + CTRL + SHIFT + right", hl.dsp.window.move({ workspace = "r+1", follow = true }))
-bind(mod .. " + mouse_down",   hl.dsp.focus({ workspace = "e+1" }))
-bind(mod .. " + mouse_up",     hl.dsp.focus({ workspace = "e-1" }))
+bind(mod .. " + mouse_down",   hl.dsp.focus({ workspace = "r+1" }))
+bind(mod .. " + mouse_up",     hl.dsp.focus({ workspace = "r-1" }))
 
 -- Scratchpad
 bind(mod .. " + S",         hl.dsp.workspace.toggle_special("scratchpad"))

@@ -1,5 +1,6 @@
-// One dot per workspace, the current one is a pill. widgets.workspaces.count
-// are always shown, others appear while they are in use.
+// One dot per workspace of this screen, the current one is a pill.
+// widgets.workspaces.count are always shown (on the screen they belong to),
+// others appear while they are in use.
 import QtQuick
 import Quickshell.Hyprland
 import qs.Common
@@ -11,14 +12,15 @@ BarItem {
     readonly property var used: Hyprland.workspaces.values
     readonly property var ids: {
         const always = Array.from({ length: options.count ?? 3 }, (_, i) => i + 1);
-        const more = used.filter(w => w.id > always.length && (!w.monitor || w.monitor === monitor)).map(w => w.id);
-        return always.concat(more).concat(current > always.length ? [current] : []).filter((x, i, a) => a.indexOf(x) === i).sort((a, b) => a - b);
+        const elsewhere = used.filter(w => w.monitor && w.monitor !== monitor).map(w => w.id);
+        const more = used.filter(w => w.id > always.length).map(w => w.id);
+        return always.concat(more).filter(id => !elsewhere.includes(id)).concat(current > always.length ? [current] : []).filter((x, i, a) => a.indexOf(x) === i).sort((a, b) => a - b);
     }
 
     function go(target) {
         Hyprland.dispatch(`hl.dsp.focus({ workspace = ${JSON.stringify(target)} })`);
     }
-    onScrolled: d => go(d > 0 ? "e-1" : "e+1")
+    onScrolled: d => go(d > 0 ? "r-1" : "r+1")
 
     Row {
         spacing: 6
