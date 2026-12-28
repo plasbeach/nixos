@@ -102,6 +102,13 @@
         profile = "plasbeach";
       };
 
+      # plasbeach's desktop PC: the same, with the NVIDIA driver
+      nixosConfigurations.beach-desktop = mkSystem {
+        host = "beach-desktop";
+        user = "plastic";
+        profile = "plasbeach";
+      };
+
       # Same desktop for anyone else: your own user name, everyday apps only
       nixosConfigurations.generic = mkSystem {
         host = "generic";
