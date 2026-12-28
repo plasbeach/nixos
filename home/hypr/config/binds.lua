@@ -30,6 +30,7 @@ bind(mod .. " + ALT + C",     exec(sh.session))
 bind(mod .. " + SHIFT + W",   exec(sh.wallpaper))
 bind(mod .. " + F",           exec(sh.fractal))          -- its options
 bind("Print",                 exec(sh.screenshot))      -- annotate in satty
+bind(mod .. " + SHIFT + P",   exec(sh.screenshot))      -- same, for keyboards without Print
 bind(mod .. " + Print",       exec(sh.screenshot_full))
 bind(mod .. " + P",           exec(sh.color_pick))
 bind(mod .. " + R",           exec(sh.record))          -- pick an area; again to stop

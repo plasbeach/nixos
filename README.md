@@ -77,7 +77,7 @@ pixel font is **Gothic Terminal**.
 | `Super+F` | fractal options | `Super+Q` | close the window |
 | `Super+Tab` | windows | `Super+S` | scratchpad |
 | `Super+V` | clipboard | `Super+L` | lock |
-| `Super+R` | record the screen | `Print` | screenshot |
+| `Super+R` | record the screen | `Super+Shift+P` or `Print` | screenshot |
 | `Super+O` | copy text from the screen | `Super+H` | hide the bar |
 
 On the touchpad with three fingers: left and right change desktop, up is fullscreen, down is the desktop menu. All of them are in
