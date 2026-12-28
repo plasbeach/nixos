@@ -16,4 +16,13 @@
     "nvidia_modeset"
     "nvidia_drm"
   ];
+
+  # Shader cache: 10 GB instead of 1, and never emptied by the driver. Past the
+  # limit it deletes the shaders Steam has prepared, and Steam starts over at
+  # the next launch. Set for the whole session, as Steam's launch options are
+  # not enough. To empty it by hand: rm -r ~/.cache/nvidia/GLCache
+  environment.sessionVariables = {
+    __GL_SHADER_DISK_CACHE_SIZE = "10737418240";
+    __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
+  };
 }
